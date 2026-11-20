@@ -93,7 +93,7 @@ export async function generateMetadata({
       path: `/artists/${slug}`,
       images: artist.photo ? [{ url: artist.photo, alt: artist.name }] : undefined,
     }),
-    keywords: [artist.name, ...koKeywords, "FOEM", "포엠", "아트갤러리", "현대미술", "원화"],
+    keywords: [artist.name, ...koKeywords, ...(ARTIST_SEO[slug]?.keywords ?? []), "FOEM", "포엠", "아트갤러리", "현대미술", "원화"],
   };
 }
 
@@ -125,6 +125,8 @@ export default async function ArtistPage({
   const featuredVideo = videos[0] ?? null;
   // 이미지 검색·접근성용: "작품명 — 서병관 Byeong Gwan Seo"
   const artistLabel = artist.name_ko ? `${artist.name_ko.split(" ")[0]} ${artist.name}` : artist.name;
+  const artistSeo = ARTIST_SEO[slug];
+  const jobTitles = [artistSeo?.roleEn, ...(artistSeo?.roleKo?.split(" · ") ?? [])].filter(Boolean) as string[];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -132,6 +134,7 @@ export default async function ArtistPage({
     name: artist.name,
     alternateName: artist.name_ko ? artist.name_ko.split(" ") : undefined,
     description: artist.bio,
+    jobTitle: jobTitles.length ? jobTitles : undefined,
     url: `https://www.foem.co.kr/artists/${artist.slug}`,
     image: artist.photo
       ? (artist.photo.startsWith("http")
@@ -196,7 +199,7 @@ export default async function ArtistPage({
 
           <div className="lg:sticky lg:top-24 flex flex-col justify-center">
             <p className="text-[11px] tracking-[0.2em] uppercase text-[#5a9e72] mb-4">
-              Artist
+              {artistSeo?.roleEn ?? "Artist"}
             </p>
             <h1
               className="text-4xl md:text-5xl font-normal text-[#268042] mb-2"
@@ -206,11 +209,14 @@ export default async function ArtistPage({
             </h1>
             {artist.name_ko && (
               <p
-                className="text-base text-[#5a9e72] mb-8"
+                className={`text-base text-[#5a9e72] ${artistSeo?.roleKo ? "mb-1" : "mb-8"}`}
                 style={{ fontFamily: "var(--font-inter)" }}
               >
                 {artist.name_ko}
               </p>
+            )}
+            {artistSeo?.roleKo && (
+              <p className="text-xs tracking-wide text-[#9A9A9A] mb-8">{artistSeo.roleKo}</p>
             )}
 
             {!artist.statement && (

@@ -147,6 +147,7 @@ export const artists: Artist[] = [
 export const artworks: Artwork[] = [
   {
     "id": "w101",
+    "slug": "youngjaelee-citylandscape2",
     "title": "City Landscape",
     "title_ko": "City Landscape",
     "description": "Glass Fusing.",
@@ -170,6 +171,7 @@ export const artworks: Artwork[] = [
   },
   {
     "id": "w103",
+    "slug": "youngjaelee-afternoon3",
     "title": "Afternoon",
     "title_ko": "Afternoon",
     "description": "Glass Casting.",
@@ -515,6 +517,7 @@ export const artworks: Artwork[] = [
   },
   {
     "id": "w100",
+    "slug": "youngjaelee-citylandscape",
     "title": "City Landscape",
     "title_ko": "City Landscape",
     "description": "Glass Fusing.",
@@ -538,6 +541,7 @@ export const artworks: Artwork[] = [
   },
   {
     "id": "w102",
+    "slug": "youngjaelee-sunday",
     "title": "Sunday",
     "title_ko": "Sunday",
     "description": "Glass Casting.",
@@ -1112,6 +1116,7 @@ export const artworks: Artwork[] = [
   },
   {
     "id": "w46",
+    "slug": "youngjaelee-afternoon2",
     "title": "afternoon",
     "title_ko": "afternoon",
     "description": "Glass casting sculpture.",
@@ -1139,6 +1144,7 @@ export const artworks: Artwork[] = [
   },
   {
     "id": "w49",
+    "slug": "youngjaelee-hope",
     "title": "hope",
     "title_ko": "hope",
     "description": "Glass casting sculpture.",
@@ -1551,6 +1557,7 @@ export const artworks: Artwork[] = [
   },
   {
     "id": "w47",
+    "slug": "youngjaelee-dawn",
     "title": "dawn",
     "title_ko": "dawn",
     "description": "Glass casting sculpture.",
@@ -1602,6 +1609,7 @@ export const artworks: Artwork[] = [
   },
   {
     "id": "w48",
+    "slug": "youngjaelee-dreams01",
     "title": "dreams 01",
     "title_ko": "dreams 01",
     "description": "Glass casting sculpture.",
@@ -2290,6 +2298,7 @@ export const artworks: Artwork[] = [
   },
   {
     "id": "w42",
+    "slug": "youngjaelee-dream02",
     "title": "Dream 02",
     "title_ko": "Dream 02",
     "description": "Glass casting sculpture. A slender form suspended between solid and light.",
@@ -2319,6 +2328,7 @@ export const artworks: Artwork[] = [
   },
   {
     "id": "w43",
+    "slug": "youngjaelee-dream04",
     "title": "Dream 04",
     "title_ko": "Dream 04",
     "description": "Glass casting sculpture.",
@@ -2347,6 +2357,7 @@ export const artworks: Artwork[] = [
   },
   {
     "id": "w44",
+    "slug": "youngjaelee-may12",
     "title": "May 12",
     "title_ko": "May 12",
     "description": "Glass casting sculpture.",
@@ -2375,6 +2386,7 @@ export const artworks: Artwork[] = [
   },
   {
     "id": "w45",
+    "slug": "youngjaelee-afternoon",
     "title": "afternoon",
     "title_ko": "afternoon",
     "description": "Glass casting sculpture.",

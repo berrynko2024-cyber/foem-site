@@ -53,7 +53,20 @@ export const ABOUT_SEO = {
     "포엠(FOEM, Field of Emotions)은 감각과 의미 사이를 탐구하는 작가들과 함께하는 서울 강남의 컨템포러리 아트 갤러리입니다. 화–토 오전 11시–오후 6시.",
 };
 
-type ArtistSeo ={ nameKo: string; nameEn: string; title: string; description: string };
+/**
+ * roleEn/roleKo: 작가 페이지 이름 위·아래에 실제로 보이는 직함 (예: "Glass Artist" / "유리작가 · 유리 공예가").
+ * 검색은 화면에 보이는 글을 가장 중요하게 보므로, 찾히고 싶은 직함은 여기 넣는다. 구조화 데이터 jobTitle에도 들어감.
+ * keywords: 메타 keywords에 추가할 검색어.
+ */
+type ArtistSeo = {
+  nameKo: string;
+  nameEn: string;
+  title: string;
+  description: string;
+  roleEn?: string;
+  roleKo?: string;
+  keywords?: string[];
+};
 
 export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "betty-moon": {
@@ -66,9 +79,12 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "young-jae-lee": {
     nameKo: "이영재",
     nameEn: "Young Jae Lee",
-    title: "이영재 Young Jae Lee — 캐스트 글라스 작가 | FOEM 포엠",
+    title: "유리작가 이영재 Young Jae Lee — 유리 공예가 · Glass Artist | FOEM 포엠",
     description:
-      "녹인 유리를 틀에 부어 빛을 형태로 굳히는 캐스트 글라스 작가 이영재. 고요한 시간과 계절의 순간을 담은 유리 작품을 소개하고 판매합니다.",
+      "유리작가·유리 공예가 이영재(Glass Artist Young Jae Lee). 녹인 유리를 틀에 부어 빛을 형태로 굳히는 캐스트 글라스로 고요한 시간과 계절의 순간을 담은 유리 작품을 소개하고 판매합니다.",
+    roleEn: "Glass Artist",
+    roleKo: "유리작가 · 유리 공예가",
+    keywords: ["유리작가 이영재", "유리작가", "유리 공예가", "유리공예가", "Glass Artist", "글라스 아티스트", "캐스트 글라스", "유리 공예"],
   },
   "byeong-gwan-seo": {
     nameKo: "서병관",
@@ -123,13 +139,13 @@ export function artworkSeo(work: Artwork, artistSlug?: string) {
 
   const specs = [work.medium, work.dimensions].filter(Boolean).join(", ");
   const year = work.year ? `(${work.year})` : "";
-  const snippet = work.description_ko
-    ? `${work.description_ko.replace(/\n+/g, " ").slice(0, 110)}… `
-    : "";
+  const descKo = work.description_ko?.replace(/\n+/g, " ").trim();
+  // 짧은 설명("유리 퓨징.")엔 말줄임표를 붙이지 않음
+  const snippet = descKo ? `${descKo.length > 110 ? `${descKo.slice(0, 110)}…` : descKo} ` : "";
 
   return {
     title: `${work.title} — ${byline} | FOEM 포엠`,
-    description: `${snippet}${nameKo ?? nameEn} 작가의 「${work.title}」${year}.${specs ? ` ${specs}.` : ""} 정품 인증서 포함 원화 구매·문의는 FOEM.`,
+    description: `${snippet}${artist?.roleKo ? `${artist.roleKo.split(" · ")[0]} ${nameKo ?? nameEn}의` : `${nameKo ?? nameEn} 작가의`} 「${work.title}」${year}.${specs ? ` ${specs}.` : ""} 정품 인증서 포함 원화 구매·문의는 FOEM.`,
   };
 }
 
