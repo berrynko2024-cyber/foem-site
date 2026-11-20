@@ -221,14 +221,46 @@ export default async function ArtistPage({
                 )}
               </div>
             )}
-            {artist.statement && (
-              <div className="mb-8 pt-6 border-t border-[#d4e8da]">
-                <p className="text-sm text-[#4A4A4A] leading-relaxed mb-4 whitespace-pre-line">{artist.statement}</p>
-                {artist.statement_ko && (
-                  <p className="text-sm text-[#9A9A9A] leading-relaxed whitespace-pre-line">{artist.statement_ko}</p>
-                )}
-              </div>
-            )}
+            {artist.statement && (() => {
+              // 첫 1~2단락(제목 + 첫 문단)만 먼저 보여주고 나머지는 접어둠.
+              // 접힌 글도 HTML에 그대로 들어 있어 검색엔진은 전체를 읽음.
+              const paragraphs = artist.statement.split(/\n\s*\n/);
+              const previewCount = paragraphs.length > 2 && paragraphs[0].length < 80 ? 2 : 1;
+              const preview = paragraphs.slice(0, previewCount).join("\n\n");
+              const rest = paragraphs.slice(previewCount).join("\n\n");
+              // 짧은 노트(서병관 등)는 접지 않고 전부 펼쳐서 보여줌. 영문 1,500자 넘는 긴 노트만 접음.
+              const isLong = artist.statement.length > 1500;
+              if (!isLong) {
+                return (
+                  <div className="mb-8 pt-6 border-t border-[#d4e8da]">
+                    <p className="text-sm text-[#4A4A4A] leading-relaxed mb-4 whitespace-pre-line">{artist.statement}</p>
+                    {artist.statement_ko && (
+                      <p className="text-sm text-[#9A9A9A] leading-relaxed whitespace-pre-line">{artist.statement_ko}</p>
+                    )}
+                  </div>
+                );
+              }
+              const hasMore = Boolean(rest || artist.statement_ko);
+              return (
+                <div className="mb-8 pt-6 border-t border-[#d4e8da]">
+                  <p className="text-sm text-[#4A4A4A] leading-relaxed whitespace-pre-line">{preview}</p>
+                  {hasMore && (
+                    <details className="group mt-4">
+                      <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer inline-block text-[11px] tracking-[0.15em] uppercase text-[#268042] border-b border-[#268042]/40 pb-0.5 hover:text-[#1a5c30] hover:border-[#1a5c30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#268042]/40 transition-colors">
+                        <span className="group-open:hidden">Read more · 작가노트 전체 보기</span>
+                        <span className="hidden group-open:inline">Close · 접기</span>
+                      </summary>
+                      {rest && (
+                        <p className="mt-4 text-sm text-[#4A4A4A] leading-relaxed whitespace-pre-line">{rest}</p>
+                      )}
+                      {artist.statement_ko && (
+                        <p className="mt-6 text-sm text-[#9A9A9A] leading-relaxed whitespace-pre-line">{artist.statement_ko}</p>
+                      )}
+                    </details>
+                  )}
+                </div>
+              );
+            })()}
 
             {artist.instagram && (
               <p className="text-xs text-[#9A9A9A] tracking-wide mb-2">
