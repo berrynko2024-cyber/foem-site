@@ -2836,7 +2836,8 @@ export type Exhibition = {
 export const exhibitions: Exhibition[] = [
   {
     id: "e12",
-    title: "Until Now From Here — FOEM Group Exhibition 2026",
+    title: "UNTIL NOW, FROM HERE",
+    titleEn: "FOEM GROUP EXHIBITION 2026",
     artists: [
       "Betty Moon",
       "Young Jae Lee",
@@ -2846,8 +2847,7 @@ export const exhibitions: Exhibition[] = [
       "Youngbeen Kwon",
       "Hyejin Kim",
     ],
-    venue: "LOOK-IN-SIDE GALLERY",
-    location: "서울 강남구 도산대로17길 30-1 2층",
+    location: "",
     startDate: "2026-12-09",
     endDate: "2026-12-14",
     status: "upcoming",

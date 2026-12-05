@@ -73,11 +73,14 @@ export default async function ExhibitionDetailPage({ params }: Props) {
     startDate: ex.startDate,
     endDate: ex.endDate,
     image: coverUrl,
-    location: {
-      "@type": "Place",
-      name: ex.venue || ex.location,
-      address: ex.location,
-    },
+    location:
+      ex.venue || ex.location
+        ? {
+            "@type": "Place",
+            name: ex.venue || ex.location,
+            address: ex.location || undefined,
+          }
+        : undefined,
     organizer: {
       "@type": "Organization",
       name: "FOEM",
@@ -148,10 +151,12 @@ export default async function ExhibitionDetailPage({ params }: Props) {
                   <span>{ex.venue}</span>
                 </div>
               )}
-              <div className="flex gap-3">
-                <span className="text-[#9A9A9A] w-16 shrink-0">Location</span>
-                <span>{ex.location}</span>
-              </div>
+              {ex.location && (
+                <div className="flex gap-3">
+                  <span className="text-[#9A9A9A] w-16 shrink-0">Location</span>
+                  <span>{ex.location}</span>
+                </div>
+              )}
               <div className="flex gap-3">
                 <span className="text-[#9A9A9A] w-16 shrink-0">Artists</span>
                 <span>{ex.artists.join(", ")}</span>

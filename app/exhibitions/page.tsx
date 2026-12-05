@@ -62,9 +62,11 @@ function ExhibitionCard({ ex }: { ex: Exhibition }) {
           {ex.titleEn}
         </p>
       )}
-      <p className="text-sm text-[#9A9A9A] mb-1">
-        {ex.venue ? `${ex.venue} · ` : ""}{ex.location}
-      </p>
+      {(ex.venue || ex.location) && (
+        <p className="text-sm text-[#9A9A9A] mb-1">
+          {[ex.venue, ex.location].filter(Boolean).join(" · ")}
+        </p>
+      )}
       <p className="text-sm text-[#9A9A9A]">
         {formatDateRange(ex.startDate, ex.endDate)}
       </p>
