@@ -56,7 +56,7 @@ function ArtFairCard({ fair }: { fair: ArtFair }) {
         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
       </div>
       <p className="text-xs tracking-[0.15em] uppercase text-[#9A9A9A] mb-3">
-        {fair.artists.join(", ")}
+        {fair.artists.length > 0 ? fair.artists.join(", ") : "Artists to be announced"}
       </p>
       <h3
         className="text-3xl md:text-4xl font-bold uppercase text-[#268042] mb-3 leading-[1.1] group-hover:text-[#1a5c30] transition-colors"
@@ -107,7 +107,7 @@ function FeaturedFairCard({ fair }: { fair: ArtFair }) {
         </div>
         <div>
           <p className="text-xs tracking-[0.15em] uppercase text-[#9A9A9A] mb-3">
-            {fair.artists.join(", ")}
+            {fair.artists.length > 0 ? fair.artists.join(", ") : "Artists to be announced"}
           </p>
           <h2
             className="text-4xl md:text-6xl font-bold uppercase text-[#268042] mb-4 leading-[1.05] group-hover:text-[#1a5c30] transition-colors"

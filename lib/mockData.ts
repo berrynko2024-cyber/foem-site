@@ -2713,6 +2713,18 @@ export type ArtFair = {
 
 export const artFairs: ArtFair[] = [
   {
+    id: "f10",
+    slug: "art-karlsruhe-2027",
+    name: "art KARLSRUHE 2027",
+    venue: "Messe Karlsruhe",
+    location: "Karlsruhe, Germany",
+    artists: [],
+    startDate: "2027-02-18",
+    endDate: "2027-02-21",
+    status: "upcoming",
+    coverImage: "/art-fairs/art-karlsruhe-2027/poster.png",
+  },
+  {
     id: "f9",
     slug: "positions-berlin-2026",
     name: "Positions Berlin Art Fair 2026",

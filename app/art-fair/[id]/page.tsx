@@ -201,7 +201,7 @@ export default async function ArtFairDetailPage({ params }: Props) {
               )}
               <div>
                 <p className="text-[10px] tracking-[0.12em] uppercase text-[#9A9A9A] mb-1">Artists</p>
-                <p className="text-[#1A1A1A]">{fair.artists.join(", ")}</p>
+                <p className="text-[#1A1A1A]">{fair.artists.length > 0 ? fair.artists.join(", ") : "To be announced"}</p>
               </div>
             </div>
           </div>
@@ -219,7 +219,7 @@ export default async function ArtFairDetailPage({ params }: Props) {
 
             {!fair.description && (
               <p className="text-[1.05rem] text-[#3A3A3A] leading-[1.85]">
-                FOEM participates in {fair.name}, presenting carefully selected works by {fair.artists.join(", ")}.
+                FOEM participates in {fair.name}, presenting carefully selected works{fair.artists.length > 0 ? ` by ${fair.artists.join(", ")}` : ""}.
               </p>
             )}
           </div>
