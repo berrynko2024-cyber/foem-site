@@ -160,19 +160,21 @@ cd /Users/ko/Projects/foem-site && npm run dev
 - VIP 프리뷰 날짜: `previewDate` 필드 (선택)
 
 ### Art Fair 사진 폴더 규칙
-- 경로: `public/art-fairs/{fair-slug}/cover.jpg` (또는 .png)
-- 현재 폴더: positions-berlin-2026 ✅, artankara-2026 ✅, hong-kong-2026 ✅, kiaf-2026 ⏳, frieze-seoul-2025 ⏳, art-busan-2025 ⏳
+- 경로: `public/art-fairs/{fair-slug}/cover.jpg` (또는 poster.png)
+- 현재 폴더: positions-berlin-2026, artankara-2026, hong-kong-2026, bank-art-fair-2026-spring, seoul-art-show-2025, aqua-art-miami-2025, art-karlsruhe-2027
 
-### 현재 Art Fair 데이터
-| ID | 이름 | 상태 |
-|----|------|------|
-| f9 | Positions Berlin Art Fair 2026 | past |
-| f5 | Affordable Art Fair Hong Kong 2026 | past |
-| f7 | BANK Art Fair 2026 Spring | past |
-| f1 | KIAF SEOUL 2026 | upcoming |
-| f2 | Frieze Seoul 2025 | past |
-| f3 | Art Busan 2025 | past |
-| f4 | ARTANKARA 2026 | past |
+### 현재 Art Fair 데이터 (DB `art_fairs` 기준, 2026-12-06)
+| ID | slug | 이름 | 기간 | 상태 |
+|----|------|------|------|------|
+| f10 | art-karlsruhe-2027 | art KARLSRUHE 2027 (Messe Karlsruhe) | 2027-02-18 ~ 02-21 | upcoming — **참여작가 미정(`artists: []`)** |
+| f9 | positions-berlin-2026 | Positions Berlin Art Fair 2026 | 2026-09 | past |
+| f5 | affordable-art-fair-hong-kong-2026 | Affordable Art Fair Hong Kong 2026 | 2026-05 | past |
+| f7 | bank-art-fair-2026-spring | BANK Art Fair 2026 Spring | 2026-04 | past |
+| f4 | artankara-2026 | ARTANKARA 2026 | 2026-03 | past |
+| f8 | seoul-art-show-2025 | Seoul Art Show 2025 | 2025-12 | past |
+| f6 | aqua-art-miami-2025 | AQUA Art Miami 2025 | 2025-12 | past |
+
+- 참여작가가 아직 없으면 `artists: []`로 등록 가능 → 목록 "Artists to be announced", 상세 "To be announced"로 표시됨
 
 ### Art Fair 항목 추가 시 필요 정보
 - 이름, venue, location, 참가 작가, 시작일/종료일, status, 대표사진
@@ -180,7 +182,18 @@ cd /Users/ko/Projects/foem-site && npm run dev
 
 ### Exhibitions 페이지 (`app/exhibitions/page.tsx`)
 - 탭: Current / Upcoming / Past
-- 데이터: `exhibitions` 배열 (`lib/mockData.ts`)
+- 데이터: Supabase `exhibitions` 테이블 (mockData는 폴백)
+- 표시: `title`(큰 제목) + `titleEn`(녹색 부제, 선택). `venue`/`location`이 비어 있으면(`venue: null`, `location: ""`) 장소 줄을 숨기고 날짜만 표시
+- 최신 추가: **e12 "UNTIL NOW, FROM HERE"** / 부제 FOEM GROUP EXHIBITION 2026 / 2026-12-09 ~ 12-14 / 장소 의도적으로 비움(사용자 요청) / 포스터 `public/exhibitions/until-now-from-here-2026/poster-v2.png`
+  - 참여작가 7명: Betty Moon, Young Jae Lee, Byeong Gwan Seo, Ha Jeong Lim, Jae Eun Jeong, Youngbeen Kwon, Hyejin Kim (뒤 2명은 작가 프로필 없음)
+  - ⏰ status: 12-09에 `current`, 12-15에 `past`로 변경 필요
+
+### 포스터/대표 이미지 교체 규칙
+- **같은 파일명으로 덮어쓰지 말 것** — next/image·브라우저 캐시 때문에 예전 이미지가 계속 보임. `poster-v2.png`처럼 새 파일명으로 넣고 DB `cover_image` + mockData 경로 둘 다 갱신, 예전 파일은 삭제
+
+### 배포 후 라이브 확인
+- 도메인은 **`https://www.foem.co.kr`** (www 없는 주소는 308 리다이렉트라 curl 확인 시 반드시 www 사용)
+- DB 직접 수정은 ISR 캐시 때문에 최대 1시간 지연 → git push로 재배포하면 즉시 반영
 
 ### 개별 작품 현황 (2026.08 — Supabase 마이그레이션 이후)
 - 작품 데이터의 원본(source of truth)은 **Supabase `artworks` 테이블**. `lib/mockData.ts`의 `artworks` 배열은 DB 조회 실패 시에만 쓰이는 비상 폴백.
