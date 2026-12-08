@@ -186,7 +186,7 @@ cd /Users/ko/Projects/foem-site && npm run dev
 - 표시: `title`(큰 제목) + `titleEn`(녹색 부제, 선택). `venue`/`location`이 비어 있으면(`venue: null`, `location: ""`) 장소 줄을 숨기고 날짜만 표시
 - 최신 추가: **e12 "UNTIL NOW, FROM HERE"** / 부제 FOEM GROUP EXHIBITION 2026 / 2026-12-09 ~ 12-14 / 장소 의도적으로 비움(사용자 요청) / 포스터 `public/exhibitions/until-now-from-here-2026/poster-v2.png`
   - 참여작가 7명: Betty Moon, Young Jae Lee, Byeong Gwan Seo, Ha Jeong Lim, Jae Eun Jeong, Youngbeen Kwon, Hyejin Kim (뒤 2명은 작가 프로필 없음)
-  - ⏰ status: 12-09에 `current`, 12-15에 `past`로 변경 필요
+  - ⏰ status: 12-09 `current`로 변경 완료 ✅ / 12-15에 `past`로 변경 필요
 
 ### 포스터/대표 이미지 교체 규칙
 - **같은 파일명으로 덮어쓰지 말 것** — next/image·브라우저 캐시 때문에 예전 이미지가 계속 보임. `poster-v2.png`처럼 새 파일명으로 넣고 DB `cover_image` + mockData 경로 둘 다 갱신, 예전 파일은 삭제
