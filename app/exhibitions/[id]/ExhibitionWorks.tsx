@@ -8,7 +8,9 @@ export function ExhibitionWorks({ groups, title }: { groups: ExhibitionWorkGroup
   const total = groups.reduce((n, g) => n + g.items.length, 0);
 
   return (
-    <section className="max-w-[1200px] mx-auto px-6 pb-28">
+    // 출품작 영역은 전체폭 흰 배경 띠 (페이지의 크림 배경과 구분)
+    <section className="bg-white">
+      <div className="max-w-[1200px] mx-auto px-6 py-20 md:py-24">
       <div className="flex items-baseline gap-4 mb-12">
         <p className="text-[10px] tracking-[0.25em] uppercase text-[#9A9A9A]">Works</p>
         <span className="text-[10px] tracking-[0.15em] text-[#9A9A9A]">{total}</span>
@@ -69,6 +71,7 @@ export function ExhibitionWorks({ groups, title }: { groups: ExhibitionWorkGroup
             </ul>
           </div>
         ))}
+      </div>
       </div>
     </section>
   );

@@ -282,7 +282,7 @@ export default async function ExhibitionDetailPage({ params }: Props) {
 
       {/* 3. 전시 사진 — 3열 정사각형, 클릭 시 원본 보기 */}
       {ex.photos && ex.photos.length > 0 && (
-        <section className="max-w-[1400px] mx-auto px-6 pb-28">
+        <section className={`max-w-[1400px] mx-auto px-6 pb-28 ${ex.works?.length ? "pt-20" : ""}`}>
           <p className="text-[10px] tracking-[0.25em] uppercase text-[#9A9A9A] mb-6">
             Exhibition Views
           </p>
