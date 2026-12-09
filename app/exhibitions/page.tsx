@@ -22,7 +22,9 @@ function formatDateRange(start: string, end: string): string {
 function ExhibitionCard({ ex }: { ex: Exhibition }) {
   return (
     <Link href={`/exhibitions/${ex.id}`} className="group cursor-pointer block">
-      <div className={`relative overflow-hidden bg-[#e8f0eb] mb-5 ${
+      <div className={`relative overflow-hidden mb-5 ${
+        ex.orientation === 'portrait' ? '' : 'bg-[#e8f0eb] '
+      }${
         ex.orientation === 'portrait' ? 'aspect-[4/5]' :
         ex.orientation === 'square' ? 'aspect-square' : 'aspect-[4/3]'
       }`}>
