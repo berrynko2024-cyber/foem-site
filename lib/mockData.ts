@@ -2724,7 +2724,7 @@ export const artFairs: ArtFair[] = [
     endDate: "2027-02-21",
     status: "upcoming",
     coverImage: "/art-fairs/art-karlsruhe-2027/poster.png",
-    bannerImage: "/art-fairs/art-karlsruhe-2027/banner.png",
+    bannerImage: "/art-fairs/art-karlsruhe-2027/banner-v2.png",
   },
   {
     id: "f9",

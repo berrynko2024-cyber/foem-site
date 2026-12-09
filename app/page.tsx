@@ -111,7 +111,7 @@ export default async function HomePage() {
 
       {/* Art Fair highlight — 진행 중이거나 임박한 페어가 있을 때만 노출 */}
       {highlightFair && (
-        <section className="border-t border-b border-[#d4e8da] bg-[#eef5f0]">
+        <section className="border-t border-b border-[#d4e8da] bg-[#F6F4EB]">
           <div className="max-w-7xl mx-auto px-6 py-14 md:py-20">
             <Link href={artFairPath(highlightFair)} className="group block">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center">

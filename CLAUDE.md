@@ -199,7 +199,7 @@ cd /Users/ko/Projects/foem-site && npm run dev
 - 한글 폰트 Pretendard (2026-12-09): **전시 상세 페이지에만** 적용 (`pretendard` npm, dynamic-subset CSS를 `app/exhibitions/[id]/page.tsx`에서 import). 폰트 스택은 `app/exhibitions/[id]/fonts.ts` — 영문은 Inter/Oswald 그대로, 한글만 Pretendard. 사이트 전체 적용은 아직 안 함
   - ⚠️ `globals.css`가 h1~h4에 Playfair를 걸기 때문에, 한글이 들어가는 제목 태그는 `fontFamily`를 직접 지정해야 함 (안 하면 한글이 명조로 빠짐)
 - 전시 서문(`description`)에서 `# `로 시작하는 문단은 굵은 큰 제목으로 표시 (메타/JSON-LD에서는 `# ` 제거). e12 서문 첫 문단이 이 형식
-- 아트페어 `bannerImage`(DB `banner_image`, 2026-12-09): 메인 화면 하이라이트에만 쓰는 가로 배너 (원본 비율, 배경색 없음). 없으면 기존 4:5 포스터 틀. f10 Karlsruhe = `public/art-fairs/art-karlsruhe-2027/banner.png`. 어드민 폼엔 입력란 없음
+- 아트페어 `bannerImage`(DB `banner_image`, 2026-12-09): 메인 화면 하이라이트에만 쓰는 가로 배너 (원본 비율, 배경색 없음). 없으면 기존 4:5 포스터 틀. f10 Karlsruhe = `public/art-fairs/art-karlsruhe-2027/banner-v2.png` (원본 오른쪽 가장자리 1px 흰 선 제거본). 어드민 폼엔 입력란 없음
 - 상세 제목(h1)은 쉼표 뒤에서 자동 줄바꿈 (UNTIL NOW, / FROM HERE)
 - 상세 메타 설명 = 제목·부제·기간·참여작가 요약 + 서문 앞부분 (300자 제한), JSON-LD에 performer(작가 목록)
 - 상세 페이지 히어로: `heroImage` 있으면 잘림 없이 전체폭·원본비율로 표시(← Exhibitions 링크는 이미지 위 별도 줄), 없으면 풀스크린 `coverImage`
