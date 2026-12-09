@@ -196,6 +196,8 @@ cd /Users/ko/Projects/foem-site && npm run dev
   - 링크는 항상 `exhibitionPath(ex)` (`lib/exhibitionPath.ts`) 사용 — `/exhibitions/${ex.id}` 직접 쓰지 말 것
   - 예전 id 주소(`/exhibitions/e12`)는 slug 주소로 308 이동. 새 전시 추가 시 slug도 DB에 지정 (어드민 폼엔 입력란 없음)
   - ⚠️ DB 컬럼 추가 직후 로컬 빌드는 `.next/cache/fetch-cache`의 예전 응답(최대 1시간)을 재사용함 → 새 컬럼이 안 보이면 그 폴더 지우고 다시 빌드
+- 한글 폰트 Pretendard (2026-12-09): **전시 상세 페이지에만** 적용 (`pretendard` npm, dynamic-subset CSS를 `app/exhibitions/[id]/page.tsx`에서 import). 폰트 스택은 `app/exhibitions/[id]/fonts.ts` — 영문은 Inter/Oswald 그대로, 한글만 Pretendard. 사이트 전체 적용은 아직 안 함
+  - ⚠️ `globals.css`가 h1~h4에 Playfair를 걸기 때문에, 한글이 들어가는 제목 태그는 `fontFamily`를 직접 지정해야 함 (안 하면 한글이 명조로 빠짐)
 - 상세 제목(h1)은 쉼표 뒤에서 자동 줄바꿈 (UNTIL NOW, / FROM HERE)
 - 상세 메타 설명 = 제목·부제·기간·참여작가 요약 + 서문 앞부분 (300자 제한), JSON-LD에 performer(작가 목록)
 - 상세 페이지 히어로: `heroImage` 있으면 잘림 없이 전체폭·원본비율로 표시(← Exhibitions 링크는 이미지 위 별도 줄), 없으면 풀스크린 `coverImage`
