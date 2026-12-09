@@ -71,6 +71,8 @@ function VideoThumb({ video, sizes }: { video: ArtistVideo; sizes: string }) {
           src={thumbSrc}
           alt={video.title}
           fill
+          // 유튜브 썸네일은 이미 압축된 jpg라 Vercel 이미지 최적화(무료 한도 초과 시 402)를 거치지 않고 직접 로드
+          unoptimized
           className={`object-cover transition-opacity duration-500 group-hover:opacity-90 ${
             imgLoaded ? "opacity-100" : "opacity-0"
           }`}

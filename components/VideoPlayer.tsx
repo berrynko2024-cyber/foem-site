@@ -27,6 +27,8 @@ export default function VideoPlayer({ video }: { video: ArtistVideo }) {
           src={thumbSrc}
           alt={video.title}
           fill
+          // 유튜브 썸네일은 이미 압축된 jpg라 Vercel 이미지 최적화(무료 한도 초과 시 402)를 거치지 않고 직접 로드
+          unoptimized
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           sizes="(max-width: 640px) 100vw, 50vw"
         />
