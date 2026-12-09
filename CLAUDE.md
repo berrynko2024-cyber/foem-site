@@ -35,6 +35,13 @@
 - **Phase 3 미착수**: Stripe / Supabase 연동 필요 (`.env.local` 없음)
 - **2025.05 추가 완료**: VideoGrid 개편 + 아티스트 페이지 재구성
 - **2026.05 업데이트**: 아래 변경사항 참고
+- **2026-12-09 세션 마감** — 이어서 할 일:
+  - ⏰ 12-15에 e12 전시 `past`로 변경 (DB + mockData, DB는 어드민 API로 해야 캐시 즉시 반영)
+  - 한글 Pretendard를 사이트 전체로 확대할지 사용자 결정 대기 (현재 전시 상세 페이지만)
+  - 임하정 e12 출품작 마지막 "Positive" 이미지 없음 → 사진 받으면 `works`에 추가
+  - 권영빈·김혜진 작가 프로필 없음 → 만들면 e12 works의 `artistSlug` 지정(→ Artist Page 버튼 자동 표시)
+  - 어드민 폼에 입력란 없는 필드: 전시 `slug`·`works`, 아트페어 `bannerImage` → 필요 시 폼에 추가
+  - 사용자 할 일: Search Console 사이트맵 재제출 + `/exhibitions/until-now-from-here-2026` 색인 요청
 
 ## 네비게이션 구조 (2026.05 기준)
 좌측: Home / Shop / Artists / Video / Art Fair / Exhibitions
