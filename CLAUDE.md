@@ -41,6 +41,7 @@
   - 임하정 e12 출품작 마지막 "Positive" 이미지 없음 → 사진 받으면 `works`에 추가
   - 권영빈·김혜진 작가 프로필 없음 → 만들면 e12 works의 `artistSlug` 지정(→ Artist Page 버튼 자동 표시)
   - 어드민 폼에 입력란 없는 필드: 전시 `slug`·`works`, 아트페어 `bannerImage` → 필요 시 폼에 추가
+  - 🔴 **Vercel 이미지 최적화 무료 한도 초과 (2026-12-10 발견)**: `/_next/image`가 **새 이미지**에 402 `OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED` 반환 (이미 변환된 기존 이미지는 정상). 유튜브 썸네일은 `unoptimized`로 해결함. 새 작품 업로드·새 전시 이미지도 깨질 수 있음 → 이미지 추가 후 반드시 `/_next/image?url=...&w=1200&q=75` 응답코드 확인. 근본 해결: Vercel Pro 결제 또는 `next.config.ts` `images.unoptimized: true`(사용자 결정 필요)
   - 사용자 할 일: Search Console 사이트맵 재제출 + `/exhibitions/until-now-from-here-2026` 색인 요청
 
 ## 네비게이션 구조 (2026.05 기준)
