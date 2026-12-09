@@ -2707,6 +2707,7 @@ export type ArtFair = {
   endDate: string;
   status: "current" | "upcoming" | "past";
   coverImage: string;
+  bannerImage?: string; // 메인 화면 아트페어 하이라이트용 가로 배너 (없으면 coverImage)
   description?: string;
   artworkIds?: string[];
 };
@@ -2723,6 +2724,7 @@ export const artFairs: ArtFair[] = [
     endDate: "2027-02-21",
     status: "upcoming",
     coverImage: "/art-fairs/art-karlsruhe-2027/poster.png",
+    bannerImage: "/art-fairs/art-karlsruhe-2027/banner.png",
   },
   {
     id: "f9",

@@ -116,17 +116,32 @@ export default async function HomePage() {
             <Link href={artFairPath(highlightFair)} className="group block">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center">
                 <div className="flex justify-center md:justify-start">
-                  <div className="relative w-full max-w-[360px] md:max-w-[420px] aspect-[4/5] overflow-hidden bg-[#e8f0eb]">
-                    <Image
-                      src={highlightFair.coverImage}
-                      alt={highlightFair.name}
-                      fill
-                      className="object-contain transition-transform duration-700 group-hover:scale-[1.03]"
-                      sizes="(max-width: 768px) 90vw, 420px"
-                      placeholder="blur"
-                      blurDataURL={getBlurDataUrl(highlightFair.coverImage)}
-                    />
-                  </div>
+                  {highlightFair.bannerImage ? (
+                    // 가로 배너: 원본 비율 그대로, 배경색 없이 칸 너비에 맞춤
+                    <div className="w-full overflow-hidden">
+                      <Image
+                        src={highlightFair.bannerImage}
+                        alt={highlightFair.name}
+                        width={0}
+                        height={0}
+                        style={{ width: "100%", height: "auto" }}
+                        className="transition-transform duration-700 group-hover:scale-[1.02]"
+                        sizes="(max-width: 768px) 90vw, 600px"
+                      />
+                    </div>
+                  ) : (
+                    <div className="relative w-full max-w-[360px] md:max-w-[420px] aspect-[4/5] overflow-hidden bg-[#e8f0eb]">
+                      <Image
+                        src={highlightFair.coverImage}
+                        alt={highlightFair.name}
+                        fill
+                        className="object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+                        sizes="(max-width: 768px) 90vw, 420px"
+                        placeholder="blur"
+                        blurDataURL={getBlurDataUrl(highlightFair.coverImage)}
+                      />
+                    </div>
+                  )}
                 </div>
                 <div>
                   <p

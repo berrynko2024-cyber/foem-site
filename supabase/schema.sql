@@ -160,3 +160,5 @@ CREATE POLICY "Public Read Art Fairs" ON art_fairs FOR SELECT USING (true);
 
 -- 2026-10-28: 아트페어 상세 URL을 /art-fair/{slug}로 (예: positions-berlin-2026). 없으면 id로 폴백
 ALTER TABLE art_fairs ADD COLUMN IF NOT EXISTS slug TEXT UNIQUE;
+-- 2026-12-09: 메인 화면 하이라이트용 가로 배너 (없으면 cover_image 사용)
+ALTER TABLE art_fairs ADD COLUMN IF NOT EXISTS banner_image TEXT;

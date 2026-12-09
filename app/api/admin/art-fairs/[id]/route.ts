@@ -20,7 +20,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
     const updatable = [
       "slug", "name", "venue", "location", "artists", "preview_date", "start_date", "end_date",
-      "status", "cover_image", "description", "artwork_ids", "booth_number",
+      "status", "cover_image", "banner_image", "description", "artwork_ids", "booth_number",
     ] as const;
 
     const patch: Record<string, unknown> = {};

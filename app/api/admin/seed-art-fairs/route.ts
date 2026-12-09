@@ -18,6 +18,7 @@ export async function GET() {
       end_date: fair.endDate,
       status: fair.status,
       cover_image: fair.coverImage,
+      banner_image: fair.bannerImage || null,
       description: fair.description || null,
       artwork_ids: fair.artworkIds || null,
       booth_number: fair.boothNumber || null,

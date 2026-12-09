@@ -87,6 +87,7 @@ type DbArtFairRow = {
   end_date: string;
   status: ArtFair["status"];
   cover_image: string;
+  banner_image: string | null;
   description: string | null;
   artwork_ids: string[] | null;
 };
@@ -180,6 +181,7 @@ export function mapDbArtFairToArtFair(dbFair: DbArtFairRow): ArtFair {
     endDate: dbFair.end_date,
     status: dbFair.status,
     coverImage: dbFair.cover_image,
+    bannerImage: dbFair.banner_image || undefined,
     description: dbFair.description || undefined,
     artworkIds: dbFair.artwork_ids || undefined,
   };
