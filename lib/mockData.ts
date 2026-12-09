@@ -2832,6 +2832,21 @@ export type Exhibition = {
     captionKo?: string;
     orientation?: 'portrait' | 'landscape' | 'square';
   }>;
+  // 출품작 목록 (작가별) — 전시 상세 페이지에만 표시, 샵과 무관
+  works?: ExhibitionWorkGroup[];
+};
+
+export type ExhibitionWorkGroup = {
+  artist: string;
+  artistKo?: string;
+  artistSlug?: string; // 작가 프로필이 있으면 링크
+  items: Array<{
+    title: string;
+    medium?: string;
+    dimensions?: string;
+    year?: string;
+    image?: string;
+  }>;
 };
 
 export const exhibitions: Exhibition[] = [
@@ -2855,6 +2870,452 @@ export const exhibitions: Exhibition[] = [
     status: "current",
     coverImage: "/exhibitions/until-now-from-here-2026/poster-v2.png",
     heroImage: "/exhibitions/until-now-from-here-2026/hero.jpg",
+    works: [
+      {
+        "artist": "Betty Moon",
+        "artistKo": "베티문",
+        "artistSlug": "betty-moon",
+        "items": [
+          {
+            "title": "Beyond the frame_stilled",
+            "medium": "Archival Pigment Print on Korean Traditional Paper (Hanji)",
+            "dimensions": "120 × 80 cm",
+            "year": "2023",
+            "image": "/exhibitions/until-now-from-here-2026/works/betty-moon-01.jpg"
+          },
+          {
+            "title": "Central park",
+            "medium": "Archival Pigment Print on Korean Traditional Paper (Hanji)",
+            "dimensions": "100 × 56.4 cm",
+            "year": "2021",
+            "image": "/exhibitions/until-now-from-here-2026/works/betty-moon-02.jpg"
+          },
+          {
+            "title": "Beyond the frame_imprint",
+            "medium": "Archival Pigment Print on Korean Traditional Paper (Hanji)",
+            "dimensions": "90 × 60 cm",
+            "year": "2026",
+            "image": "/exhibitions/until-now-from-here-2026/works/betty-moon-03.jpg"
+          },
+          {
+            "title": "Beyond the frame_composed",
+            "medium": "Archival Pigment Print on Korean Traditional Paper (Hanji)",
+            "dimensions": "90 × 60 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/betty-moon-04.jpg"
+          },
+          {
+            "title": "Beyond the frame_faded",
+            "medium": "Archival Pigment Print on Korean Traditional Paper (Hanji)",
+            "dimensions": "90 × 60 cm",
+            "year": "2023",
+            "image": "/exhibitions/until-now-from-here-2026/works/betty-moon-05.jpg"
+          },
+          {
+            "title": "mur mur",
+            "medium": "Archival Pigment Print on Korean Traditional Paper (Hanji)",
+            "dimensions": "60 × 40 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/betty-moon-06.jpg"
+          },
+          {
+            "title": "아름다운 것은 관심을 구하지 않는다",
+            "medium": "Archival Pigment Print on Korean Traditional Paper (Hanji)",
+            "dimensions": "30 × 42 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/betty-moon-07.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Young Jae Lee",
+        "artistKo": "이영재",
+        "artistSlug": "young-jae-lee",
+        "items": [
+          {
+            "title": "여행-01",
+            "medium": "Pigment print on paper",
+            "dimensions": "80 × 60 cm",
+            "year": "2019",
+            "image": "/exhibitions/until-now-from-here-2026/works/young-jae-lee-01.jpg"
+          },
+          {
+            "title": "여행-02",
+            "medium": "Pigment print on paper",
+            "dimensions": "60 × 80 cm",
+            "year": "2019",
+            "image": "/exhibitions/until-now-from-here-2026/works/young-jae-lee-02.jpg"
+          },
+          {
+            "title": "여행-03",
+            "medium": "Pigment print on paper",
+            "dimensions": "60 × 80 cm",
+            "year": "2019",
+            "image": "/exhibitions/until-now-from-here-2026/works/young-jae-lee-03.jpg"
+          },
+          {
+            "title": "Hope",
+            "medium": "Glass casting",
+            "dimensions": "26 × 15 × 7.5 cm",
+            "year": "2023",
+            "image": "/exhibitions/until-now-from-here-2026/works/young-jae-lee-04.jpg"
+          },
+          {
+            "title": "Dream-05",
+            "medium": "Glass casting",
+            "dimensions": "36 × 5.5 × 7 cm",
+            "year": "2026",
+            "image": "/exhibitions/until-now-from-here-2026/works/young-jae-lee-05.jpg"
+          },
+          {
+            "title": "Dawn",
+            "medium": "Glass casting",
+            "dimensions": "17 × 28 × 9 cm",
+            "year": "2023",
+            "image": "/exhibitions/until-now-from-here-2026/works/young-jae-lee-06.jpg"
+          },
+          {
+            "title": "Window",
+            "medium": "Glass casting",
+            "dimensions": "9 × 11 × 8 cm (ed. 1/3)",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/young-jae-lee-07.jpg"
+          },
+          {
+            "title": "도시풍경",
+            "medium": "Glass fusing",
+            "dimensions": "30 × 40 × 3.5 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/young-jae-lee-08.jpg"
+          },
+          {
+            "title": "도시풍경",
+            "medium": "Glass fusing",
+            "dimensions": "30 × 40 × 3.5 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/young-jae-lee-09.jpg"
+          },
+          {
+            "title": "도시풍경",
+            "medium": "Glass fusing",
+            "dimensions": "30 × 40 × 3.5 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/young-jae-lee-10.jpg"
+          },
+          {
+            "title": "도시풍경",
+            "medium": "Glass fusing",
+            "dimensions": "15 × 20 × 3.5 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/young-jae-lee-11.jpg"
+          },
+          {
+            "title": "도시풍경",
+            "medium": "Glass fusing",
+            "dimensions": "15 × 20 × 3.5 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/young-jae-lee-12.jpg"
+          },
+          {
+            "title": "도시풍경",
+            "medium": "Glass fusing",
+            "dimensions": "15 × 20 × 3.5 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/young-jae-lee-13.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Byeong Gwan Seo",
+        "artistKo": "서병관",
+        "artistSlug": "byeong-gwan-seo",
+        "items": [
+          {
+            "title": "The Forbidden Fruit",
+            "medium": "Steel, Acetylene welding",
+            "dimensions": "100 × 100 × 12 cm",
+            "year": "2022",
+            "image": "/exhibitions/until-now-from-here-2026/works/byeong-gwan-seo-01.jpg"
+          },
+          {
+            "title": "The Forbidden Fruit",
+            "medium": "Steel, Acetylene welding",
+            "dimensions": "90 × 90 × 15 cm",
+            "year": "2020",
+            "image": "/exhibitions/until-now-from-here-2026/works/byeong-gwan-seo-02.jpg"
+          },
+          {
+            "title": "The Forbidden Fruit",
+            "medium": "Steel, wood, Acetylene welding",
+            "dimensions": "45 × 41 × 7 cm",
+            "year": "2026",
+            "image": "/exhibitions/until-now-from-here-2026/works/byeong-gwan-seo-03.jpg"
+          },
+          {
+            "title": "The Forbidden Fruit",
+            "medium": "Steel, forging, Acetylene welding",
+            "dimensions": "20 × 25 × 34 cm",
+            "year": "2022",
+            "image": "/exhibitions/until-now-from-here-2026/works/byeong-gwan-seo-04.jpg"
+          },
+          {
+            "title": "The Forbidden Fruit",
+            "medium": "Steel, Acetylene welding",
+            "dimensions": "25 × 25 × 34 cm",
+            "year": "2022",
+            "image": "/exhibitions/until-now-from-here-2026/works/byeong-gwan-seo-05.jpg"
+          },
+          {
+            "title": "The Forbidden Fruit",
+            "medium": "Steel, forging, Acetylene welding",
+            "dimensions": "18 × 18 × 20 cm",
+            "year": "2026",
+            "image": "/exhibitions/until-now-from-here-2026/works/byeong-gwan-seo-06.jpg"
+          },
+          {
+            "title": "The Forbidden Fruit",
+            "medium": "Steel, Acetylene welding",
+            "dimensions": "27 × 27 × 6 cm",
+            "year": "2023",
+            "image": "/exhibitions/until-now-from-here-2026/works/byeong-gwan-seo-07.jpg"
+          },
+          {
+            "title": "The Forbidden Fruit",
+            "medium": "Steel, Acetylene welding",
+            "dimensions": "27 × 27 × 6 cm",
+            "year": "2023",
+            "image": "/exhibitions/until-now-from-here-2026/works/byeong-gwan-seo-08.jpg"
+          },
+          {
+            "title": "The Forbidden Fruit",
+            "medium": "Steel, forging, Acetylene welding",
+            "dimensions": "55 × 55 × 9 cm",
+            "year": "2023",
+            "image": "/exhibitions/until-now-from-here-2026/works/byeong-gwan-seo-09.jpg"
+          },
+          {
+            "title": "The Forbidden Fruit",
+            "medium": "Steel, Acetylene welding",
+            "dimensions": "25 × 25 × 5 cm",
+            "year": "2024",
+            "image": "/exhibitions/until-now-from-here-2026/works/byeong-gwan-seo-10.jpg"
+          },
+          {
+            "title": "The Forbidden Fruit",
+            "medium": "Steel, Acetylene welding",
+            "dimensions": "25 × 25 × 5 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/byeong-gwan-seo-11.jpg"
+          },
+          {
+            "title": "The Forbidden Fruit",
+            "medium": "Steel, Acetylene welding",
+            "dimensions": "25 × 25 × 5 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/byeong-gwan-seo-12.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Ha Jeong Lim",
+        "artistKo": "임하정",
+        "artistSlug": "ha-jeong-lim",
+        "items": [
+          {
+            "title": "點心_Engrave on one's heart",
+            "medium": "Glass, steel",
+            "dimensions": "30 × 30 × 20 cm",
+            "year": "2026",
+            "image": "/exhibitions/until-now-from-here-2026/works/ha-jeong-lim-01.jpg"
+          },
+          {
+            "title": "點心_Engrave on one's heart",
+            "medium": "Glass, steel",
+            "dimensions": "30 × 30 × 20 cm",
+            "year": "2026",
+            "image": "/exhibitions/until-now-from-here-2026/works/ha-jeong-lim-02.jpg"
+          },
+          {
+            "title": "Positive",
+            "medium": "Glass, steel",
+            "dimensions": "30 × 30 × 20 cm",
+            "year": "2026",
+            "image": "/exhibitions/until-now-from-here-2026/works/ha-jeong-lim-03.jpg"
+          },
+          {
+            "title": "Positive",
+            "medium": "Glass, steel",
+            "dimensions": "30 × 30 × 20 cm",
+            "year": "2026",
+            "image": "/exhibitions/until-now-from-here-2026/works/ha-jeong-lim-04.jpg"
+          },
+          {
+            "title": "Positive",
+            "medium": "Glass, steel",
+            "dimensions": "30 × 30 × 20 cm",
+            "year": "2026"
+          }
+        ]
+      },
+      {
+        "artist": "Jae Eun Jeong",
+        "artistKo": "정재은",
+        "artistSlug": "jae-eun-jeong",
+        "items": [
+          {
+            "title": "Interval_Kaleidoscope_gray",
+            "medium": "Mixed media on canvas",
+            "dimensions": "72.7 × 60.6 cm",
+            "year": "2026",
+            "image": "/exhibitions/until-now-from-here-2026/works/jae-eun-jeong-01.jpg"
+          },
+          {
+            "title": "Interval_Kaleidoscope_pink",
+            "medium": "Mixed media on canvas",
+            "dimensions": "97 × 162.2 cm",
+            "year": "2026",
+            "image": "/exhibitions/until-now-from-here-2026/works/jae-eun-jeong-02.jpg"
+          },
+          {
+            "title": "Interval 1-1",
+            "medium": "Mixed media on canvas",
+            "dimensions": "90 × 72 cm",
+            "year": "2026",
+            "image": "/exhibitions/until-now-from-here-2026/works/jae-eun-jeong-03.jpg"
+          },
+          {
+            "title": "Interval 212",
+            "medium": "Mixed media on canvas",
+            "dimensions": "55 × 55 cm",
+            "year": "2015",
+            "image": "/exhibitions/until-now-from-here-2026/works/jae-eun-jeong-04.jpg"
+          },
+          {
+            "title": "Interval 213",
+            "medium": "Mixed media on canvas",
+            "dimensions": "55 × 55 cm",
+            "year": "2015",
+            "image": "/exhibitions/until-now-from-here-2026/works/jae-eun-jeong-05.jpg"
+          },
+          {
+            "title": "Interval 1-2",
+            "medium": "Mixed media on canvas",
+            "dimensions": "Circle 60 cm",
+            "year": "2024",
+            "image": "/exhibitions/until-now-from-here-2026/works/jae-eun-jeong-06.jpg"
+          },
+          {
+            "title": "Interval 202",
+            "medium": "Mixed media on canvas",
+            "dimensions": "31.8 × 40.9 cm",
+            "year": "2018",
+            "image": "/exhibitions/until-now-from-here-2026/works/jae-eun-jeong-07.jpg"
+          },
+          {
+            "title": "Interval re-2",
+            "medium": "Mixed media on canvas",
+            "dimensions": "D 40 cm",
+            "year": "2024",
+            "image": "/exhibitions/until-now-from-here-2026/works/jae-eun-jeong-08.jpg"
+          },
+          {
+            "title": "Interval 203",
+            "medium": "Mixed media on canvas",
+            "dimensions": "D 50 cm",
+            "year": "2024",
+            "image": "/exhibitions/until-now-from-here-2026/works/jae-eun-jeong-09.jpg"
+          },
+          {
+            "title": "Interval 19",
+            "medium": "Mixed media on canvas",
+            "dimensions": "72.7 × 50 cm",
+            "year": "2018",
+            "image": "/exhibitions/until-now-from-here-2026/works/jae-eun-jeong-10.jpg"
+          },
+          {
+            "title": "Interval line",
+            "medium": "Mixed media on canvas",
+            "dimensions": "45.5 × 53 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/jae-eun-jeong-11.jpg"
+          },
+          {
+            "title": "Kaleidoscope_Jaeeun Jeong",
+            "medium": "Single-channel video",
+            "dimensions": "3 min 40 sec",
+            "image": "/exhibitions/until-now-from-here-2026/works/jae-eun-jeong-12.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Youngbeen Kwon",
+        "artistKo": "권영빈",
+        "items": [
+          {
+            "title": "찰나의 밀도",
+            "medium": "Oil and acrylic on canvas",
+            "dimensions": "130.3 × 324.4 cm",
+            "year": "2026",
+            "image": "/exhibitions/until-now-from-here-2026/works/youngbeen-kwon-01.jpg"
+          },
+          {
+            "title": "Burst forth",
+            "medium": "Acrylic on canvas",
+            "dimensions": "90.9 × 60.6 cm",
+            "year": "2026",
+            "image": "/exhibitions/until-now-from-here-2026/works/youngbeen-kwon-02.jpg"
+          },
+          {
+            "title": "Burst forth",
+            "medium": "Acrylic on canvas",
+            "dimensions": "90.9 × 60.6 cm",
+            "year": "2026",
+            "image": "/exhibitions/until-now-from-here-2026/works/youngbeen-kwon-03.jpg"
+          },
+          {
+            "title": "Eruption",
+            "medium": "Oil on canvas",
+            "dimensions": "90.9 × 60.6 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/youngbeen-kwon-04.jpg"
+          },
+          {
+            "title": "너이기도 했다가",
+            "medium": "Oil on canvas",
+            "dimensions": "33.4 × 53 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/youngbeen-kwon-05.jpg"
+          },
+          {
+            "title": "Inchoate",
+            "medium": "Charcoal on canvas",
+            "dimensions": "45.5 × 33.4 cm",
+            "year": "2025",
+            "image": "/exhibitions/until-now-from-here-2026/works/youngbeen-kwon-06.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Hyejin Kim",
+        "artistKo": "김혜진",
+        "items": [
+          {
+            "title": "자개장",
+            "medium": "Acrylic on canvas",
+            "dimensions": "38 × 45.5 cm",
+            "year": "2020",
+            "image": "/exhibitions/until-now-from-here-2026/works/hyejin-kim-01.jpg"
+          },
+          {
+            "title": "어머니들과 나",
+            "medium": "Acrylic on canvas",
+            "dimensions": "38 × 76 cm",
+            "year": "2020",
+            "image": "/exhibitions/until-now-from-here-2026/works/hyejin-kim-02.jpg"
+          }
+        ]
+      }
+    ],
     description: "FOEM 2026: Until Now, From Here\n함께해서 고마웠던 한 해\n\n전시 서문\n\nFOEM, Field of Emotions. '필드'에는 여러 겹의 뜻이 있습니다. 감정이 펼쳐지는 무대, 감정을 새롭게 바라보는 시야, 저마다 다른 분야. FOEM은 그 의미들이 겹치는 자리입니다.\n\n빛이 내려앉은 인화지, 겹겹이 쌓인 물감, 녹았다 굳은 유리, 차갑고 무거운 철. 물성은 다르지만, 올해 작가들이 만든 것은 결국 하나의 무대였습니다. 빛이 머문 순간, 굳어 버린 시간, 비어 있는 자리가 작품이 되었습니다.\n\n2026년, 작품들은 서울에서 베를린까지 새로운 관객을 만났습니다. POSITIONS Berlin에서 작품 앞에 오래 머물던 관객들은 우리가 이 일을 하는 이유를 다시 일깨워 주었습니다.\n\n베티문은 사물과 교감하는 고요한 순간을 사진에 담고, 이영재는 유리를 통과하는 빛으로 지나가는 시간이 잠시 머무는 자리를 만듭니다. 임하정은 색유리를 녹여 겹치는 퓨징 기법으로 빛이 스며드는 작품을 만들고, 서병관은 불꽃으로 속을 비운 철의 선악과로 욕망과 공허, 그리고 서로를 지탱하며 이루는 회복을 이야기합니다. 정재은은 선과 색면, 건축적 이미지를 겹쳐 보이지 않는 기억과 보이는 형태 사이의 '간격(Interval)'을 펼칩니다. 서로 다른 길을 걸어온 작품들이 같은 무대 위에서 만납니다.\n\n이번 전시는 한 해를 닫고 새로운 시작을 여는 자리입니다. 'Until Now'는 함께 걸어온 시간을, 'From Here'는 여기서 다시 시작될 시간을 말합니다. 이번에 함께한 권영빈, 김혜진 작가는 FOEM이 2027년 새로운 작가들과 열어 갈 다음 장을 미리 보여 줍니다.\n\n마음을 다해 준 작가들과 작품을 아껴 주신 컬렉터, 관객 여러분께 감사드립니다. 올 한 해, 정말 수고 많으셨습니다.\n\n— FOEM\n\n참여 작가  베티문, 이영재, 임하정, 서병관, 정재은, 권영빈, 김혜진",
     orientation: "portrait",
   },

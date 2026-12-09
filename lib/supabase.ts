@@ -70,6 +70,7 @@ type DbExhibitionRow = {
   video_url: string | null;
   orientation: Exhibition["orientation"] | null;
   photos: Exhibition["photos"] | null;
+  works: Exhibition["works"] | null;
 };
 
 type DbArtFairRow = {
@@ -159,6 +160,7 @@ export function mapDbExhibitionToExhibition(dbEx: DbExhibitionRow): Exhibition {
     videoUrl: dbEx.video_url || undefined,
     orientation: dbEx.orientation || undefined,
     photos: dbEx.photos && dbEx.photos.length > 0 ? dbEx.photos : undefined,
+    works: dbEx.works && dbEx.works.length > 0 ? dbEx.works : undefined,
   };
 }
 

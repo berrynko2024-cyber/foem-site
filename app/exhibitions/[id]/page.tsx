@@ -6,6 +6,7 @@ import { exhibitions as mockExhibitions } from "@/lib/mockData";
 import { supabase, mapDbExhibitionToExhibition } from "@/lib/supabase";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import { ExhibitionGallery } from "./ExhibitionGallery";
+import { ExhibitionWorks } from "./ExhibitionWorks";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -83,6 +84,16 @@ export default async function ExhibitionDetailPage({ params }: Props) {
     alternateName: [ex.titleEn, ex.subtitleKo].filter(Boolean),
     description: ex.description || ex.descriptionKo || undefined,
     performer: ex.artists.map((name) => ({ "@type": "Person", name })),
+    workFeatured: ex.works?.flatMap((g) =>
+      g.items.map((w) => ({
+        "@type": "VisualArtwork",
+        name: w.title,
+        creator: { "@type": "Person", name: g.artistKo ? `${g.artist} (${g.artistKo})` : g.artist },
+        artMedium: w.medium,
+        dateCreated: w.year,
+        image: w.image ? `https://www.foem.co.kr${w.image}` : undefined,
+      }))
+    ),
     startDate: ex.startDate,
     endDate: ex.endDate,
     image: coverUrl,
@@ -254,6 +265,9 @@ export default async function ExhibitionDetailPage({ params }: Props) {
 
         </div>
       </section>
+
+      {/* 2.5 출품작 목록 (작가별) */}
+      {ex.works && ex.works.length > 0 && <ExhibitionWorks groups={ex.works} title={ex.title} />}
 
       {/* 3. 전시 사진 — 3열 정사각형, 클릭 시 원본 보기 */}
       {ex.photos && ex.photos.length > 0 && (

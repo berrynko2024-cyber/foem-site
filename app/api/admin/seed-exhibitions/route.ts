@@ -24,6 +24,7 @@ export async function GET() {
       video_url: ex.videoUrl || null,
       orientation: ex.orientation || null,
       photos: ex.photos || [],
+      works: ex.works || [],
     }));
 
     const { data, error } = await supabase

@@ -123,6 +123,8 @@ CREATE TABLE IF NOT EXISTS exhibitions (
 );
 -- 2026-12-09: 한글 부제
 ALTER TABLE exhibitions ADD COLUMN IF NOT EXISTS subtitle_ko TEXT;
+-- 2026-12-09: 출품작 목록 (작가별 그룹, 상세 페이지 전용)
+ALTER TABLE exhibitions ADD COLUMN IF NOT EXISTS works JSONB DEFAULT '[]';
 
 CREATE TABLE IF NOT EXISTS art_fairs (
   id TEXT PRIMARY KEY,
