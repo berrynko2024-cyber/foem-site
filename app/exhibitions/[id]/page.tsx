@@ -207,7 +207,7 @@ export default async function ExhibitionDetailPage({ params }: Props) {
               {ex.description && (
                 <div className="space-y-5 text-[1.02rem] text-[#3A3A3A]">
                   {ex.description.split("\n\n").map((para, i) => (
-                    <p key={i} style={{ lineHeight: "1.9", whiteSpace: "pre-line" }}>
+                    <p key={i} style={{ lineHeight: "1.9", whiteSpace: "pre-line", wordBreak: "keep-all" }}>
                       {para}
                     </p>
                   ))}
