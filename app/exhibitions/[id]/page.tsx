@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     formatDateRange(ex.startDate, ex.endDate),
     ex.artists.length ? `참여 작가: ${ex.artists.join(", ")}` : undefined,
   ].filter(Boolean).join(" · ");
-  const body = (ex.description || ex.descriptionKo || "").replace(/\s+/g, " ").trim();
+  const body = (ex.description || ex.descriptionKo || "").replace(/^# /gm, "").replace(/\s+/g, " ").trim();
   const full = body ? `${summary}. ${body}` : summary;
   const description = full.length > 300 ? `${full.slice(0, 299)}…` : full;
   const pageTitle = ex.subtitleKo ? `${ex.title} — ${ex.subtitleKo}` : ex.title;
@@ -93,7 +93,7 @@ export default async function ExhibitionDetailPage({ params }: Props) {
     name: ex.title,
     url: `https://www.foem.co.kr${exhibitionPath(ex)}`,
     alternateName: [ex.titleEn, ex.subtitleKo].filter(Boolean),
-    description: ex.description || ex.descriptionKo || undefined,
+    description: (ex.description || ex.descriptionKo)?.replace(/^# /gm, "") || undefined,
     performer: ex.artists.map((name) => ({ "@type": "Person", name })),
     workFeatured: ex.works?.flatMap((g) =>
       g.items.map((w) => ({
@@ -255,11 +255,22 @@ export default async function ExhibitionDetailPage({ params }: Props) {
             <div className="space-y-10">
               {ex.description && (
                 <div className="space-y-5 text-[1.02rem] text-[#3A3A3A]">
-                  {ex.description.split("\n\n").map((para, i) => (
-                    <p key={i} style={{ lineHeight: "1.9", whiteSpace: "pre-line", wordBreak: "keep-all" }}>
-                      {para}
-                    </p>
-                  ))}
+                  {ex.description.split("\n\n").map((para, i) =>
+                    // "# "로 시작하는 문단은 서문 제목 (굵게·크게)
+                    para.startsWith("# ") ? (
+                      <h2
+                        key={i}
+                        className="text-xl md:text-2xl font-bold text-[#1A1A1A] leading-snug !mb-8"
+                        style={{ fontFamily: FONT_BODY, whiteSpace: "pre-line", wordBreak: "keep-all" }}
+                      >
+                        {para.slice(2)}
+                      </h2>
+                    ) : (
+                      <p key={i} style={{ lineHeight: "1.9", whiteSpace: "pre-line", wordBreak: "keep-all" }}>
+                        {para}
+                      </p>
+                    )
+                  )}
                 </div>
               )}
               {ex.descriptionKo && (
