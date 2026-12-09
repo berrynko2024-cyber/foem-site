@@ -125,6 +125,8 @@ CREATE TABLE IF NOT EXISTS exhibitions (
 ALTER TABLE exhibitions ADD COLUMN IF NOT EXISTS subtitle_ko TEXT;
 -- 2026-12-09: 출품작 목록 (작가별 그룹, 상세 페이지 전용)
 ALTER TABLE exhibitions ADD COLUMN IF NOT EXISTS works JSONB DEFAULT '[]';
+-- 2026-12-09: URL slug (/exhibitions/until-now-from-here-2026). 예전 id 주소는 slug 주소로 308 이동
+ALTER TABLE exhibitions ADD COLUMN IF NOT EXISTS slug TEXT UNIQUE;
 
 CREATE TABLE IF NOT EXISTS art_fairs (
   id TEXT PRIMARY KEY,

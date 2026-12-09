@@ -14,6 +14,7 @@ import {
 } from "@/lib/supabase";
 import { artFairPath } from "@/lib/artFairStatus";
 import { artworkPath } from "@/lib/artworkPath";
+import { exhibitionPath } from "@/lib/exhibitionPath";
 
 const BASE = "https://www.foem.co.kr";
 
@@ -100,7 +101,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const exhibitionPages: MetadataRoute.Sitemap = exhibitions.map((e) => {
     const cover = toAbsoluteUrl(e.coverImage);
     return {
-      url: `${BASE}/exhibitions/${e.id}`,
+      url: `${BASE}${exhibitionPath(e)}`,
       lastModified: now,
       priority: 0.6,
       changeFrequency: "monthly" as const,

@@ -19,7 +19,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     const supabase = getSupabaseAdmin();
 
     const updatable = [
-      "title", "title_en", "subtitle_ko", "artists", "venue", "location", "start_date", "end_date",
+      "title", "title_en", "subtitle_ko", "slug", "artists", "venue", "location", "start_date", "end_date",
       "status", "cover_image", "hero_image", "description", "description_ko",
       "video_url", "orientation", "photos", "works",
     ] as const;

@@ -1,19 +1,25 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { exhibitions as mockExhibitions } from "@/lib/mockData";
 import { supabase, mapDbExhibitionToExhibition } from "@/lib/supabase";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import { ExhibitionGallery } from "./ExhibitionGallery";
 import { ExhibitionWorks } from "./ExhibitionWorks";
+import { exhibitionPath } from "@/lib/exhibitionPath";
 
 type Props = { params: Promise<{ id: string }> };
 
-async function getExhibition(id: string) {
-  const { data } = await supabase.from("exhibitions").select("*").eq("id", id).maybeSingle();
+// URL 세그먼트는 slug(until-now-from-here-2026) 또는 예전 id(e12) 둘 다 받는다 — slug가 아닌 주소로 오면 slug 주소로 308 이동
+async function getExhibition(raw: string) {
+  const key = decodeURIComponent(raw).toLowerCase();
+  const { data: bySlug } = await supabase.from("exhibitions").select("*").eq("slug", key).maybeSingle();
+  const { data } = bySlug
+    ? { data: bySlug }
+    : await supabase.from("exhibitions").select("*").eq("id", key).maybeSingle();
   if (data) return mapDbExhibitionToExhibition(data);
-  return mockExhibitions.find((e) => e.id === id);
+  return mockExhibitions.find((e) => e.slug === key || e.id === key);
 }
 
 // 공개 페이지는 ISR 캐시(최대 1시간) — 어드민·결제에서 데이터가 바뀌면 lib/revalidate.ts로 즉시 무효화
@@ -48,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [{ url: ex.coverImage }],
     },
     alternates: {
-      canonical: `https://www.foem.co.kr/exhibitions/${id}`,
+      canonical: `https://www.foem.co.kr${exhibitionPath(ex)}`,
     },
   };
 }
@@ -71,6 +77,7 @@ export default async function ExhibitionDetailPage({ params }: Props) {
   const { id } = await params;
   const ex = await getExhibition(id);
   if (!ex) notFound();
+  if (ex.slug && id !== ex.slug) permanentRedirect(exhibitionPath(ex));
   const hasDescription = ex.description || ex.descriptionKo || ex.videoUrl;
 
   const coverUrl = ex.coverImage?.startsWith("http")
@@ -81,6 +88,7 @@ export default async function ExhibitionDetailPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "ExhibitionEvent",
     name: ex.title,
+    url: `https://www.foem.co.kr${exhibitionPath(ex)}`,
     alternateName: [ex.titleEn, ex.subtitleKo].filter(Boolean),
     description: ex.description || ex.descriptionKo || undefined,
     performer: ex.artists.map((name) => ({ "@type": "Person", name })),

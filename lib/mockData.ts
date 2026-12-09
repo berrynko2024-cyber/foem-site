@@ -2811,6 +2811,7 @@ export const artFairs: ArtFair[] = [
 
 export type Exhibition = {
   id: string;
+  slug?: string; // URL용 (until-now-from-here-2026). 없으면 id로 접근
   title: string;
   titleEn?: string;
   subtitleKo?: string;
@@ -2852,6 +2853,7 @@ export type ExhibitionWorkGroup = {
 export const exhibitions: Exhibition[] = [
   {
     id: "e12",
+    slug: "until-now-from-here-2026",
     title: "UNTIL NOW, FROM HERE",
     titleEn: "FOEM GROUP EXHIBITION 2026",
     subtitleKo: "함께해서 고마웠던 한 해",
@@ -3321,6 +3323,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: "e10",
+    slug: "betty-moon-beyond-the-frame-2026",
     title: 'bettymoon photographs "beyond the frame"',
     artists: ["Betty Moon"],
     location: "Seoul, Korea",
@@ -3332,6 +3335,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: "e11",
+    slug: "painting-with-light-2026",
     title: "빛, 그림을 그리다",
     titleEn: "Painting with Light",
     artists: ["Betty Moon", "Ha Jeong Lim"],
@@ -3381,6 +3385,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: "e1",
+    slug: "field-of-emotions-2026",
     title: "Field of Emotions — Group Exhibition",
     artists: ["Betty Moon", "Uiyeong Park", "Harin J"],
     venue: "FOEM Gallery",
@@ -3393,6 +3398,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: "e7",
+    slug: "tide-from-0-to-25-2026",
     title: "T.I.D.E — From 0 to 25: Erasing Boundaries, 25 Perspectives",
     artists: ["Betty Moon", "Uiyeong Park", "Seong Eun Park", "Harin J", "Byeong-gwan Seo", "Jae Eun Jeong", "Young Jae Lee", "Insue Kim"],
     venue: "수원시 만석전시관 제1전시실",
@@ -3406,6 +3412,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: "e8",
+    slug: "tide-x-abijou-2025",
     title: "T.I.D.E X Abijou: Beauty in Our Mind",
     artists: ["Betty Moon", "Uiyeong Park", "Seong Eun Park", "Harin J", "Byeong-gwan Seo", "Jae Eun Jeong", "Young Jae Lee", "Insue Kim"],
     venue: "Noblesse Collection",
@@ -3419,6 +3426,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: "e9",
+    slug: "beyond-the-mirror-2025",
     title: "Beyond the Mirror — 본질을 향하여",
     artists: ["Betty Moon", "Uiyeong Park", "Seong Eun Park", "Harin J", "Byeong-gwan Seo", "Jae Eun Jeong", "Young Jae Lee", "Insue Kim"],
     venue: "Gallery ArtewIth",
@@ -3432,6 +3440,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: "e5",
+    slug: "layered-light-2025",
     title: "Layered Light",
     artists: ["Harin J"],
     venue: "FOEM Gallery",
@@ -3444,6 +3453,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: "e6",
+    slug: "golden-ground-2025",
     title: "Golden Ground",
     artists: ["Sung Eun Park", "Betty Moon"],
     venue: "Gallery Hyundai",
@@ -3456,6 +3466,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: "e4",
+    slug: "mother-nature-2024",
     title: "Mother Nature 2024",
     artists: ["Betty Moon"],
     venue: "Seoul, Korea",
