@@ -34,7 +34,11 @@ export function ExhibitionWorks({ groups, title }: { groups: ExhibitionWorkGroup
                   {g.artist}
                 </span>
               )}
-              {g.artistKo && <span className="text-sm text-[#5a9e72]">{g.artistKo}</span>}
+              {g.artistKo && (
+                <span className="text-xl md:text-2xl font-bold text-[#5a9e72] tracking-[-0.01em]">
+                  {g.artistKo}
+                </span>
+              )}
             </h2>
 
             <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-5 gap-y-8">
