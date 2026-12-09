@@ -2671,7 +2671,8 @@ export const artistVideos: ArtistVideo[] = [
     artistSlug: "young-jae-lee",
     artistName: "Young Jae Lee",
     title: "Young Jae Lee — Glass Artist",
-    url: "https://youtu.be/4145YTRnG4E",
+    url: "https://www.youtube.com/watch?v=UGtihz4GmWQ",
+    thumbnail: "https://img.youtube.com/vi/UGtihz4GmWQ/maxresdefault.jpg",
   },
   {
     id: "v3",
