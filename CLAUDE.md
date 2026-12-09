@@ -192,6 +192,10 @@ cd /Users/ko/Projects/foem-site && npm run dev
 - 전시 `subtitleKo`(DB `subtitle_ko`, 2026-12-09 추가): 상세 페이지 녹색 영문 부제 아래 표시 + `<title>`·메타 설명에 포함. 어드민 폼 "한글 부제" 입력란
 - 전시 `works`(DB `works` JSONB, 2026-12-09 추가): 작가별 출품작 목록 `[{artist, artistKo, artistSlug?, items:[{title, medium, dimensions, year, image?}]}]` → 상세 페이지 "Works" 섹션(작은 썸네일, **가격 표시 안 함**, 샵과 무관). 어드민 폼에는 입력란 없음 → DB 직접 수정
   - e12 출품작 57점 / 이미지 `public/exhibitions/until-now-from-here-2026/works/{artist-slug}-{nn}.jpg` (원본: 바탕화면 룩인사이드 갤러리 폴더 PDF). 임하정 마지막 Positive는 이미지 없음(점선 박스)
+- 전시 상세 URL (slug) — 2026-12-09: `exhibitions.slug` 컬럼 (DB + mockData). 형식 `{영문-제목}-{연도}` (`until-now-from-here-2026`, `betty-moon-beyond-the-frame-2026`). 10개 전시 모두 지정
+  - 링크는 항상 `exhibitionPath(ex)` (`lib/exhibitionPath.ts`) 사용 — `/exhibitions/${ex.id}` 직접 쓰지 말 것
+  - 예전 id 주소(`/exhibitions/e12`)는 slug 주소로 308 이동. 새 전시 추가 시 slug도 DB에 지정 (어드민 폼엔 입력란 없음)
+  - ⚠️ DB 컬럼 추가 직후 로컬 빌드는 `.next/cache/fetch-cache`의 예전 응답(최대 1시간)을 재사용함 → 새 컬럼이 안 보이면 그 폴더 지우고 다시 빌드
 - 상세 제목(h1)은 쉼표 뒤에서 자동 줄바꿈 (UNTIL NOW, / FROM HERE)
 - 상세 메타 설명 = 제목·부제·기간·참여작가 요약 + 서문 앞부분 (300자 제한), JSON-LD에 performer(작가 목록)
 - 상세 페이지 히어로: `heroImage` 있으면 잘림 없이 전체폭·원본비율로 표시(← Exhibitions 링크는 이미지 위 별도 줄), 없으면 풀스크린 `coverImage`
