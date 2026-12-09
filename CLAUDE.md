@@ -187,7 +187,11 @@ cd /Users/ko/Projects/foem-site && npm run dev
 - 최신 추가: **e12 "UNTIL NOW, FROM HERE"** / 부제 FOEM GROUP EXHIBITION 2026 / 2026-12-09 ~ 12-14 / 장소 의도적으로 비움(사용자 요청) / 포스터 `public/exhibitions/until-now-from-here-2026/poster-v2.png`
   - 참여작가 7명: Betty Moon, Young Jae Lee, Byeong Gwan Seo, Ha Jeong Lim, Jae Eun Jeong, Youngbeen Kwon, Hyejin Kim (뒤 2명은 작가 프로필 없음)
   - ⏰ status: 12-09 `current`로 변경 완료 ✅ / 12-15에 `past`로 변경 필요
-  - 상세 상단 배너: `hero.jpg`(가로형, `heroImage`) / 서문: `description` 필드
+  - 상세 상단 배너: `hero.jpg`(가로형, `heroImage`) / 서문: `description` 필드 / 한글 부제 `subtitleKo` "함께해서 고마웠던 한 해"
+  - 참여작가는 `"Betty Moon (베티문)"` 형식(영문+한글) — 검색 노출용
+- 전시 `subtitleKo`(DB `subtitle_ko`, 2026-12-09 추가): 상세 페이지 녹색 영문 부제 아래 표시 + `<title>`·메타 설명에 포함. 어드민 폼 "한글 부제" 입력란
+- 상세 제목(h1)은 쉼표 뒤에서 자동 줄바꿈 (UNTIL NOW, / FROM HERE)
+- 상세 메타 설명 = 제목·부제·기간·참여작가 요약 + 서문 앞부분 (300자 제한), JSON-LD에 performer(작가 목록)
 - 상세 페이지 히어로: `heroImage` 있으면 잘림 없이 전체폭·원본비율로 표시(← Exhibitions 링크는 이미지 위 별도 줄), 없으면 풀스크린 `coverImage`
 - 목록 카드: portrait 포스터는 배경색 없음(크림 배경 그대로)
 
