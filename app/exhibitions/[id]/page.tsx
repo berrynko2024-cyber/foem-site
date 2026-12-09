@@ -27,12 +27,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const ex = await getExhibition(id);
   if (!ex) return {};
+  // 검색 결과용 요약: 제목·부제·한글 부제·기간·참여 작가(한글 이름 포함) → 서문 앞부분
+  const summary = [
+    [ex.title, ex.titleEn].filter(Boolean).join(" — "),
+    ex.subtitleKo,
+    formatDateRange(ex.startDate, ex.endDate),
+    ex.artists.length ? `참여 작가: ${ex.artists.join(", ")}` : undefined,
+  ].filter(Boolean).join(" · ");
+  const body = (ex.description || ex.descriptionKo || "").replace(/\s+/g, " ").trim();
+  const full = body ? `${summary}. ${body}` : summary;
+  const description = full.length > 300 ? `${full.slice(0, 299)}…` : full;
+  const pageTitle = ex.subtitleKo ? `${ex.title} — ${ex.subtitleKo}` : ex.title;
   return {
-    title: ex.title,
-    description: ex.description ?? `${ex.title} by ${ex.artists.join(", ")}`,
+    title: pageTitle,
+    description,
     openGraph: {
-      title: `${ex.title} — FOEM`,
-      description: ex.description ?? `${ex.title} by ${ex.artists.join(", ")}`,
+      title: `${pageTitle} — FOEM`,
+      description,
       images: [{ url: ex.coverImage }],
     },
     alternates: {
@@ -69,7 +80,9 @@ export default async function ExhibitionDetailPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "ExhibitionEvent",
     name: ex.title,
+    alternateName: [ex.titleEn, ex.subtitleKo].filter(Boolean),
     description: ex.description || ex.descriptionKo || undefined,
+    performer: ex.artists.map((name) => ({ "@type": "Person", name })),
     startDate: ex.startDate,
     endDate: ex.endDate,
     image: coverUrl,
@@ -153,14 +166,28 @@ export default async function ExhibitionDetailPage({ params }: Props) {
               className="text-[2.6rem] sm:text-[3.2rem] md:text-[3.8rem] font-bold uppercase text-[#1A1A1A] leading-[0.93] mb-4 tracking-[-0.02em]"
               style={{ fontFamily: "var(--font-oswald)" }}
             >
-              {ex.title}
+              {/* 쉼표 뒤에서 줄바꿈 (UNTIL NOW, / FROM HERE) */}
+              {ex.title.split(/,\s+/).map((part, i, arr) => (
+                <span key={i}>
+                  {part}
+                  {i < arr.length - 1 && <>,<br /></>}
+                </span>
+              ))}
             </h1>
             {ex.titleEn && (
               <p
-                className="text-lg sm:text-xl md:text-2xl font-bold uppercase text-[#268042] leading-tight mb-10 tracking-[-0.01em]"
+                className={`text-lg sm:text-xl md:text-2xl font-bold uppercase text-[#268042] leading-tight tracking-[-0.01em] ${ex.subtitleKo ? "mb-3" : "mb-10"}`}
                 style={{ fontFamily: "var(--font-oswald)" }}
               >
                 {ex.titleEn}
+              </p>
+            )}
+            {ex.subtitleKo && (
+              <p
+                className="text-base sm:text-lg md:text-xl font-semibold text-[#5a9e72] leading-snug mb-10"
+                style={{ wordBreak: "keep-all" }}
+              >
+                {ex.subtitleKo}
               </p>
             )}
 

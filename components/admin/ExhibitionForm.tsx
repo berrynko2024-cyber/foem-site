@@ -10,6 +10,7 @@ type ExhibitionFormData = {
   id: string;
   title: string;
   title_en: string;
+  subtitle_ko: string;
   artists: string; // comma-separated
   venue: string;
   location: string;
@@ -29,6 +30,7 @@ const emptyForm: ExhibitionFormData = {
   id: "",
   title: "",
   title_en: "",
+  subtitle_ko: "",
   artists: "",
   venue: "",
   location: "",
@@ -169,6 +171,7 @@ export default function ExhibitionForm({
       id: form.id.trim(),
       title: form.title.trim(),
       title_en: form.title_en.trim() || undefined,
+      subtitle_ko: form.subtitle_ko.trim() || null,
       artists: form.artists.split(",").map((s) => s.trim()).filter(Boolean),
       venue: form.venue.trim() || undefined,
       location: form.location.trim(),
@@ -242,6 +245,10 @@ export default function ExhibitionForm({
         <div>
           <label className={labelClass}>Title (English, 선택)</label>
           <input className={inputClass} value={form.title_en} onChange={(e) => set("title_en", e.target.value)} />
+        </div>
+        <div>
+          <label className={labelClass}>한글 부제 (선택)</label>
+          <input className={inputClass} value={form.subtitle_ko} onChange={(e) => set("subtitle_ko", e.target.value)} />
         </div>
       </div>
 

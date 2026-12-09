@@ -26,6 +26,7 @@ export async function POST(req: NextRequest) {
         id: body.id,
         title: body.title,
         title_en: body.title_en || null,
+        subtitle_ko: body.subtitle_ko || null,
         artists: body.artists ?? [],
         venue: body.venue || null,
         location: body.location,

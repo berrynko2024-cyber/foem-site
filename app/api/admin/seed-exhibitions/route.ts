@@ -10,6 +10,7 @@ export async function GET() {
       id: ex.id,
       title: ex.title,
       title_en: ex.titleEn || null,
+      subtitle_ko: ex.subtitleKo || null,
       artists: ex.artists,
       venue: ex.venue || null,
       location: ex.location,

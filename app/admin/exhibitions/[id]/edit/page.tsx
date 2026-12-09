@@ -37,6 +37,7 @@ export default async function EditExhibitionPage({
           id: data.id,
           title: data.title ?? "",
           title_en: data.title_en ?? "",
+          subtitle_ko: data.subtitle_ko ?? "",
           artists: (data.artists ?? []).join(", "),
           venue: data.venue ?? "",
           location: data.location ?? "",

@@ -2813,6 +2813,7 @@ export type Exhibition = {
   id: string;
   title: string;
   titleEn?: string;
+  subtitleKo?: string;
   artists: string[];
   venue?: string;
   location: string;
@@ -2838,14 +2839,15 @@ export const exhibitions: Exhibition[] = [
     id: "e12",
     title: "UNTIL NOW, FROM HERE",
     titleEn: "FOEM GROUP EXHIBITION 2026",
+    subtitleKo: "함께해서 고마웠던 한 해",
     artists: [
-      "Betty Moon",
-      "Young Jae Lee",
-      "Byeong Gwan Seo",
-      "Ha Jeong Lim",
-      "Jae Eun Jeong",
-      "Youngbeen Kwon",
-      "Hyejin Kim",
+      "Betty Moon (베티문)",
+      "Young Jae Lee (이영재)",
+      "Byeong Gwan Seo (서병관)",
+      "Ha Jeong Lim (임하정)",
+      "Jae Eun Jeong (정재은)",
+      "Youngbeen Kwon (권영빈)",
+      "Hyejin Kim (김혜진)",
     ],
     location: "",
     startDate: "2026-12-09",

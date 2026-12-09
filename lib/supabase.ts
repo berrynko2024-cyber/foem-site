@@ -56,6 +56,7 @@ type DbExhibitionRow = {
   id: string;
   title: string;
   title_en: string | null;
+  subtitle_ko: string | null;
   artists: string[] | null;
   venue: string | null;
   location: string;
@@ -144,6 +145,7 @@ export function mapDbExhibitionToExhibition(dbEx: DbExhibitionRow): Exhibition {
     id: dbEx.id,
     title: dbEx.title,
     titleEn: dbEx.title_en || undefined,
+    subtitleKo: dbEx.subtitle_ko || undefined,
     artists: dbEx.artists || [],
     venue: dbEx.venue || undefined,
     location: dbEx.location,

@@ -105,6 +105,7 @@ CREATE TABLE IF NOT EXISTS exhibitions (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL,
   title_en TEXT,
+  subtitle_ko TEXT,
   artists TEXT[] NOT NULL,
   venue TEXT,
   location TEXT NOT NULL,
@@ -120,6 +121,8 @@ CREATE TABLE IF NOT EXISTS exhibitions (
   photos JSONB DEFAULT '[]',
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
+-- 2026-12-09: 한글 부제
+ALTER TABLE exhibitions ADD COLUMN IF NOT EXISTS subtitle_ko TEXT;
 
 CREATE TABLE IF NOT EXISTS art_fairs (
   id TEXT PRIMARY KEY,
