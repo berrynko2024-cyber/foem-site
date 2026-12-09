@@ -190,6 +190,8 @@ cd /Users/ko/Projects/foem-site && npm run dev
   - 상세 상단 배너: `hero.jpg`(가로형, `heroImage`) / 서문: `description` 필드 / 한글 부제 `subtitleKo` "함께해서 고마웠던 한 해"
   - 참여작가는 `"Betty Moon (베티문)"` 형식(영문+한글) — 검색 노출용
 - 전시 `subtitleKo`(DB `subtitle_ko`, 2026-12-09 추가): 상세 페이지 녹색 영문 부제 아래 표시 + `<title>`·메타 설명에 포함. 어드민 폼 "한글 부제" 입력란
+- 전시 `works`(DB `works` JSONB, 2026-12-09 추가): 작가별 출품작 목록 `[{artist, artistKo, artistSlug?, items:[{title, medium, dimensions, year, image?}]}]` → 상세 페이지 "Works" 섹션(작은 썸네일, **가격 표시 안 함**, 샵과 무관). 어드민 폼에는 입력란 없음 → DB 직접 수정
+  - e12 출품작 57점 / 이미지 `public/exhibitions/until-now-from-here-2026/works/{artist-slug}-{nn}.jpg` (원본: 바탕화면 룩인사이드 갤러리 폴더 PDF). 임하정 마지막 Positive는 이미지 없음(점선 박스)
 - 상세 제목(h1)은 쉼표 뒤에서 자동 줄바꿈 (UNTIL NOW, / FROM HERE)
 - 상세 메타 설명 = 제목·부제·기간·참여작가 요약 + 서문 앞부분 (300자 제한), JSON-LD에 performer(작가 목록)
 - 상세 페이지 히어로: `heroImage` 있으면 잘림 없이 전체폭·원본비율로 표시(← Exhibitions 링크는 이미지 위 별도 줄), 없으면 풀스크린 `coverImage`
