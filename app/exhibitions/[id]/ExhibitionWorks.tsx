@@ -37,7 +37,8 @@ export function ExhibitionWorks({ groups, title }: { groups: ExhibitionWorkGroup
                 </span>
               )}
               {g.artistKo && (
-                <span className="text-xl md:text-2xl font-bold text-[#5a9e72] tracking-[-0.01em]">
+                // Oswald 대문자 중심(0.405em)보다 Pretendard 한글 중심(0.357em)이 낮아서 0.05em 올려 시각 중심을 맞춤
+                <span className="relative -top-[0.05em] text-xl md:text-2xl font-bold text-[#268042] tracking-[-0.01em]">
                   {g.artistKo}
                 </span>
               )}
