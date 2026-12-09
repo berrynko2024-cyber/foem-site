@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ExhibitionWorkGroup } from "@/lib/mockData";
+import { FONT_HEADLINE } from "./fonts";
 
 // 전시 출품작 목록 — 작가별 그룹, 작은 썸네일 + 캡션(제목/재료/크기/연도). 가격 없음.
 export function ExhibitionWorks({ groups, title }: { groups: ExhibitionWorkGroup[]; title: string }) {
@@ -22,14 +23,14 @@ export function ExhibitionWorks({ groups, title }: { groups: ExhibitionWorkGroup
                 <Link
                   href={`/artists/${g.artistSlug}`}
                   className="text-xl md:text-2xl font-bold uppercase text-[#268042] tracking-[-0.01em] hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#268042] transition-opacity duration-200"
-                  style={{ fontFamily: "var(--font-oswald)" }}
+                  style={{ fontFamily: FONT_HEADLINE }}
                 >
                   {g.artist}
                 </Link>
               ) : (
                 <span
                   className="text-xl md:text-2xl font-bold uppercase text-[#268042] tracking-[-0.01em]"
-                  style={{ fontFamily: "var(--font-oswald)" }}
+                  style={{ fontFamily: FONT_HEADLINE }}
                 >
                   {g.artist}
                 </span>

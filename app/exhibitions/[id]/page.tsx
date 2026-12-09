@@ -8,6 +8,9 @@ import { getBlurDataUrl } from "@/lib/blurUrl";
 import { ExhibitionGallery } from "./ExhibitionGallery";
 import { ExhibitionWorks } from "./ExhibitionWorks";
 import { exhibitionPath } from "@/lib/exhibitionPath";
+import { FONT_BODY, FONT_HEADLINE } from "./fonts";
+// 한글 = Pretendard (이 페이지에서만 로드)
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -121,7 +124,7 @@ export default async function ExhibitionDetailPage({ params }: Props) {
   };
 
   return (
-    <div className="bg-[#F6F4EB] min-h-screen">
+    <div className="bg-[#F6F4EB] min-h-screen" style={{ fontFamily: FONT_BODY }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -183,7 +186,7 @@ export default async function ExhibitionDetailPage({ params }: Props) {
             </p>
             <h1
               className="text-[2.6rem] sm:text-[3.2rem] md:text-[3.8rem] font-bold uppercase text-[#1A1A1A] leading-[0.93] mb-4 tracking-[-0.02em]"
-              style={{ fontFamily: "var(--font-oswald)" }}
+              style={{ fontFamily: FONT_HEADLINE }}
             >
               {/* 쉼표 뒤에서 줄바꿈 (UNTIL NOW, / FROM HERE) */}
               {ex.title.split(/,\s+/).map((part, i, arr) => (
@@ -196,7 +199,7 @@ export default async function ExhibitionDetailPage({ params }: Props) {
             {ex.titleEn && (
               <p
                 className={`text-lg sm:text-xl md:text-2xl font-bold uppercase text-[#268042] leading-tight tracking-[-0.01em] ${ex.subtitleKo ? "mb-3" : "mb-10"}`}
-                style={{ fontFamily: "var(--font-oswald)" }}
+                style={{ fontFamily: FONT_HEADLINE }}
               >
                 {ex.titleEn}
               </p>
