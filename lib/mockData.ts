@@ -2852,6 +2852,7 @@ export const exhibitions: Exhibition[] = [
     endDate: "2026-12-14",
     status: "current",
     coverImage: "/exhibitions/until-now-from-here-2026/poster-v2.png",
+    heroImage: "/exhibitions/until-now-from-here-2026/hero.jpg",
     orientation: "portrait",
   },
   {

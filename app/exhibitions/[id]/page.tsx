@@ -95,26 +95,50 @@ export default async function ExhibitionDetailPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* 1. 풀스크린 히어로 */}
-      <div className={`relative w-full h-screen bg-[#1A1A1A]`}>
-        <Image
-          src={ex.heroImage ?? ex.coverImage}
-          alt={ex.title}
-          fill
-          className={`${ex.orientation === "portrait" && !ex.heroImage ? "object-contain" : "object-cover"} object-center`}
-          priority
-          placeholder="blur"
-          blurDataURL={getBlurDataUrl(ex.heroImage ?? ex.coverImage)}
-        />
-        <div className="absolute top-6 left-6 z-10">
-          <Link
-            href="/exhibitions"
-            className="text-[11px] tracking-[0.2em] uppercase transition-colors drop-shadow-sm text-white/70 hover:text-white"
-          >
-            ← Exhibitions
-          </Link>
+      {/* 1. 히어로 — heroImage(가로 배너)가 있으면 잘림 없이 원본 비율 전체폭으로, 없으면 풀스크린 포스터 */}
+      {ex.heroImage ? (
+        <div className="w-full">
+          <div className="px-6 pt-6 pb-4">
+            <Link
+              href="/exhibitions"
+              className="text-[11px] tracking-[0.2em] uppercase transition-colors text-[#5a9e72] hover:text-[#268042] focus-visible:outline-2 focus-visible:outline-[#268042]"
+            >
+              ← Exhibitions
+            </Link>
+          </div>
+          <Image
+            src={ex.heroImage}
+            alt={ex.title}
+            width={0}
+            height={0}
+            sizes="100vw"
+            style={{ width: "100%", height: "auto" }}
+            priority
+            placeholder="blur"
+            blurDataURL={getBlurDataUrl(ex.heroImage)}
+          />
         </div>
-      </div>
+      ) : (
+        <div className="relative w-full h-screen bg-[#1A1A1A]">
+          <Image
+            src={ex.coverImage}
+            alt={ex.title}
+            fill
+            className={`${ex.orientation === "portrait" ? "object-contain" : "object-cover"} object-center`}
+            priority
+            placeholder="blur"
+            blurDataURL={getBlurDataUrl(ex.coverImage)}
+          />
+          <div className="absolute top-6 left-6 z-10">
+            <Link
+              href="/exhibitions"
+              className="text-[11px] tracking-[0.2em] uppercase transition-colors drop-shadow-sm text-white/70 hover:text-white"
+            >
+              ← Exhibitions
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* 2. 전시 정보(좌) + 서문(우) */}
       <section className="max-w-[1200px] mx-auto px-6 py-24">
