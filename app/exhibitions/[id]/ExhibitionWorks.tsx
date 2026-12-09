@@ -18,7 +18,8 @@ export function ExhibitionWorks({ groups, title }: { groups: ExhibitionWorkGroup
       <div className="space-y-16">
         {groups.map((g) => (
           <div key={g.artist}>
-            <h2 className="mb-6 flex items-baseline gap-3">
+            {/* globals.css가 h2에 Playfair를 걸어서, 한글 이름이 명조로 빠지지 않도록 폰트 스택을 직접 지정 */}
+            <h2 className="mb-6 flex items-baseline gap-3" style={{ fontFamily: FONT_HEADLINE }}>
               {g.artistSlug ? (
                 <Link
                   href={`/artists/${g.artistSlug}`}
