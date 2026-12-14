@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from "react";
 import { type Artwork } from "@/lib/mockData";
 import { supabase, mapDbArtworkToArtwork } from "@/lib/supabase";
 import ArtworkCard from "@/components/ArtworkCard";
+import LineupComingSoon from "@/components/LineupComingSoon";
 import { SHOP_SEO } from "@/lib/seo";
 
 const categories = [
@@ -145,6 +146,8 @@ export default function ShopClient({ initialArtworks }: { initialArtworks: Artwo
           </p>
         </div>
 
+        {/* 2027 라인업 준비 중 블러 — components/LineupComingSoon.tsx에서 끄기 */}
+        <LineupComingSoon>
         {/* Category tabs */}
         <div className="flex items-center gap-0 border-b border-[#E5E5E5] mb-4">
           {categories.map((cat) => (
@@ -286,6 +289,7 @@ export default function ShopClient({ initialArtworks }: { initialArtworks: Artwo
             </button>
           </div>
         )}
+        </LineupComingSoon>
       </div>
     </div>
   );
