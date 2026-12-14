@@ -172,6 +172,8 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* 히어로·아트페어 아래 전부: 2027 라인업 준비 중 블러 (components/LineupComingSoon.tsx에서 끄기) */}
+      <LineupComingSoon>
       {/* Video Grid */}
       <VideoGrid videos={artistVideos} featuredId={todaysPickVideoId} />
 
@@ -213,7 +215,6 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <LineupComingSoon>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {featuredArtists.map((artist) => (
               <Link key={artist.id} href={`/artists/${artist.slug}`} className="group">
@@ -239,7 +240,6 @@ export default async function HomePage() {
               </Link>
             ))}
           </div>
-          </LineupComingSoon>
         </div>
       </section>
 
@@ -288,6 +288,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      </LineupComingSoon>
     </div>
   );
 }

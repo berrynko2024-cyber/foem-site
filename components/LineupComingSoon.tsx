@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 /**
  * 작가 라인업 "준비 중" 페이드 처리 (2026-12, 2027 라인업 준비 기간).
  * 켜고 끄기: true → 작가 목록을 흐리게 덮고 안내 문구 표시 / false → 원래대로.
- * 메인 "The artists" 섹션과 /artists 목록 페이지에만 적용 — 개별 작가 페이지(/artists/[slug])는 그대로 열림.
+ * 메인: 히어로·아트페어 하이라이트 아래 전부(영상·작품·작가·인용·뉴스레터) / /artists 목록 페이지.
+ * 개별 작가 페이지(/artists/[slug])와 Shop 등 다른 페이지는 그대로 열림.
  */
 export const ARTIST_LINEUP_PREPARING = true;
 
@@ -12,29 +13,32 @@ export default function LineupComingSoon({ children }: { children: ReactNode }) 
 
   return (
     <div className="relative">
-      {/* 기존 작가 목록: 흐리게 + 아래로 갈수록 사라짐, 클릭·키보드 포커스 막음 */}
+      {/* 가려지는 내용: 강한 블러 + 흐리게, 클릭·키보드 포커스 막음 */}
       <div
         inert
         aria-hidden="true"
-        className="select-none pointer-events-none opacity-30 blur-[2px] [mask-image:linear-gradient(to_bottom,black_0%,black_35%,transparent_95%)]"
+        className="select-none pointer-events-none opacity-40 blur-[14px] overflow-hidden"
       >
         {children}
       </div>
 
-      {/* 안내 문구 — 스크롤 중에도 화면 안에 머물도록 sticky */}
+      {/* 안내 문구 — 스크롤 중에도 화면 가운데쯤 머물도록 sticky */}
       <div className="absolute inset-0 flex justify-center">
-        <div className="sticky top-[30vh] h-fit pt-16 md:pt-24 px-6 text-center">
-          <p className="text-[11px] tracking-[0.3em] uppercase text-[#5a9e72] mb-4">
+        <div className="sticky top-[25vh] h-fit pt-16 md:pt-24 px-6 text-center">
+          <p className="text-xs md:text-sm tracking-[0.35em] uppercase text-[#5a9e72] mb-5">
             2027 Artist Lineup
           </p>
           <p
-            className="text-5xl md:text-7xl font-bold uppercase text-[#268042] leading-none"
+            className="text-7xl md:text-[10rem] font-bold uppercase text-[#268042] leading-[0.9]"
             style={{ fontFamily: "var(--font-oswald)" }}
           >
             Coming Soon
           </p>
-          <p className="mt-6 text-sm md:text-base text-[#268042] break-keep">
-            내년 작가 라인업을 준비 중입니다.
+          <p className="mt-8 text-2xl md:text-4xl font-bold text-[#268042] break-keep">
+            2027 작가 라인업 준비 중
+          </p>
+          <p className="mt-3 text-sm md:text-base text-[#5a9e72] break-keep">
+            새로운 작가들과 함께 곧 찾아뵙겠습니다.
           </p>
         </div>
       </div>
