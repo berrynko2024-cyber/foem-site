@@ -17,7 +17,7 @@ export default function LineupComingSoon({ children }: { children: ReactNode }) 
       <div
         inert
         aria-hidden="true"
-        className="select-none pointer-events-none opacity-40 blur-[14px] overflow-hidden"
+        className="select-none pointer-events-none opacity-30 blur-[28px] overflow-hidden"
       >
         {children}
       </div>
