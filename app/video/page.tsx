@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { artistVideos } from "@/lib/mockData";
 import { VideoCard } from "@/components/VideoGrid";
+import LineupComingSoon from "@/components/LineupComingSoon";
 
 export const metadata: Metadata = {
   title: "Video",
@@ -28,11 +29,14 @@ export default function VideoPage() {
         </h1>
       </div>
 
+      {/* 2027 라인업 준비 중 블러 — components/LineupComingSoon.tsx에서 끄기 */}
+      <LineupComingSoon>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {artistVideos.map((video) => (
           <VideoCard key={video.id} video={video} />
         ))}
       </div>
+      </LineupComingSoon>
     </div>
   );
 }
