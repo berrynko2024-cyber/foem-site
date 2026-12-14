@@ -5,6 +5,7 @@ import { artworks, artists as mockArtists, artistVideos, artFairs as mockArtFair
 import VideoGrid from "@/components/VideoGrid";
 import WorksGrid from "@/components/WorksGrid";
 import MailingListForm from "@/components/MailingListForm";
+import LineupComingSoon from "@/components/LineupComingSoon";
 import { supabase, mapDbArtworkToArtwork, mapDbArtistToArtist, mapDbArtFairToArtFair } from "@/lib/supabase";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import { pickHighlightFair, artFairPath } from "@/lib/artFairStatus";
@@ -212,6 +213,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
+          <LineupComingSoon>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {featuredArtists.map((artist) => (
               <Link key={artist.id} href={`/artists/${artist.slug}`} className="group">
@@ -237,6 +239,7 @@ export default async function HomePage() {
               </Link>
             ))}
           </div>
+          </LineupComingSoon>
         </div>
       </section>
 

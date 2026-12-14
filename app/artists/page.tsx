@@ -3,6 +3,7 @@ import { artists as mockArtists } from "@/lib/mockData";
 import { supabase, mapDbArtistToArtist } from "@/lib/supabase";
 import { withLiveWorkCounts } from "@/lib/workCounts";
 import ArtistsGrid from "@/components/ArtistsGrid";
+import LineupComingSoon from "@/components/LineupComingSoon";
 import { buildSeoMetadata, ARTISTS_SEO } from "@/lib/seo";
 
 // 공개 페이지는 ISR 캐시(최대 1시간) — 어드민·결제에서 데이터가 바뀌면 lib/revalidate.ts로 즉시 무효화
@@ -34,7 +35,9 @@ export default async function ArtistsPage() {
         </p>
       </div>
 
-      <ArtistsGrid artists={artists} />
+      <LineupComingSoon>
+        <ArtistsGrid artists={artists} />
+      </LineupComingSoon>
     </div>
   );
 }
