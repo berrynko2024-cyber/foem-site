@@ -2872,7 +2872,7 @@ export const exhibitions: Exhibition[] = [
     location: "",
     startDate: "2026-12-09",
     endDate: "2026-12-14",
-    status: "current",
+    status: "past",
     coverImage: "/exhibitions/until-now-from-here-2026/poster-v2.png",
     heroImage: "/exhibitions/until-now-from-here-2026/hero.jpg",
     works: [

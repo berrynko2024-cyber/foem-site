@@ -36,7 +36,7 @@
 - **2025.05 추가 완료**: VideoGrid 개편 + 아티스트 페이지 재구성
 - **2026.05 업데이트**: 아래 변경사항 참고
 - **2026-12-09 세션 마감** — 이어서 할 일:
-  - ⏰ 12-15에 e12 전시 `past`로 변경 (DB + mockData, DB는 어드민 API로 해야 캐시 즉시 반영)
+  - ✅ 12-15 e12 전시 `past`로 변경 완료 (DB 어드민 API + mockData)
   - 한글 Pretendard를 사이트 전체로 확대할지 사용자 결정 대기 (현재 전시 상세 페이지만)
   - 임하정 e12 출품작 마지막 "Positive" 이미지 없음 → 사진 받으면 `works`에 추가
   - 권영빈·김혜진 작가 프로필 없음 → 만들면 e12 works의 `artistSlug` 지정(→ Artist Page 버튼 자동 표시)
@@ -195,7 +195,7 @@ cd /Users/ko/Projects/foem-site && npm run dev
 - 표시: `title`(큰 제목) + `titleEn`(녹색 부제, 선택). `venue`/`location`이 비어 있으면(`venue: null`, `location: ""`) 장소 줄을 숨기고 날짜만 표시
 - 최신 추가: **e12 "UNTIL NOW, FROM HERE"** / 부제 FOEM GROUP EXHIBITION 2026 / 2026-12-09 ~ 12-14 / 장소 의도적으로 비움(사용자 요청) / 포스터 `public/exhibitions/until-now-from-here-2026/poster-v2.png`
   - 참여작가 7명: Betty Moon, Young Jae Lee, Byeong Gwan Seo, Ha Jeong Lim, Jae Eun Jeong, Youngbeen Kwon, Hyejin Kim (뒤 2명은 작가 프로필 없음)
-  - ⏰ status: 12-09 `current`로 변경 완료 ✅ / 12-15에 `past`로 변경 필요
+  - status: 12-09 current → 12-15 `past` 완료 ✅
   - 상세 상단 배너: `hero.jpg`(가로형, `heroImage`) / 서문: `description` 필드 / 한글 부제 `subtitleKo` "함께해서 고마웠던 한 해"
   - 참여작가는 `"Betty Moon (베티문)"` 형식(영문+한글) — 검색 노출용
 - 전시 `subtitleKo`(DB `subtitle_ko`, 2026-12-09 추가): 상세 페이지 녹색 영문 부제 아래 표시 + `<title>`·메타 설명에 포함. 어드민 폼 "한글 부제" 입력란
