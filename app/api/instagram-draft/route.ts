@@ -20,7 +20,7 @@ const FOEM_CONTEXT = `
 [FOEM 브랜드 컨텍스트]
 FOEM(Field of Emotions) — 국내 독립 작가들의 원화를 소개·판매하는 온라인 큐레이션 갤러리.
 철학: 작품을 장르가 아닌 감정으로 경험하게 한다.
-소속 작가: Betty Moon(베티문, 사진), Uiyeong Park(박의영, 회화), Harin J(하린, 회화), Sung Eun Park(박성은, 회화)
+소속 작가: Betty Moon(베티문, 사진), Young Jae Lee(이영재, 유리), Byeong Gwan Seo(서병관, 조각), Jae Eun Jeong(정재은, 회화)
 아트페어 참가: Affordable Art Fair Hong Kong, ARTANKARA, AQUA Art Miami, Seoul Art Show 등
 사이트: https://www.foem.co.kr | 인스타그램: @foem_korea
 브랜드 컬러: 에메랄드 그린 (#268042), 따뜻한 크림 (#F6F4EB)

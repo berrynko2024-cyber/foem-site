@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     template: "%s | FOEM",
   },
   description: "FOEM is a curated platform showcasing and selling original artworks — paintings, photographs, and crafts — by independent artists.",
-  keywords: ["art gallery", "original artwork", "paintings", "photography", "art shop", "FOEM", "contemporary art", "Korean artists", "art consulting", "아트갤러리", "원화구매", "현대미술", "아트컨설팅", "갤러리", "그림구매", "베티문", "박의영", "박성은", "하린", "서병관", "정재은", "아트페어"],
+  keywords: ["art gallery", "original artwork", "paintings", "photography", "art shop", "FOEM", "contemporary art", "Korean artists", "art consulting", "아트갤러리", "원화구매", "현대미술", "아트컨설팅", "갤러리", "그림구매", "베티문", "이영재", "서병관", "정재은", "아트페어"],
   authors: [{ name: "FOEM", url: "https://www.foem.co.kr" }],
   openGraph: {
     title: "FOEM — Field of Emotion",

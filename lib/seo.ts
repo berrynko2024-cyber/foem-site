@@ -19,14 +19,14 @@ export const HOME_SEO = {
 export const ARTISTS_SEO = {
   title: "작가 소개 — 회화·사진·유리·조각 | FOEM 포엠",
   description:
-    "베티문, 이영재, 서병관, 박의영, 박성은, 하린, 정재은, 임하정. 포엠과 함께하는 작가 8인의 작품 세계와 원화를 만나보세요.",
+    "베티문, 이영재, 서병관, 정재은. 포엠과 함께하는 작가 4인의 작품 세계와 원화를 만나보세요.",
 };
 
 /** 목록 페이지는 제목·설명에 더해 페이지 상단에 보이는 한글 소개(intro)도 함께 둔다 — 화면 글이 거의 영어뿐이라 한국어 검색에 걸릴 본문이 부족했음. */
 export const SHOP_SEO = {
   title: "작품 구매 — 회화·사진·유리·조각 원화 | FOEM 포엠",
   description:
-    "베티문, 박의영, 박성은, 하린, 서병관, 이영재 등 포엠 작가들의 회화·사진·유리·조각 원화를 온라인으로 소장하세요. 정품 인증서 포함, 해외 배송.",
+    "베티문, 이영재, 서병관, 정재은 등 포엠 작가들의 회화·사진·유리·조각 원화를 온라인으로 소장하세요. 정품 인증서 포함, 해외 배송.",
   intro:
     "포엠(FOEM) 작가들의 회화, 사진, 유리, 조각 원화를 한곳에서 만나보세요. 모든 작품은 정품 인증서와 함께 보내드리며 해외 배송도 가능합니다.",
 };
@@ -93,40 +93,12 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
     description:
       "철로 구조와 부재를 탐구하는 조각가 서병관. 선악과를 주제로 한 「The Forbidden Fruit」 연작 등 철 조각 작품을 소개하고 판매합니다.",
   },
-  "uiyeong-park": {
-    nameKo: "박의영",
-    nameEn: "Uiyeong Park",
-    title: "박의영 Uiyeong Park — 추상 회화 작가 | FOEM 포엠",
-    description:
-      "프랑스 노르망디 레지던시에서 만난 전통 줄무늬를 푸른색과 선의 리듬으로 풀어낸 화가 박의영. 「contenir」「dam da」 연작 원화를 만나보세요.",
-  },
-  "sung-eun-park": {
-    nameKo: "박성은",
-    nameEn: "Sung Eun Park",
-    title: "박성은 Sung Eun Park — 회화 작가 | FOEM 포엠",
-    description:
-      "순금을 입힌 말이 전통 산수화 위를 떠다니는 「Golden Horse」 연작. 정신적 자유와 자기 수용을 그리는 작가 박성은의 원화를 소개합니다.",
-  },
-  "harin-j": {
-    nameKo: "하린",
-    nameEn: "Harin J",
-    title: "하린 Harin J — 추상 회화 작가 | FOEM 포엠",
-    description:
-      "존재와 부재 사이, 사라져 가는 빛과 기억을 캔버스 위에 쌓아 올리는 추상 화가 하린(제은숙). 회화 원화를 소개하고 판매합니다.",
-  },
   "jae-eun-jeong": {
     nameKo: "정재은",
     nameEn: "Jae Eun Jeong",
     title: "정재은 Jae Eun Jeong — 회화 작가 | FOEM 포엠",
     description:
       "선과 색면, 건축적 이미지로 기억과 현재 사이의 '간격'을 그리는 화가 정재은. 「Interval」「구조와 속력으로」 연작 원화 구매 문의.",
-  },
-  "ha-jeong-lim": {
-    nameKo: "임하정",
-    nameEn: "Ha Jeong Lim",
-    title: "임하정 Ha Jeong Lim — 유리 설치 작가 | FOEM 포엠",
-    description:
-      "색유리와 철사로 빛이 공간을 바꾸는 설치 작품을 만드는 작가 임하정. 2026 수원시립미술관 2인전 「Painting with Light」 참여.",
   },
 };
 
