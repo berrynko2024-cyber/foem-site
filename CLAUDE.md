@@ -144,17 +144,16 @@ cd /Users/ko/Projects/foem-site && npm run dev
 - Sold 표시: 좌상단 검정 뱃지 통일
 - 가격란: `isSold`이면 "Sold Out", `priceDisplay` 있으면 그대로, 없으면 원화
 
-### 현재 작가 현황 (2026-09-20 기준)
+### 현재 작가 현황 (2026-12-17 기준 — 4명)
 | ID | slug | medium | 작품 | 영상 |
 |----|------|--------|------|------|
 | a1 | betty-moon | photography | ✅ 10개 | ✅ (v7, v1) |
-| a2 | uiyeong-park | painting | ✅ 15개 | ✅ (v4) |
-| a4 | harin-j | painting | ✅ 10개 | ✅ (v5) |
-| a5 | sung-eun-park | painting | ✅ 15개 | ✅ (v3) |
 | a6 | byeong-gwan-seo | sculpture | ✅ 15개 | ✅ (v6) |
 | a7 | jae-eun-jeong | painting | ✅ 16개 (Interval 10 + 구조와 속력 6) | ⏳ |
 | a8 | young-jae-lee | glass | ✅ 12개 | ✅ (v2) |
-| a9 | ha-jeong-lim | glass | ✅ 6개 (Positions Berlin 참가작) | ⏳ |
+
+- **2026-12-17 사이트에서 내린 작가 (사용자 요청)**: 박의영(a2), 하린(a4), 박성은(a5), 임하정(a9) — 프로필·작품 46점·영상 3개 삭제. 지난 전시·아트페어 참여작가 이름과 e12 출품작 기록은 유지
+  - 복구: DB 행은 `/Users/ko/Projects/foem-backups/2026-12-17-removed-artists/`(artists·artworks·exhibition-e12·art-fairs-artwork-ids JSON), 코드(mockData 프로필·작품·영상, `lib/seo.ts` 문구)는 커밋 `d8b5ec4` 직전 버전. 사진은 `public/artists`·`public/artworks`와 Storage에 그대로 있음 → **삭제 금지**
 
 ### 작품 없는 작가 처리
 - `artworkCount: 0`으로 설정
@@ -248,8 +247,5 @@ cd /Users/ko/Projects/foem-site && npm run dev
 ### 영상 현황
 - Betty Moon: ✅ 영상 있음 (v7 프로필 + v1 Mother Nature Exhibition)
 - Young Jae Lee: ✅ 영상 있음 (v2)
-- Sung Eun Park: ✅ 영상 있음 (v3)
-- Uiyeong Park: ✅ 영상 있음 (v4)
-- Harin J: ✅ 영상 있음 (v5)
 - Byeong Gwan Seo: ✅ 영상 있음 (v6)
 - Jae-eun Jeong: ⏳ 준비중
