@@ -6,6 +6,7 @@ import { supabase, mapDbExhibitionToExhibition } from "@/lib/supabase";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import { exhibitionPath } from "@/lib/exhibitionPath";
 import { buildSeoMetadata, EXHIBITIONS_SEO } from "@/lib/seo";
+import Bi from "@/components/Bi";
 
 // 공개 페이지는 ISR 캐시(최대 1시간) — 어드민·결제에서 데이터가 바뀌면 lib/revalidate.ts로 즉시 무효화
 export const revalidate = 3600;
@@ -113,7 +114,7 @@ export default async function ExhibitionsPage() {
             Exhibitions
           </h1>
           <p className="text-sm text-[#4A4A4A] leading-relaxed max-w-2xl mt-6">
-            {EXHIBITIONS_SEO.intro}
+            <Bi ko={EXHIBITIONS_SEO.intro} en={EXHIBITIONS_SEO.introEn} />
           </p>
         </div>
 

@@ -10,6 +10,9 @@ import { supabase, mapDbArtworkToArtwork } from "@/lib/supabase";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import { artworkSeo, buildSeoMetadata } from "@/lib/seo";
 import { artworkPath } from "@/lib/artworkPath";
+import Bi from "@/components/Bi";
+import Price from "@/components/Price";
+import { bilingual } from "@/lib/translations";
 
 // 공개 페이지는 ISR 캐시(최대 1시간) — 어드민·결제에서 데이터가 바뀌면 lib/revalidate.ts로 즉시 무효화
 export const revalidate = 3600;
@@ -162,7 +165,7 @@ export default async function ArtworkPage({
               <p className="text-2xl font-medium text-[#1A1A1A] mb-8">
                 {work.isSold
                   ? "Sold Out"
-                  : work.priceDisplay ?? `${work.price.toLocaleString("ko-KR")}원`}
+                  : <Price work={work} />}
               </p>
             )}
 
@@ -183,29 +186,30 @@ export default async function ArtworkPage({
 
             {/* Description */}
             {(work.description_ko || work.description) && (
-              <div className="mb-6 space-y-3">
-                {work.description_ko && (
-                  <p className="text-sm text-[#4A4A4A] leading-relaxed whitespace-pre-line">
-                    {work.description_ko}
-                  </p>
-                )}
-                {work.description && work.description !== work.description_ko && (
-                  <p className={`${work.description_ko ? "text-xs text-[#9A9A9A]" : "text-sm text-[#4A4A4A]"} leading-relaxed`}>
-                    {work.description}
-                  </p>
-                )}
-              </div>
+              <Bi
+                as="p"
+                className="mb-6 text-sm text-[#4A4A4A] leading-relaxed whitespace-pre-line"
+                {...bilingual(work.description, work.description_ko)}
+              />
             )}
 
             {/* Artist statement */}
             {work.artistStatement && (
               <div className="mb-8 border-l-2 border-[#d4e8da] pl-4">
                 <p className="text-[10px] tracking-[0.2em] uppercase text-[#9A9A9A] mb-2">
-                  Artist&apos;s note
+                  <Bi ko="작가의 말" en="Artist’s note" />
                 </p>
-                <p className="text-sm text-[#4A4A4A] leading-relaxed italic">
-                  &quot;{work.artistStatement}&quot;
-                </p>
+                {(() => {
+                  const note = bilingual(work.artistStatement);
+                  return (
+                    <Bi
+                      as="p"
+                      className="text-sm text-[#4A4A4A] leading-relaxed [&:not(:lang(ko))]:italic"
+                      ko={note.ko && `“${note.ko}”`}
+                      en={note.en && `“${note.en}”`}
+                    />
+                  );
+                })()}
               </div>
             )}
 
@@ -217,7 +221,7 @@ export default async function ArtworkPage({
 
             {work.artistId !== "a2" && (
               <p className="text-[11px] text-[#9A9A9A] mt-4 text-center">
-                Worldwide shipping · Certificate of authenticity included
+                <Bi ko="해외 배송 가능 · 정품 인증서 포함" en="Worldwide shipping · Certificate of authenticity included" />
               </p>
             )}
           </div>
@@ -257,7 +261,7 @@ export default async function ArtworkPage({
                       {r.title}
                     </h3>
                     <p className="text-sm text-[#4A4A4A] mt-1">
-                      {r.isSold ? "Sold Out" : r.priceDisplay ?? `${r.price.toLocaleString("ko-KR")}원`}
+                      {r.isSold ? "Sold Out" : <Price work={r} />}
                     </p>
                   </div>
                 </Link>

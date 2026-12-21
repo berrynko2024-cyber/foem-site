@@ -10,6 +10,8 @@ import NaturalImage from "@/components/NaturalImage";
 import { buildSeoMetadata, ARTIST_SEO } from "@/lib/seo";
 import { formatWorkCount } from "@/lib/workCounts";
 import { artworkPath } from "@/lib/artworkPath";
+import Bi from "@/components/Bi";
+import Price from "@/components/Price";
 
 // 인스타그램 외 작가 공식 프로필 (구조화 데이터 sameAs용 — Google이 작가 이름과 이 페이지를 연결하는 데 사용)
 const ARTIST_EXTRA_PROFILES: Record<string, string[]> = {
@@ -50,16 +52,54 @@ function WorkTile({ work, heightClassName, artistLabel }: { work: Artwork; heigh
           {work.title}
         </h3>
         {work.title_ko && work.title_ko !== work.title && (
-          <p className="text-xs text-[#9A9A9A] mb-1">{work.title_ko}</p>
+          <p lang="ko" className="lang-ko text-xs text-[#9A9A9A] mb-1">{work.title_ko}</p>
         )}
         {work.dimensions && <p className="text-xs text-[#9A9A9A] mb-2">{work.dimensions}</p>}
         {(work.isSold || work.priceDisplay || work.price > 0) && (
           <p className="text-sm text-[#4A4A4A]">
-            {work.isSold ? "Sold Out" : (work.priceDisplay ?? `${work.price.toLocaleString("ko-KR")}원`)}
+            {work.isSold ? "Sold Out" : <Price work={work} />}
           </p>
         )}
       </div>
     </Link>
+  );
+}
+
+/**
+ * 작가노트. 긴 노트는 첫 1~2단락(제목 + 첫 문단)만 먼저 보여주고 나머지는 접어둔다.
+ * 접힌 글과 다른 언어 글도 HTML에는 그대로 있어 검색엔진은 전체를 읽는다.
+ */
+function StatementText({
+  lang,
+  text,
+  collapsible,
+  hideByLang,
+}: {
+  lang: "ko" | "en";
+  text?: string;
+  collapsible: boolean;
+  hideByLang: boolean;
+}) {
+  if (!text) return null;
+  const paragraphs = text.split(/\n\s*\n/);
+  const previewCount = !collapsible
+    ? paragraphs.length
+    : paragraphs.length > 2 && paragraphs[0].length < 80 ? 2 : 1;
+  const preview = paragraphs.slice(0, previewCount).join("\n\n");
+  const rest = paragraphs.slice(previewCount).join("\n\n");
+  return (
+    <div lang={lang} className={hideByLang ? `lang-${lang}` : undefined}>
+      <p className="text-sm text-[#4A4A4A] leading-relaxed whitespace-pre-line">{preview}</p>
+      {rest && (
+        <details className="group mt-4">
+          <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer inline-block text-[11px] tracking-[0.15em] uppercase text-[#268042] border-b border-[#268042]/40 pb-0.5 hover:text-[#1a5c30] hover:border-[#1a5c30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#268042]/40 transition-colors">
+            <span className="group-open:hidden">{lang === "ko" ? "작가노트 전체 보기" : "Read more"}</span>
+            <span className="hidden group-open:inline">{lang === "ko" ? "접기" : "Close"}</span>
+          </summary>
+          <p className="mt-4 text-sm text-[#4A4A4A] leading-relaxed whitespace-pre-line">{rest}</p>
+        </details>
+      )}
+    </div>
   );
 }
 
@@ -177,7 +217,7 @@ export default async function ArtistPage({
         ) : (
           <div className="mb-20 aspect-video bg-[#e8f0eb] flex flex-col items-center justify-center gap-3">
             <p className="text-xs tracking-[0.2em] uppercase text-[#5a9e72]">Video</p>
-            <p className="text-sm text-[#9A9A9A]">준비중입니다</p>
+            <p className="text-sm text-[#9A9A9A]"><Bi ko="준비중입니다" en="Coming soon" /></p>
           </div>
         )}
 
@@ -220,53 +260,25 @@ export default async function ArtistPage({
             )}
 
             {!artist.statement && (
-              <div className="mb-4">
-                <p className="text-sm text-[#4A4A4A] leading-relaxed mb-4">{artist.bio}</p>
-                {artist.bio_ko && (
-                  <p className="text-sm text-[#9A9A9A] leading-relaxed">{artist.bio_ko}</p>
-                )}
+              <Bi as="p" className="mb-4 text-sm text-[#4A4A4A] leading-relaxed" ko={artist.bio_ko} en={artist.bio} />
+            )}
+            {artist.statement && (
+              <div className="mb-8 pt-6 border-t border-[#d4e8da]">
+                {/* 짧은 노트(서병관 등)는 전부 펼치고, 영문 1,500자 넘는 긴 노트만 접음 */}
+                <StatementText
+                  lang="ko"
+                  text={artist.statement_ko}
+                  collapsible={artist.statement.length > 1500}
+                  hideByLang
+                />
+                <StatementText
+                  lang="en"
+                  text={artist.statement}
+                  collapsible={artist.statement.length > 1500}
+                  hideByLang={Boolean(artist.statement_ko)}
+                />
               </div>
             )}
-            {artist.statement && (() => {
-              // 첫 1~2단락(제목 + 첫 문단)만 먼저 보여주고 나머지는 접어둠.
-              // 접힌 글도 HTML에 그대로 들어 있어 검색엔진은 전체를 읽음.
-              const paragraphs = artist.statement.split(/\n\s*\n/);
-              const previewCount = paragraphs.length > 2 && paragraphs[0].length < 80 ? 2 : 1;
-              const preview = paragraphs.slice(0, previewCount).join("\n\n");
-              const rest = paragraphs.slice(previewCount).join("\n\n");
-              // 짧은 노트(서병관 등)는 접지 않고 전부 펼쳐서 보여줌. 영문 1,500자 넘는 긴 노트만 접음.
-              const isLong = artist.statement.length > 1500;
-              if (!isLong) {
-                return (
-                  <div className="mb-8 pt-6 border-t border-[#d4e8da]">
-                    <p className="text-sm text-[#4A4A4A] leading-relaxed mb-4 whitespace-pre-line">{artist.statement}</p>
-                    {artist.statement_ko && (
-                      <p className="text-sm text-[#9A9A9A] leading-relaxed whitespace-pre-line">{artist.statement_ko}</p>
-                    )}
-                  </div>
-                );
-              }
-              const hasMore = Boolean(rest || artist.statement_ko);
-              return (
-                <div className="mb-8 pt-6 border-t border-[#d4e8da]">
-                  <p className="text-sm text-[#4A4A4A] leading-relaxed whitespace-pre-line">{preview}</p>
-                  {hasMore && (
-                    <details className="group mt-4">
-                      <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer inline-block text-[11px] tracking-[0.15em] uppercase text-[#268042] border-b border-[#268042]/40 pb-0.5 hover:text-[#1a5c30] hover:border-[#1a5c30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#268042]/40 transition-colors">
-                        <span className="group-open:hidden">Read more · 작가노트 전체 보기</span>
-                        <span className="hidden group-open:inline">Close · 접기</span>
-                      </summary>
-                      {rest && (
-                        <p className="mt-4 text-sm text-[#4A4A4A] leading-relaxed whitespace-pre-line">{rest}</p>
-                      )}
-                      {artist.statement_ko && (
-                        <p className="mt-6 text-sm text-[#9A9A9A] leading-relaxed whitespace-pre-line">{artist.statement_ko}</p>
-                      )}
-                    </details>
-                  )}
-                </div>
-              );
-            })()}
 
             {artist.instagram && (
               <p className="text-xs text-[#9A9A9A] tracking-wide mb-2">
@@ -301,7 +313,7 @@ export default async function ArtistPage({
             </h2>
             <div className="aspect-[3/1] bg-[#e8f0eb] flex flex-col items-center justify-center gap-3">
               <p className="text-xs tracking-[0.2em] uppercase text-[#5a9e72]">Works</p>
-              <p className="text-sm text-[#9A9A9A]">준비중입니다</p>
+              <p className="text-sm text-[#9A9A9A]"><Bi ko="준비중입니다" en="Coming soon" /></p>
             </div>
           </div>
         )}
@@ -372,7 +384,7 @@ export default async function ArtistPage({
                           {work.dimensions && <p className="text-xs text-[#9A9A9A] mb-2">{work.dimensions}</p>}
                           {(work.isSold || work.priceDisplay || work.price > 0) && (
                             <p className="text-sm text-[#4A4A4A]">
-                              {work.isSold ? "Sold Out" : (work.priceDisplay ?? `${work.price.toLocaleString("ko-KR")}원`)}
+                              {work.isSold ? "Sold Out" : <Price work={work} />}
                             </p>
                           )}
                         </div>

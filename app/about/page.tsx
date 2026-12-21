@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import MailingListForm from "@/components/MailingListForm";
 import { buildSeoMetadata, ABOUT_SEO } from "@/lib/seo";
+import Bi from "@/components/Bi";
 
 export const metadata: Metadata = buildSeoMetadata({ ...ABOUT_SEO, path: "/about" });
 
@@ -24,28 +25,26 @@ export default function AboutPage() {
 
         {/* Introduction */}
         <div className="border-t border-[#d4e8da] py-16 md:py-20">
+          {/* 한글은 기울임체를 쓰지 않음 */}
           <p
-            className="text-2xl md:text-3xl text-[#268042] leading-relaxed max-w-3xl italic"
+            lang="en"
+            className="lang-en text-2xl md:text-3xl text-[#268042] leading-relaxed max-w-3xl italic"
             style={{ fontFamily: "var(--font-playfair)" }}
           >
             FOEM — Field of Emotions — is a Seoul-based contemporary art gallery
             dedicated to artists whose work navigates the terrain between
             sensation and meaning.
           </p>
-          <p className="text-base text-[#4A4A4A] leading-relaxed max-w-2xl mt-8">
-            Founded with a belief that art is a direct transmission of feeling,
-            FOEM represents a carefully selected group of painters, photographers,
-            and multidisciplinary artists working across Korea and beyond. We
-            collaborate closely with our artists from studio to exhibition,
-            connecting their work with collectors and institutions worldwide.
-          </p>
-          <p className="text-sm text-[#9A9A9A] leading-relaxed max-w-2xl mt-6">
+          <p lang="ko" className="lang-ko text-xl md:text-2xl font-medium text-[#268042] leading-relaxed max-w-3xl break-keep">
             포엠(FOEM, Field of Emotions)은 감각과 의미 사이를 탐구하는 작가들과
-            함께하는 서울의 컨템포러리 아트 갤러리입니다. 예술은 감정을 가장
-            직접적으로 전하는 언어라는 믿음에서 출발해, 한국과 해외에서 활동하는
-            회화·사진·조각·유리 작가들을 엄선해 소개합니다. 작업실에서 전시장까지
-            작가와 긴밀히 협업하며, 작품을 전 세계 컬렉터와 기관에 연결합니다.
+            함께하는 서울의 컨템포러리 아트 갤러리입니다.
           </p>
+          <Bi
+            as="p"
+            className="text-base text-[#4A4A4A] leading-relaxed max-w-2xl mt-8 break-keep"
+            ko="예술은 감정을 가장 직접적으로 전하는 언어라는 믿음에서 출발해, 한국과 해외에서 활동하는 회화·사진·조각·유리 작가들을 엄선해 소개합니다. 작업실에서 전시장까지 작가와 긴밀히 협업하며, 작품을 전 세계 컬렉터와 기관에 연결합니다."
+            en="Founded with a belief that art is a direct transmission of feeling, FOEM represents a carefully selected group of painters, photographers, and multidisciplinary artists working across Korea and beyond. We collaborate closely with our artists from studio to exhibition, connecting their work with collectors and institutions worldwide."
+          />
         </div>
 
         {/* Location & Contact */}
@@ -60,14 +59,14 @@ export default function AboutPage() {
             >
               Seoul
             </p>
-            <p className="text-sm text-[#4A4A4A] leading-relaxed mb-1">
-              서울특별시 강남구 논현로69길 8
-            </p>
-            <p className="text-sm text-[#4A4A4A] leading-relaxed mb-6">
-              8 Nonhyeon-ro 69-gil, Gangnam-gu, Seoul
-            </p>
+            <Bi
+              as="p"
+              className="text-sm text-[#4A4A4A] leading-relaxed mb-6"
+              ko="서울특별시 강남구 논현로69길 8"
+              en="8 Nonhyeon-ro 69-gil, Gangnam-gu, Seoul"
+            />
             <p className="text-xs tracking-[0.15em] uppercase text-[#9A9A9A]">
-              Tuesday – Saturday, 11 am – 6 pm
+              <Bi ko="화–토 오전 11시 – 오후 6시" en="Tuesday – Saturday, 11 am – 6 pm" />
             </p>
           </div>
 
@@ -129,8 +128,10 @@ export default function AboutPage() {
             Want to Know More?
           </h2>
           <p className="text-sm text-[#4A4A4A] mb-8 max-w-md leading-relaxed">
-            Join our mailing list to be among the first to receive gallery news,
-            exhibition announcements, and artist updates.
+            <Bi
+              ko="메일링 리스트에 등록하시면 갤러리 소식과 전시 안내, 작가 이야기를 가장 먼저 보내드립니다."
+              en="Join our mailing list to be among the first to receive gallery news, exhibition announcements, and artist updates."
+            />
           </p>
           <MailingListForm />
         </div>

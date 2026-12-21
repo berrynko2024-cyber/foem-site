@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useCart } from "@/store/CartContext";
 import InquiryForm from "@/components/InquiryForm";
 import type { Artwork } from "@/lib/mockData";
+import Bi from "@/components/Bi";
 
 export default function ArtworkCTA({ work }: { work: Artwork }) {
   const { addItem } = useCart();
@@ -26,7 +27,7 @@ export default function ArtworkCTA({ work }: { work: Artwork }) {
   if (work.isSold) {
     return (
       <div className="w-full py-4 text-center text-xs tracking-[0.15em] uppercase text-[#9A9A9A] border border-[#E8E6E2]">
-        This work has been sold
+        <Bi ko="판매 완료된 작품입니다" en="This work has been sold" />
       </div>
     );
   }
@@ -51,7 +52,7 @@ export default function ArtworkCTA({ work }: { work: Artwork }) {
             : "bg-[#1A1A1A] text-[#F5F3EF] hover:bg-[#2D2D2D] focus:ring-[#1A1A1A]"
         }`}
       >
-        {added ? "Added to cart ✓" : "Add to cart"}
+        {added ? <Bi ko="장바구니에 담았습니다 ✓" en="Added to cart ✓" /> : <Bi ko="장바구니 담기" en="Add to cart" />}
       </button>
 
       <button
@@ -61,7 +62,7 @@ export default function ArtworkCTA({ work }: { work: Artwork }) {
           focus:outline-none focus:ring-2 focus:ring-[#1A1A1A] focus:ring-offset-2 focus:ring-offset-[#F5F3EF]
           active:scale-[0.98]"
       >
-        {showInquiry ? "닫기 · Close" : "구매 문의 · Inquiry"}
+        {showInquiry ? <Bi ko="닫기" en="Close" /> : <Bi ko="구매 문의" en="Inquiry" />}
       </button>
 
       {showInquiry && (

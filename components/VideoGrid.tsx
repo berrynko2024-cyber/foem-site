@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArtistVideo, artists as allArtists } from "@/lib/mockData";
+import Bi from "@/components/Bi";
 
 /** YouTube watch URL / 단축 URL에서 11자리 영상 ID 추출 */
 function extractYoutubeId(url: string): string | null {
@@ -158,7 +159,7 @@ function FeaturedVideo({ video }: { video: ArtistVideo }) {
           className="text-[10px] tracking-[0.3em] uppercase text-[#268042] mb-4"
           style={{ fontFamily: "var(--font-inter)", fontWeight: 700 }}
         >
-          Today&apos;s Pick · 오늘의 추천
+          <Bi ko="오늘의 추천" en="Today’s Pick" />
         </p>
         <h3
           className="text-3xl md:text-5xl font-normal text-[#268042] leading-tight mb-3"

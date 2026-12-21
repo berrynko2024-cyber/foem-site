@@ -11,6 +11,7 @@ import { getBlurDataUrl } from "@/lib/blurUrl";
 import { pickHighlightFair, artFairPath } from "@/lib/artFairStatus";
 import { buildSeoMetadata, HOME_SEO } from "@/lib/seo";
 import { withLiveWorkCounts, formatWorkCount } from "@/lib/workCounts";
+import Bi from "@/components/Bi";
 
 // 공개 페이지는 ISR 캐시(최대 1시간) — 어드민·결제에서 데이터가 바뀌면 lib/revalidate.ts로 즉시 무효화
 export const revalidate = 3600;
@@ -250,7 +251,10 @@ export default async function HomePage() {
             className="text-2xl md:text-3xl font-normal text-[#268042] leading-relaxed"
             style={{ fontFamily: "var(--font-playfair)" }}
           >
-            &ldquo;Every work on FOEM is an original — made by hand, shaped by feeling, carried by intention.&rdquo;
+            <Bi
+              ko="“포엠의 모든 작품은 원화입니다. 손으로 만들고, 감정으로 빚고, 의도를 담아 전합니다.”"
+              en="“Every work on FOEM is an original — made by hand, shaped by feeling, carried by intention.”"
+            />
           </p>
           <div className="mt-8 h-px w-16 bg-[#268042]" />
         </div>
@@ -279,9 +283,10 @@ export default async function HomePage() {
                 className="text-sm text-[#5a9e72] leading-relaxed mb-8"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
-                New works, artist stories, and art fair updates —
-                <br className="hidden md:block" />
-                delivered to your inbox.
+                <Bi
+                  ko="새 작품과 작가 이야기, 아트페어 소식을 메일로 보내드립니다."
+                  en={<>New works, artist stories, and art fair updates —<br className="hidden md:block" /> delivered to your inbox.</>}
+                />
               </p>
               <MailingListForm />
             </div>

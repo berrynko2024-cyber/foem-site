@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Bi from "@/components/Bi";
 
 /**
  * 작가 라인업 "준비 중" 페이드 처리 (2026-12, 2027 라인업 준비 기간).
@@ -35,10 +36,10 @@ export default function LineupComingSoon({ children }: { children: ReactNode }) 
             Coming Soon
           </p>
           <p className="mt-8 text-2xl md:text-4xl font-bold text-[#268042] break-keep">
-            2027 작가 라인업 준비 중
+            <Bi ko="2027 작가 라인업 준비 중" en="Our 2027 artist lineup is on its way" />
           </p>
           <p className="mt-3 text-sm md:text-base text-[#5a9e72] break-keep">
-            새로운 작가들과 함께 곧 찾아뵙겠습니다.
+            <Bi ko="새로운 작가들과 함께 곧 찾아뵙겠습니다." en="We will be back soon with new artists." />
           </p>
         </div>
       </div>

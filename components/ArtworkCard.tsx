@@ -1,13 +1,7 @@
 import Link from "next/link";
 import { type Artwork } from "@/lib/mockData";
 import { artworkPath } from "@/lib/artworkPath";
-
-function getArtworkPriceDisplay(work: Artwork): string {
-  if (work.priceDisplay) return work.priceDisplay;
-  if (work.price > 0) return `${work.price.toLocaleString("ko-KR")}원`;
-  if (work.isSold) return "Sold Out";
-  return "문의";
-}
+import Price from "@/components/Price";
 
 // 샵/메인 공용 작품 카드 — 원본 비율 그대로(크롭 없음) + 제목/가격
 export default function ArtworkCard({ work }: { work: Artwork }) {
@@ -32,7 +26,7 @@ export default function ArtworkCard({ work }: { work: Artwork }) {
           {work.title}
         </h3>
         <p className="text-sm uppercase tracking-wide text-[#767676] mt-0.5">
-          {getArtworkPriceDisplay(work)}
+          {work.isSold && !work.priceDisplay && !(work.price > 0) ? "Sold Out" : <Price work={work} />}
         </p>
       </div>
     </Link>

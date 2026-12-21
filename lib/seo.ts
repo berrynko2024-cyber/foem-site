@@ -20,6 +20,8 @@ export const ARTISTS_SEO = {
   title: "작가 소개 — 회화·사진·유리·조각 | FOEM 포엠",
   description:
     "베티문, 이영재, 서병관, 정재은. 포엠과 함께하는 작가 4인의 작품 세계와 원화를 만나보세요.",
+  introEn:
+    "Betty Moon, Young Jae Lee, Byeong Gwan Seo and Jae Eun Jeong. Meet the four artists of FOEM and their original works.",
 };
 
 /** 목록 페이지는 제목·설명에 더해 페이지 상단에 보이는 한글 소개(intro)도 함께 둔다 — 화면 글이 거의 영어뿐이라 한국어 검색에 걸릴 본문이 부족했음. */
@@ -29,6 +31,8 @@ export const SHOP_SEO = {
     "베티문, 이영재, 서병관, 정재은 등 포엠 작가들의 회화·사진·유리·조각 원화를 온라인으로 소장하세요. 정품 인증서 포함, 해외 배송.",
   intro:
     "포엠(FOEM) 작가들의 회화, 사진, 유리, 조각 원화를 한곳에서 만나보세요. 모든 작품은 정품 인증서와 함께 보내드리며 해외 배송도 가능합니다.",
+  introEn:
+    "Original paintings, photographs, glass and sculpture by the artists of FOEM, all in one place. Every work comes with a certificate of authenticity, and we ship worldwide.",
 };
 
 export const ART_FAIR_SEO = {
@@ -37,6 +41,8 @@ export const ART_FAIR_SEO = {
     "포엠은 Positions Berlin, Affordable Art Fair Hong Kong, ARTANKARA, AQUA Art Miami 등 해외 아트페어에서 한국 컨템포러리 작가들을 소개합니다.",
   intro:
     "포엠(FOEM)은 유럽·아시아·미국의 아트페어에서 한국 컨템포러리 작가들을 소개합니다. 2026년 베를린 Positions Berlin Art Fair, 앙카라 ARTANKARA, 홍콩 Affordable Art Fair, 서울 BANK Art Fair에 참가했고, 2025년에는 마이애미 AQUA Art Miami와 서울아트쇼에 참여했습니다.",
+  introEn:
+    "FOEM presents contemporary Korean artists at art fairs in Europe, Asia and the United States. In 2026 we took part in Positions Berlin Art Fair, ARTANKARA in Ankara, Affordable Art Fair Hong Kong and BANK Art Fair in Seoul, following AQUA Art Miami and Seoul Art Show in 2025.",
 };
 
 export const EXHIBITIONS_SEO = {
@@ -45,6 +51,8 @@ export const EXHIBITIONS_SEO = {
     "베티문 사진전 「beyond the frame」, 수원시립만석미술관 「빛, 그림을 그리다」, 포엠 단체전 「Field of Emotions」 등 포엠 작가들의 전시 소식.",
   intro:
     "포엠 작가들이 참여한 개인전과 단체전을 소개합니다. 진행 중인 전시와 예정된 전시, 지난 전시 기록을 한곳에서 볼 수 있습니다.",
+  introEn:
+    "Solo and group exhibitions featuring the artists of FOEM. Browse current, upcoming and past shows in one place.",
 };
 
 export const ABOUT_SEO = {

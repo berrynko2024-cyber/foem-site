@@ -11,6 +11,8 @@ import { exhibitionPath } from "@/lib/exhibitionPath";
 import { FONT_BODY, FONT_HEADLINE } from "./fonts";
 // 한글 = Pretendard (이 페이지에서만 로드)
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+import Bi from "@/components/Bi";
+import { bilingual } from "@/lib/translations";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -76,11 +78,36 @@ const statusLabel: Record<string, string> = {
   past: "Past Exhibition",
 };
 
+/** 전시 서문 — 다른 언어 글이 있을 때만 언어에 따라 숨긴다. "# "로 시작하는 문단은 서문 제목(굵게·크게) */
+function Preface({ lang, text, hideByLang }: { lang: "ko" | "en"; text?: string; hideByLang: boolean }) {
+  if (!text) return null;
+  return (
+    <div lang={lang} className={`${hideByLang ? `lang-${lang} ` : ""}space-y-5 text-[1.02rem] text-[#3A3A3A]`}>
+      {text.split("\n\n").map((para, i) =>
+        para.startsWith("# ") ? (
+          <h2
+            key={i}
+            className="text-xl md:text-2xl font-bold text-[#1A1A1A] leading-snug !mb-8"
+            style={{ fontFamily: FONT_BODY, whiteSpace: "pre-line", wordBreak: "keep-all" }}
+          >
+            {para.slice(2)}
+          </h2>
+        ) : (
+          <p key={i} style={{ lineHeight: "1.9", whiteSpace: "pre-line", wordBreak: "keep-all" }}>
+            {para}
+          </p>
+        )
+      )}
+    </div>
+  );
+}
+
 export default async function ExhibitionDetailPage({ params }: Props) {
   const { id } = await params;
   const ex = await getExhibition(id);
   if (!ex) notFound();
   if (ex.slug && id !== ex.slug) permanentRedirect(exhibitionPath(ex));
+  const preface = bilingual(ex.description, ex.descriptionKo);
   const hasDescription = ex.description || ex.descriptionKo || ex.videoUrl;
 
   const coverUrl = ex.coverImage?.startsWith("http")
@@ -209,7 +236,7 @@ export default async function ExhibitionDetailPage({ params }: Props) {
                 className="text-base sm:text-lg md:text-xl font-semibold text-[#5a9e72] leading-snug mb-10"
                 style={{ wordBreak: "keep-all" }}
               >
-                {ex.subtitleKo}
+                <Bi {...bilingual(ex.subtitleKo)} />
               </p>
             )}
 
@@ -253,35 +280,8 @@ export default async function ExhibitionDetailPage({ params }: Props) {
           {/* 우: 전시 서문 */}
           {hasDescription && (
             <div className="space-y-10">
-              {ex.description && (
-                <div className="space-y-5 text-[1.02rem] text-[#3A3A3A]">
-                  {ex.description.split("\n\n").map((para, i) =>
-                    // "# "로 시작하는 문단은 서문 제목 (굵게·크게)
-                    para.startsWith("# ") ? (
-                      <h2
-                        key={i}
-                        className="text-xl md:text-2xl font-bold text-[#1A1A1A] leading-snug !mb-8"
-                        style={{ fontFamily: FONT_BODY, whiteSpace: "pre-line", wordBreak: "keep-all" }}
-                      >
-                        {para.slice(2)}
-                      </h2>
-                    ) : (
-                      <p key={i} style={{ lineHeight: "1.9", whiteSpace: "pre-line", wordBreak: "keep-all" }}>
-                        {para}
-                      </p>
-                    )
-                  )}
-                </div>
-              )}
-              {ex.descriptionKo && (
-                <div className="space-y-5 text-[1.02rem] text-[#3A3A3A] border-t border-[#d4e8da] pt-10">
-                  {ex.descriptionKo.split("\n\n").map((para, i) => (
-                    <p key={i} style={{ lineHeight: "1.9", whiteSpace: "pre-line", wordBreak: "keep-all" }}>
-                      {para}
-                    </p>
-                  ))}
-                </div>
-              )}
+              <Preface lang="ko" text={preface.ko} hideByLang={Boolean(preface.en)} />
+              <Preface lang="en" text={preface.en} hideByLang={Boolean(preface.ko)} />
             </div>
           )}
 

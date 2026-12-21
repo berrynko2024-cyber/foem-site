@@ -7,6 +7,9 @@ import { supabase, mapDbArtFairToArtFair, mapDbArtworkToArtwork } from "@/lib/su
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import { resolveArtFairStatus, withResolvedStatus, artFairPath } from "@/lib/artFairStatus";
 import { artworkPath } from "@/lib/artworkPath";
+import Bi from "@/components/Bi";
+import Price from "@/components/Price";
+import { bilingual } from "@/lib/translations";
 
 // URL 세그먼트는 slug(positions-berlin-2026) 또는 예전 id(f9) 둘 다 받는다 — id로 오면 slug 주소로 308 이동
 type Props = { params: Promise<{ id: string }> };
@@ -201,7 +204,7 @@ export default async function ArtFairDetailPage({ params }: Props) {
               )}
               <div>
                 <p className="text-[10px] tracking-[0.12em] uppercase text-[#9A9A9A] mb-1">Artists</p>
-                <p className="text-[#1A1A1A]">{fair.artists.length > 0 ? fair.artists.join(", ") : "To be announced"}</p>
+                <p className="text-[#1A1A1A]">{fair.artists.length > 0 ? fair.artists.join(", ") : <Bi ko="추후 공개" en="To be announced" />}</p>
               </div>
             </div>
           </div>
@@ -212,14 +215,17 @@ export default async function ArtFairDetailPage({ params }: Props) {
               <>
                 <p className="text-[10px] tracking-[0.25em] uppercase text-[#9A9A9A] mb-5">About</p>
                 <p className="text-[1.05rem] text-[#3A3A3A] leading-[1.85]">
-                  {fair.description}
+                  <Bi {...bilingual(fair.description)} />
                 </p>
               </>
             )}
 
             {!fair.description && (
               <p className="text-[1.05rem] text-[#3A3A3A] leading-[1.85]">
-                FOEM participates in {fair.name}, presenting carefully selected works{fair.artists.length > 0 ? ` by ${fair.artists.join(", ")}` : ""}.
+                <Bi
+                  ko={`포엠은 ${fair.name}에서 엄선한 작품을 ${fair.status === "past" ? "선보였습니다" : "선보입니다"}.`}
+                  en={`FOEM participates in ${fair.name}, presenting carefully selected works${fair.artists.length > 0 ? ` by ${fair.artists.join(", ")}` : ""}.`}
+                />
               </p>
             )}
           </div>
@@ -271,7 +277,7 @@ export default async function ArtFairDetailPage({ params }: Props) {
                         {work.title}
                       </h3>
                       <p className="text-xs text-[#9A9A9A]">
-                        {work.isSold ? "Sold Out" : work.priceDisplay ?? `${work.price.toLocaleString("ko-KR")}원`}
+                        {work.isSold ? "Sold Out" : <Price work={work} />}
                       </p>
                     </div>
                   </Link>

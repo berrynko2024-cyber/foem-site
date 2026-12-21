@@ -249,3 +249,11 @@ cd /Users/ko/Projects/foem-site && npm run dev
 - Young Jae Lee: ✅ 영상 있음 (v2)
 - Byeong Gwan Seo: ✅ 영상 있음 (v6)
 - Jae-eun Jeong: ⏳ 준비중
+
+### KR / EN 전환 (2026-12-21)
+- 같은 주소에서 버튼으로 글만 바뀜 (기본 한글, `localStorage foem-lang`에 저장). 별도 `/en` 주소 없음 → 검색 제목·설명은 그대로 한글
+- 공개 페이지에 글을 추가할 때는 `<Bi ko="" en="" />`(`components/Bi.tsx`) 사용. 문단은 `as="p"`. placeholder 같은 문자열은 `useLang()`(`lib/lang.ts`)
+- 가격은 `<Price work />` ("문의" ↔ "On request", 원 ↔ ₩)
+- DB에 한 언어만 있는 글의 번역은 `lib/translations.ts` (원문 전체가 키 → 어드민에서 원문을 고치면 번역이 빠지고 원문만 보임, 번역도 다시 넣을 것)
+- 두 언어 글 모두 HTML에 들어감. 아직 안 한 곳: 장바구니·결제 화면, 날짜 표기, 전시 장소명
+- 헤더 메뉴: 1280px 미만은 ☰ 메뉴 (전에는 태블릿 폭에서 메뉴가 넘쳤음)

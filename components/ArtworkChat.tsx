@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import Bi from "@/components/Bi";
+import { useLang } from "@/lib/lang";
 
 type Message = {
   role: "user" | "assistant";
@@ -12,14 +14,13 @@ type Props = {
   artworkTitle: string;
 };
 
-const STARTERS = [
-  "What feeling does this work evoke?",
-  "Tell me about the technique used",
-  "How does this relate to the artist's practice?",
-  "이 작품이 주는 감정을 설명해주세요",
-];
+const STARTERS = {
+  ko: ["이 작품이 주는 감정을 설명해주세요", "어떤 기법으로 만들었나요?", "작가의 작업 세계와 어떻게 이어지나요?"],
+  en: ["What feeling does this work evoke?", "Tell me about the technique used", "How does this relate to the artist's practice?"],
+};
 
 export default function ArtworkChat({ artworkId, artworkTitle }: Props) {
+  const lang = useLang();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -42,7 +43,9 @@ export default function ArtworkChat({ artworkId, artworkTitle }: Props) {
         : [
             {
               role: "assistant",
-              content: `I'm here to help you explore "${artworkTitle}". What would you like to know — the emotion behind it, the technique, or the artist's intention?`,
+              content: lang === "ko"
+                ? `「${artworkTitle}」 감상을 도와드릴게요. 작품에 담긴 감정, 기법, 작가의 의도 중 무엇이 궁금하신가요?`
+                : `I'm here to help you explore "${artworkTitle}". What would you like to know — the emotion behind it, the technique, or the artist's intention?`,
             },
           ]
     );
@@ -73,7 +76,7 @@ export default function ArtworkChat({ artworkId, artworkTitle }: Props) {
       const data = await res.json();
       setMessages((prev) => [...prev, { role: "assistant", content: data.reply ?? "Sorry, I couldn't respond." }]);
     } catch {
-      setMessages((prev) => [...prev, { role: "assistant", content: "Something went wrong. Please try again." }]);
+      setMessages((prev) => [...prev, { role: "assistant", content: lang === "en" ? "Something went wrong. Please try again." : "오류가 발생했습니다. 다시 시도해 주세요." }]);
     } finally {
       setLoading(false);
     }
@@ -94,9 +97,9 @@ export default function ArtworkChat({ artworkId, artworkTitle }: Props) {
         >
           <path d="M2 2h10v8H8l-3 2v-2H2V2Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
         </svg>
-        <span>Talk about this work</span>
+        <Bi ko="이 작품에 대해 물어보기" en="Talk about this work" />
         <span className="text-[10px] text-current/60 font-normal lowercase tracking-normal font-sans">
-          — AI 도슨트 가이드
+          <Bi ko="— AI 도슨트" en="— AI docent" />
         </span>
       </button>
     );
@@ -144,7 +147,7 @@ export default function ArtworkChat({ artworkId, artworkTitle }: Props) {
       {/* Starters (only when first message is assistant) */}
       {messages.length === 1 && (
         <div className="px-4 pb-3 flex flex-wrap gap-1.5">
-          {STARTERS.map((s) => (
+          {STARTERS[lang].map((s) => (
             <button
               key={s}
               onClick={() => send(s)}
@@ -164,7 +167,7 @@ export default function ArtworkChat({ artworkId, artworkTitle }: Props) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && send(input)}
-          placeholder="Ask about this work..."
+          placeholder={lang === "en" ? "Ask about this work..." : "작품에 대해 물어보세요"}
           className="flex-1 px-4 py-3 text-sm bg-transparent outline-none placeholder:text-[#C0C0C0]"
         />
         <button

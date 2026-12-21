@@ -6,6 +6,8 @@ import { supabase, mapDbArtFairToArtFair } from "@/lib/supabase";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import { withResolvedStatus, artFairPath } from "@/lib/artFairStatus";
 import { buildSeoMetadata, ART_FAIR_SEO } from "@/lib/seo";
+import Bi from "@/components/Bi";
+import { bilingual } from "@/lib/translations";
 
 // 공개 페이지는 ISR 캐시(최대 1시간) — 어드민·결제에서 데이터가 바뀌면 lib/revalidate.ts로 즉시 무효화
 export const revalidate = 3600;
@@ -56,7 +58,7 @@ function ArtFairCard({ fair }: { fair: ArtFair }) {
         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
       </div>
       <p className="text-xs tracking-[0.15em] uppercase text-[#9A9A9A] mb-3">
-        {fair.artists.length > 0 ? fair.artists.join(", ") : "Artists to be announced"}
+        {fair.artists.length > 0 ? fair.artists.join(", ") : <Bi ko="참여 작가 추후 공개" en="Artists to be announced" />}
       </p>
       <h3
         className="text-3xl md:text-4xl font-bold uppercase text-[#268042] mb-3 leading-[1.1] group-hover:text-[#1a5c30] transition-colors"
@@ -74,7 +76,7 @@ function ArtFairCard({ fair }: { fair: ArtFair }) {
       </p>
       {fair.description && (
         <p className="text-base text-[#4A4A4A] leading-relaxed mt-4 line-clamp-3">
-          {fair.description}
+          <Bi {...bilingual(fair.description)} />
         </p>
       )}
       {fair.artworkIds && fair.artworkIds.length > 0 && (
@@ -107,7 +109,7 @@ function FeaturedFairCard({ fair }: { fair: ArtFair }) {
         </div>
         <div>
           <p className="text-xs tracking-[0.15em] uppercase text-[#9A9A9A] mb-3">
-            {fair.artists.length > 0 ? fair.artists.join(", ") : "Artists to be announced"}
+            {fair.artists.length > 0 ? fair.artists.join(", ") : <Bi ko="참여 작가 추후 공개" en="Artists to be announced" />}
           </p>
           <h2
             className="text-4xl md:text-6xl font-bold uppercase text-[#268042] mb-4 leading-[1.05] group-hover:text-[#1a5c30] transition-colors"
@@ -125,7 +127,7 @@ function FeaturedFairCard({ fair }: { fair: ArtFair }) {
           </p>
           {fair.description && (
             <p className="text-base text-[#4A4A4A] leading-relaxed mb-5 line-clamp-4">
-              {fair.description}
+              <Bi {...bilingual(fair.description)} />
             </p>
           )}
           <span className="text-[11px] tracking-[0.15em] uppercase text-[#268042] border-b border-[#268042] pb-0.5 group-hover:text-[#1a5c30] group-hover:border-[#1a5c30] transition-colors">
@@ -173,7 +175,7 @@ export default async function ArtFairPage() {
             Art Fair
           </h1>
           <p className="text-sm text-[#4A4A4A] leading-relaxed max-w-2xl mt-6">
-            {ART_FAIR_SEO.intro}
+            <Bi ko={ART_FAIR_SEO.intro} en={ART_FAIR_SEO.introEn} />
           </p>
         </div>
 

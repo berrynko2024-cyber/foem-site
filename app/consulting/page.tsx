@@ -1,4 +1,5 @@
 import ConsultingForm from "./ConsultingForm";
+import Bi from "@/components/Bi";
 
 export const metadata = {
   title: "Art Consulting",
@@ -28,7 +29,10 @@ export default function ConsultingPage() {
       </div>
       <div className="max-w-2xl">
         <p className="text-xs tracking-[0.1em] text-[#9A9A9A] leading-relaxed border-b border-[#E8E6E2] pb-10">
-          공간의 가치와 개인의 심미안에 부합하는 오리지널 작품 및 아카이브 제안을 위한 프라이빗 폼입니다.
+          <Bi
+            ko="공간의 가치와 개인의 심미안에 부합하는 오리지널 작품 및 아카이브 제안을 위한 프라이빗 폼입니다."
+            en="A private form for proposing original and archival works suited to your space and your eye."
+          />
         </p>
         <ConsultingForm />
       </div>

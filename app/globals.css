@@ -40,3 +40,9 @@ h1, h2, h3, h4 {
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
+/* KR / EN 전환 — 기본은 한글. components/Bi.tsx, lib/lang.ts */
+html:not([data-lang="en"]) .lang-en,
+html[data-lang="en"] .lang-ko {
+  display: none !important;
+}

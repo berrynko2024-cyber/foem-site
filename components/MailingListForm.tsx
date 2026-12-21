@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Bi from "@/components/Bi";
+import { useLang } from "@/lib/lang";
 export default function MailingListForm() {
+  const lang = useLang();
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -22,7 +25,7 @@ export default function MailingListForm() {
     setLoading(false);
 
     if (!res.ok) {
-      setError("Something went wrong. Please try again.");
+      setError(lang === "en" ? "Something went wrong. Please try again." : "오류가 발생했습니다. 다시 시도해 주세요.");
       return;
     }
 
@@ -35,7 +38,7 @@ export default function MailingListForm() {
         className="text-lg text-[#268042] tracking-wide"
         style={{ fontFamily: "var(--font-playfair)" }}
       >
-        Thank you. We&apos;ll be in touch.
+        <Bi ko="감사합니다. 곧 소식을 전해드리겠습니다." en="Thank you. We’ll be in touch." />
       </p>
     );
   }
@@ -48,7 +51,7 @@ export default function MailingListForm() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="Your email address"
+          placeholder={lang === "en" ? "Your email address" : "이메일 주소"}
           className="flex-1 bg-transparent border-b border-[#268042] pb-2 text-sm text-[#268042] placeholder:text-[#5a9e72] outline-none focus:border-[#1d6334] transition-colors duration-200"
         />
         <button
@@ -59,7 +62,7 @@ export default function MailingListForm() {
             active:scale-[0.98] transition-all duration-200 self-end sm:self-auto
             disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {loading ? "..." : "Subscribe"}
+          {loading ? "..." : <Bi ko="구독하기" en="Subscribe" />}
         </button>
       </form>
       {error && (

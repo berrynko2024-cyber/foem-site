@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import { formatWorkCount, type ArtistWithCounts } from "@/lib/workCounts";
+import Bi from "@/components/Bi";
 
 const MEDIUM_TABS = [
   { value: "all", label: "All" },
@@ -73,7 +74,7 @@ export default function ArtistsGrid({ artists }: { artists: ArtistWithCounts[] }
                 {artist.name}
               </h2>
               <p className="text-sm text-[#4A4A4A] leading-relaxed line-clamp-2 mb-3">
-                {artist.bio}
+                <Bi ko={artist.bio_ko} en={artist.bio} />
               </p>
               <p className="text-[11px] tracking-[0.15em] uppercase text-[#9A9A9A]">
                 {formatWorkCount(artist.artworkCount, artist.availableCount)}

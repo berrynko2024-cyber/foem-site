@@ -6,6 +6,7 @@ import { supabase, mapDbArtworkToArtwork } from "@/lib/supabase";
 import ArtworkCard from "@/components/ArtworkCard";
 import LineupComingSoon from "@/components/LineupComingSoon";
 import { SHOP_SEO } from "@/lib/seo";
+import Bi from "@/components/Bi";
 
 const categories = [
   { value: "all", label: "All" },
@@ -142,7 +143,7 @@ export default function ShopClient({ initialArtworks }: { initialArtworks: Artwo
             All works
           </h1>
           <p className="text-sm text-[#4A4A4A] leading-relaxed max-w-2xl mt-6">
-            {SHOP_SEO.intro}
+            <Bi ko={SHOP_SEO.intro} en={SHOP_SEO.introEn} />
           </p>
         </div>
 

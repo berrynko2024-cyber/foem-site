@@ -86,8 +86,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={`${inter.variable} ${playfair.variable} ${bebasNeue.variable} ${oswald.variable} ${barlowCondensed.variable}`}>
+    <html lang="ko" suppressHydrationWarning className={`${inter.variable} ${playfair.variable} ${bebasNeue.variable} ${oswald.variable} ${barlowCondensed.variable}`}>
       <head>
+        {/* 저장해 둔 언어를 화면이 그려지기 전에 적용 (깜빡임 방지) — lib/lang.ts */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("foem-lang")==="en"){document.documentElement.dataset.lang="en";document.documentElement.lang="en"}}catch(e){}`,
+          }}
+        />
         <meta name="naver-site-verification" content="cbcba41d399c86f33645e8cab8c3c33014d71d54" />
         <script
           type="application/ld+json"

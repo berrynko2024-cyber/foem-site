@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Bi from "@/components/Bi";
 
 export default function Footer() {
   return (
@@ -11,7 +12,10 @@ export default function Footer() {
               FOEM
             </p>
             <p className="text-xs text-[#5a9e72] leading-relaxed max-w-xs">
-              Field of Emotion — a platform for independent artists to share and sell original works.
+              <Bi
+                ko="Field of Emotion — 독립 작가들이 원화를 선보이고 판매하는 플랫폼입니다."
+                en="Field of Emotion — a platform for independent artists to share and sell original works."
+              />
             </p>
           </div>
 
@@ -44,10 +48,10 @@ export default function Footer() {
             </p>
             <div className="flex flex-col gap-2.5">
               <p className="text-xs text-[#268042]">
-                All works are original and authenticated.
+                <Bi ko="모든 작품은 정품 인증된 원화입니다." en="All works are original and authenticated." />
               </p>
               <p className="text-xs text-[#268042]">
-                Worldwide shipping available.
+                <Bi ko="해외 배송이 가능합니다." en="Worldwide shipping available." />
               </p>
               <a
                 href="mailto:berrynko2024@gmail.com"

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/store/CartContext";
+import LangToggle from "@/components/LangToggle";
 
 const NAV_LEFT = [
   { href: "/", label: "Home" },
@@ -32,7 +33,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-[#F6F4EB]">
       <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
         {/* Left nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden xl:flex items-center gap-8">
           {NAV_LEFT.map(({ href, label }) => (
             <Link key={href} href={href} className={navLinkClass}>
               {label}
@@ -41,7 +42,7 @@ export default function Header() {
         </nav>
 
         {/* Right nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden xl:flex items-center gap-8">
           {NAV_RIGHT.map(({ href, label, external }) => (
             <a
               key={href}
@@ -55,11 +56,15 @@ export default function Header() {
           <Link href="/cart" className={navLinkClass}>
             Cart{totalItems > 0 ? ` (${totalItems})` : " ↗"}
           </Link>
+          <LangToggle />
         </div>
 
-        {/* Mobile hamburger */}
+        {/* Mobile: 언어 선택 + hamburger */}
+        <div className="xl:hidden flex-1 -ml-1.5">
+          <LangToggle />
+        </div>
         <button
-          className="md:hidden p-1"
+          className="xl:hidden p-1"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
@@ -73,7 +78,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="md:hidden bg-[#F6F4EB]">
+        <div className="xl:hidden bg-[#F6F4EB]">
           <nav className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-5">
             {[
               ...NAV_LEFT,
