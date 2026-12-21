@@ -13,6 +13,7 @@ import { artworkPath } from "@/lib/artworkPath";
 import Bi from "@/components/Bi";
 import Price, { PRICE_HIDDEN } from "@/components/Price";
 import { bilingual } from "@/lib/translations";
+import { SITE, ORG_REF, absoluteUrl, artistId, breadcrumb, jsonLdString } from "@/lib/structuredData";
 
 // 공개 페이지는 ISR 캐시(최대 1시간) — 어드민·결제에서 데이터가 바뀌면 lib/revalidate.ts로 즉시 무효화
 export const revalidate = 3600;
@@ -82,36 +83,57 @@ export default async function ArtworkPage({
     .slice(0, 3);
 
   const priceHidden = work.priceDisplay === PRICE_HIDDEN;
-  // 가격이 없는 작품은 상품(Product)이 아니라 미술 작품으로 표시
-  const noOffer = work.notForSale || priceHidden;
-
+  // 가격이 없는 작품(미판매·가격 비공개·"문의")은 상품(Product)이 아니라 미술 작품으로만 표시
+  const hasOffer = !work.notForSale && !priceHidden && work.price > 0;
+  const artistSlug = artists.find((a) => a.id === work.artistId)?.slug;
+  const workUrl = `${SITE}${artworkPath(work)}`;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": noOffer ? "VisualArtwork" : "Product",
-    name: work.title,
-    description: work.description_ko || work.description || `${work.title} by ${work.artistName}`,
-    image: work.images[0]?.startsWith("/")
-      ? `https://www.foem.co.kr${work.images[0]}`
-      : work.images[0] || undefined,
-    ...(noOffer ? {} : { brand: { "@type": "Brand", name: "FOEM" }, category: work.category }),
-    creator: { "@type": "Person", name: work.artistName },
-    offers: noOffer ? undefined : {
-      "@type": "Offer",
-      availability: work.isSold
-        ? "https://schema.org/SoldOut"
-        : "https://schema.org/InStock",
-      price: work.price || 0,
-      priceCurrency: work.currency || "KRW",
-      itemCondition: "https://schema.org/NewCondition",
-      url: `https://www.foem.co.kr${artworkPath(work)}`,
-    },
+    "@graph": [
+      {
+        "@type": hasOffer ? ["Product", "VisualArtwork"] : "VisualArtwork",
+        "@id": `${workUrl}#artwork`,
+        name: work.title,
+        alternateName: work.title_ko && work.title_ko !== work.title ? work.title_ko : undefined,
+        description: artworkSeo(work, artistSlug).description,
+        image: absoluteUrl(work.images[0]),
+        url: workUrl,
+        category: work.category,
+        artMedium: work.medium || undefined,
+        size: work.dimensions || undefined,
+        dateCreated: work.year ? String(work.year) : undefined,
+        creator: {
+          "@type": "Person",
+          "@id": artistSlug ? artistId(artistSlug) : undefined,
+          name: work.artistName,
+          url: artistSlug ? `${SITE}/artists/${artistSlug}` : undefined,
+        },
+        // 가격이 "문의"(0원)인 작품은 offers를 넣지 않는다 — 넣으면 검색엔진에 0원으로 전달됨
+        offers:
+          hasOffer
+            ? {
+                "@type": "Offer",
+                availability: work.isSold ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+                price: work.price,
+                priceCurrency: work.currency || "KRW",
+                itemCondition: "https://schema.org/NewCondition",
+                url: workUrl,
+                seller: ORG_REF,
+              }
+            : undefined,
+      },
+      breadcrumb([
+        { name: "Shop", path: "/shop" },
+        { name: work.title, path: artworkPath(work) },
+      ]),
+    ],
   };
 
   return (
     <div>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
       />
       <div className="max-w-7xl mx-auto px-6 py-12 md:py-20">
         {/* Breadcrumb */}

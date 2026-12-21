@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import { buildSeoMetadata, ABOUT_SEO } from "@/lib/seo";
 import Bi from "@/components/Bi";
+import { FAQ } from "@/lib/faq";
+import { jsonLdString } from "@/lib/structuredData";
 
 export const metadata: Metadata = buildSeoMetadata({ ...ABOUT_SEO, path: "/about" });
 
@@ -107,6 +109,38 @@ export default function AboutPage() {
           </div>
         </div>
 
+        {/* FAQ — 문구는 lib/faq.ts */}
+        <div className="border-t border-[#d4e8da] py-16 md:py-20">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: jsonLdString({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: FAQ.map(({ q, a }) => ({
+                  "@type": "Question",
+                  name: q,
+                  acceptedAnswer: { "@type": "Answer", text: a },
+                })),
+              }),
+            }}
+          />
+          <p className="text-[10px] tracking-[0.25em] uppercase text-[#9A9A9A] mb-6">FAQ</p>
+          <h2
+            className="text-2xl md:text-3xl font-bold text-[#268042] mb-10 leading-tight"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            자주 묻는 질문
+          </h2>
+          <dl className="max-w-3xl space-y-8">
+            {FAQ.map(({ q, a }) => (
+              <div key={q}>
+                <dt className="text-base font-medium text-[#1A1A1A] mb-2 break-keep">{q}</dt>
+                <dd className="text-sm text-[#4A4A4A] leading-relaxed break-keep">{a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
 
       </div>
     </div>

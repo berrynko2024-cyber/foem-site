@@ -2,19 +2,9 @@ import { Metadata } from "next";
 import { artistVideos } from "@/lib/mockData";
 import { VideoCard } from "@/components/VideoGrid";
 import LineupComingSoon from "@/components/LineupComingSoon";
+import { buildSeoMetadata, VIDEO_SEO } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Video",
-  description: "Watch artist films and studio videos from FOEM artists.",
-  openGraph: {
-    title: "Video — FOEM",
-    description: "Artist films and studio videos from FOEM.",
-    url: "https://www.foem.co.kr/video",
-  },
-  alternates: {
-    canonical: "https://www.foem.co.kr/video",
-  },
-};
+export const metadata: Metadata = buildSeoMetadata({ ...VIDEO_SEO, path: "/video" });
 
 export default function VideoPage() {
   return (

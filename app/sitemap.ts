@@ -42,18 +42,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const mappedDbArtworks = dbArtworks ? dbArtworks.map(mapDbArtworkToArtwork) : [];
   const artworks = mappedDbArtworks.length > 0 ? mappedDbArtworks : mockArtworks;
 
-  const now = new Date();
-
+  // lastModified는 넣지 않는다 — 실제 수정일이 DB에 없고, 매번 "지금"으로 보내면 구글이 이 값을 신뢰하지 않게 됨
   const staticPages: MetadataRoute.Sitemap = [
-    { url: BASE, lastModified: now, priority: 1.0, changeFrequency: "weekly" },
-    { url: `${BASE}/shop`, lastModified: now, priority: 0.9, changeFrequency: "weekly" },
-    { url: `${BASE}/artists`, lastModified: now, priority: 0.9, changeFrequency: "monthly" },
-    { url: `${BASE}/art-fair`, lastModified: now, priority: 0.7, changeFrequency: "monthly" },
-    { url: `${BASE}/exhibitions`, lastModified: now, priority: 0.7, changeFrequency: "monthly" },
-    { url: `${BASE}/video`, lastModified: now, priority: 0.6, changeFrequency: "monthly" },
-    { url: `${BASE}/consulting`, lastModified: now, priority: 0.8, changeFrequency: "monthly" },
-    { url: `${BASE}/about`, lastModified: now, priority: 0.5, changeFrequency: "yearly" },
-    { url: `${BASE}/join`, lastModified: now, priority: 0.5, changeFrequency: "monthly" },
+    { url: BASE, priority: 1.0, changeFrequency: "weekly" },
+    { url: `${BASE}/shop`, priority: 0.9, changeFrequency: "weekly" },
+    { url: `${BASE}/artists`, priority: 0.9, changeFrequency: "monthly" },
+    { url: `${BASE}/art-fair`, priority: 0.7, changeFrequency: "monthly" },
+    { url: `${BASE}/exhibitions`, priority: 0.7, changeFrequency: "monthly" },
+    { url: `${BASE}/video`, priority: 0.6, changeFrequency: "monthly" },
+    { url: `${BASE}/consulting`, priority: 0.8, changeFrequency: "monthly" },
+    { url: `${BASE}/about`, priority: 0.5, changeFrequency: "yearly" },
+    { url: `${BASE}/join`, priority: 0.5, changeFrequency: "monthly" },
   ];
 
   const toAbsoluteUrl = (pathOrUrl?: string) => {
@@ -69,7 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const img = toAbsoluteUrl(a.images[0]);
       return {
         url: `${BASE}${artworkPath(a)}`,
-        lastModified: now,
+       
         priority: 0.8,
         changeFrequency: "monthly" as const,
         images: img ? [img] : undefined,
@@ -80,7 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const photo = toAbsoluteUrl(a.photo);
     return {
       url: `${BASE}/artists/${a.slug}`,
-      lastModified: now,
+     
       priority: 0.8,
       changeFrequency: "monthly" as const,
       images: photo ? [photo] : undefined,
@@ -91,7 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const cover = toAbsoluteUrl(f.coverImage);
     return {
       url: `${BASE}${artFairPath(f)}`,
-      lastModified: now,
+     
       priority: 0.6,
       changeFrequency: "monthly" as const,
       images: cover ? [cover] : undefined,
@@ -102,7 +101,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const cover = toAbsoluteUrl(e.coverImage);
     return {
       url: `${BASE}${exhibitionPath(e)}`,
-      lastModified: now,
+     
       priority: 0.6,
       changeFrequency: "monthly" as const,
       images: cover ? [cover] : undefined,

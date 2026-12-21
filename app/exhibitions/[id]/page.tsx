@@ -8,6 +8,7 @@ import { getBlurDataUrl } from "@/lib/blurUrl";
 import { ExhibitionGallery } from "./ExhibitionGallery";
 import { ExhibitionWorks } from "./ExhibitionWorks";
 import { exhibitionPath } from "@/lib/exhibitionPath";
+import { ORG_REF, jsonLdString } from "@/lib/structuredData";
 import { FONT_BODY, FONT_HEADLINE } from "./fonts";
 import Bi from "@/components/Bi";
 import { bilingual } from "@/lib/translations";
@@ -141,18 +142,15 @@ export default async function ExhibitionDetailPage({ params }: Props) {
             address: ex.location || undefined,
           }
         : undefined,
-    organizer: {
-      "@type": "Organization",
-      name: "FOEM",
-      url: "https://www.foem.co.kr",
-    },
+    // 외부 기관 전시도 있으므로 FOEM 전시(제목·부제·장소에 FOEM 표기)일 때만 주최자로 넣는다
+    organizer: /FOEM/i.test([ex.title, ex.titleEn, ex.venue].filter(Boolean).join(" ")) ? ORG_REF : undefined,
   };
 
   return (
     <div className="bg-[#F6F4EB] min-h-screen" style={{ fontFamily: FONT_BODY }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
       />
 
       {/* 1. 히어로 — heroImage(가로 배너)가 있으면 잘림 없이 원본 비율 전체폭으로, 없으면 풀스크린 포스터 */}

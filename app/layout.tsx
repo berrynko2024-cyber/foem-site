@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import { CartProvider } from "@/store/CartContext";
 import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
+import { SITE, ORG_ID, ORGANIZATION, jsonLdString } from "@/lib/structuredData";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair-src",
@@ -94,32 +95,19 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+            __html: jsonLdString({
               "@context": "https://schema.org",
               "@graph": [
                 {
                   "@type": "WebSite",
+                  "@id": `${SITE}/#website`,
                   name: "FOEM",
-                  alternateName: ["Field of Emotion", "포엠"],
-                  url: "https://www.foem.co.kr",
+                  alternateName: ["포엠", "Field of Emotions"],
+                  url: SITE,
+                  inLanguage: ["ko", "en"],
+                  publisher: { "@id": ORG_ID },
                 },
-                {
-                  "@type": "Organization",
-                  name: "FOEM",
-                  alternateName: "Field of Emotion",
-                  url: "https://www.foem.co.kr",
-                  logo: "https://www.foem.co.kr/og-main.png",
-                  description: "FOEM is a curated platform showcasing and selling original artworks by independent artists.",
-                  sameAs: [
-                    "https://www.instagram.com/foem_korea",
-                    "https://www.youtube.com/@foemart",
-                  ],
-                  contactPoint: {
-                    "@type": "ContactPoint",
-                    email: "berrynko2024@gmail.com",
-                    contactType: "customer service",
-                  },
-                },
+                ORGANIZATION,
               ],
             }),
           }}

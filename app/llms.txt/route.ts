@@ -1,0 +1,80 @@
+import { artists as mockArtists, artworks as mockArtworks, artFairs as mockArtFairs, exhibitions as mockExhibitions } from "@/lib/mockData";
+import {
+  supabase,
+  mapDbArtistToArtist,
+  mapDbArtworkToArtwork,
+  mapDbArtFairToArtFair,
+  mapDbExhibitionToExhibition,
+} from "@/lib/supabase";
+import { artFairPath } from "@/lib/artFairStatus";
+import { artworkPath } from "@/lib/artworkPath";
+import { exhibitionPath } from "@/lib/exhibitionPath";
+import { ARTIST_SEO } from "@/lib/seo";
+import { FAQ } from "@/lib/faq";
+import { byArtistId } from "@/lib/artistOrder";
+import { SITE } from "@/lib/structuredData";
+
+// AI 검색·답변 서비스가 읽기 쉽게 사이트 내용을 요약한 텍스트 (https://llmstxt.org). DB에서 자동으로 만들어진다.
+export const revalidate = 3600;
+
+export async function GET() {
+  const [a, w, f, e] = await Promise.all([
+    supabase.from("artists").select("*"),
+    supabase.from("artworks").select("*"),
+    supabase.from("art_fairs").select("*"),
+    supabase.from("exhibitions").select("*"),
+  ]);
+  const artists = [...(a.data?.length ? a.data.map(mapDbArtistToArtist) : mockArtists)].sort(byArtistId);
+  const works = w.data?.length ? w.data.map(mapDbArtworkToArtwork) : mockArtworks;
+  const byDate = (x: { startDate: string }, y: { startDate: string }) => y.startDate.localeCompare(x.startDate);
+  const fairs = [...(f.data?.length ? f.data.map(mapDbArtFairToArtFair) : mockArtFairs)].sort(byDate);
+  const exhibitions = [...(e.data?.length ? e.data.map(mapDbExhibitionToExhibition) : mockExhibitions)].sort(byDate);
+
+  const lines: string[] = [
+    "# FOEM (포엠)",
+    "",
+    "> FOEM (Field of Emotions, 포엠) is a contemporary art gallery in Gangnam, Seoul, presenting and selling original paintings, photographs, glass, sculpture, lacquer and ceramic works by eight Korean artists, and exhibiting at international art fairs. 포엠은 한국 컨템포러리 작가들의 회화·사진·유리·조각·옻칠·도자 원화를 소개하고 판매하는 서울 강남의 아트 갤러리입니다.",
+    "",
+    "- Address: 8 Nonhyeon-ro 69-gil, Gangnam-gu, Seoul (서울특별시 강남구 논현로69길 8)",
+    "- Hours: Tuesday – Saturday, 11 am – 6 pm",
+    "- Instagram: https://www.instagram.com/foem_korea",
+    "- YouTube: https://www.youtube.com/@foemart",
+    "",
+    "## Pages",
+    "",
+    `- [About](${SITE}/about): gallery introduction, location, FAQ`,
+    `- [Artists](${SITE}/artists): represented artists`,
+    `- [Shop](${SITE}/shop): original works`,
+    `- [Art Fair](${SITE}/art-fair): art fair participation`,
+    `- [Exhibitions](${SITE}/exhibitions): solo and group exhibitions`,
+    `- [Art Consulting](${SITE}/consulting): artwork recommendations for a space`,
+    "",
+    "## Artists",
+    "",
+    ...artists.map((x) => {
+      const seo = ARTIST_SEO[x.slug];
+      return `- [${x.name}${seo ? ` (${seo.nameKo})` : ""}](${SITE}/artists/${x.slug}): ${seo?.description ?? x.bio.replace(/\s+/g, " ").slice(0, 160)}`;
+    }),
+    "",
+    "## Art fairs",
+    "",
+    ...fairs.map((x) => `- [${x.name}](${SITE}${artFairPath(x)}): ${x.startDate} – ${x.endDate}, ${x.venue}, ${x.location}`),
+    "",
+    "## Exhibitions",
+    "",
+    ...exhibitions.map((x) => `- [${x.title}](${SITE}${exhibitionPath(x)}): ${[`${x.startDate} – ${x.endDate}`, x.venue, x.location].filter(Boolean).join(", ")}`),
+    "",
+    "## Works",
+    "",
+    ...works.map(
+      (x) =>
+        `- [${x.title}](${SITE}${artworkPath(x)}): ${[x.artistName, x.year, x.medium, x.dimensions, x.isSold ? "sold" : x.notForSale ? "not for sale" : x.priceDisplay === "문의" || x.priceDisplay === "비공개" ? "price on request" : undefined].filter(Boolean).join(", ")}`
+    ),
+    "",
+    "## FAQ",
+    "",
+    ...FAQ.flatMap(({ q, a: answer }) => [`### ${q}`, "", answer, ""]),
+  ];
+
+  return new Response(lines.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8" } });
+}

@@ -10,6 +10,8 @@ import { artworkPath } from "@/lib/artworkPath";
 import Bi from "@/components/Bi";
 import Price from "@/components/Price";
 import { bilingual } from "@/lib/translations";
+import { buildSeoMetadata } from "@/lib/seo";
+import { SITE, ORG_REF, artFairSummaryKo, jsonLdString } from "@/lib/structuredData";
 
 // URL 세그먼트는 slug(positions-berlin-2026) 또는 예전 id(f9) 둘 다 받는다 — id로 오면 slug 주소로 308 이동
 type Props = { params: Promise<{ id: string }> };
@@ -44,18 +46,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const fair = await getArtFair(id);
   if (!fair) return {};
-  return {
-    title: fair.name,
-    description: fair.description ?? `FOEM at ${fair.name}, ${fair.location}.`,
-    openGraph: {
-      title: `${fair.name} — FOEM`,
-      description: fair.description ?? `FOEM at ${fair.name}, ${fair.location}.`,
-      images: [{ url: fair.coverImage }],
-    },
-    alternates: {
-      canonical: `https://www.foem.co.kr${artFairPath(fair)}`,
-    },
-  };
+  return buildSeoMetadata({
+    title: `${fair.name} — 아트페어 참가 | FOEM 포엠`,
+    description: [artFairSummaryKo(fair), fair.description].filter(Boolean).join(" ").slice(0, 300),
+    path: artFairPath(fair),
+    images: fair.coverImage ? [{ url: fair.coverImage, alt: fair.name }] : undefined,
+  });
 }
 
 function formatDateRange(start: string, end: string): string {
@@ -114,7 +110,8 @@ export default async function ArtFairDetailPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "ExhibitionEvent",
     name: fair.name,
-    description: fair.description || undefined,
+    url: `${SITE}${artFairPath(fair)}`,
+    description: [artFairSummaryKo(fair), fair.description].filter(Boolean).join(" "),
     startDate: fair.startDate,
     endDate: fair.endDate,
     image: coverUrl,
@@ -123,18 +120,15 @@ export default async function ArtFairDetailPage({ params }: Props) {
       name: fair.venue,
       address: fair.location,
     },
-    organizer: {
-      "@type": "Organization",
-      name: "FOEM",
-      url: "https://www.foem.co.kr",
-    },
+    // FOEM은 주최자가 아니라 참가 갤러리
+    contributor: ORG_REF,
   };
 
   return (
     <div className="bg-[#F6F4EB] min-h-screen">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
       />
 
       {/* Hero */}
@@ -228,6 +222,7 @@ export default async function ArtFairDetailPage({ params }: Props) {
                 />
               </p>
             )}
+            <p className="mt-5 text-sm text-[#9A9A9A] leading-[1.85] break-keep">{artFairSummaryKo(fair)}</p>
           </div>
         </div>
 

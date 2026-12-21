@@ -2485,6 +2485,7 @@ export type ArtistVideo = {
   title: string;
   duration?: string;
   url: string;         // YouTube watch URL
+  uploadDate?: string; // 유튜브 업로드일 (YYYY-MM-DD) — 검색엔진용 영상 정보에 필수
   thumbnail?: string;  // 비유튜브 영상용 수동 오버라이드
   noEmbed?: boolean;   // true면 임베드 대신 YouTube 새 탭으로 열기
 };
@@ -2497,6 +2498,7 @@ export const artistVideos: ArtistVideo[] = [
     artistName: "Byeong Gwan Seo",
     title: "BYEONG GWAN SEO IRON SCULPTOR",
     url: "https://www.youtube.com/watch?v=uKPer7-AmKI",
+    uploadDate: "2026-08-26",
     thumbnail: "https://img.youtube.com/vi/uKPer7-AmKI/maxresdefault.jpg",
   },
   {
@@ -2506,6 +2508,7 @@ export const artistVideos: ArtistVideo[] = [
     artistName: "Betty Moon",
     title: "BETTY MOON FINE ART PHOTOGRAPHER",
     url: "https://www.youtube.com/watch?v=lZQNhFRw6Yk",
+    uploadDate: "2026-08-17",
     thumbnail: "https://img.youtube.com/vi/lZQNhFRw6Yk/maxresdefault.jpg",
   },
   {
@@ -2515,6 +2518,7 @@ export const artistVideos: ArtistVideo[] = [
     artistName: "Young Jae Lee",
     title: "Young Jae Lee — Glass Artist",
     url: "https://www.youtube.com/watch?v=UGtihz4GmWQ",
+    uploadDate: "2026-09-05",
     thumbnail: "https://img.youtube.com/vi/UGtihz4GmWQ/maxresdefault.jpg",
   },
   {
@@ -2534,6 +2538,7 @@ export const artistVideos: ArtistVideo[] = [
     title: "Mother Nature Exhibition",
     duration: "4:32",
     url: "https://www.youtube.com/watch?v=D83nSLLX00o",
+    uploadDate: "2024-08-19",
   },
 ];
 

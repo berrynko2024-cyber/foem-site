@@ -11,6 +11,7 @@ import { buildSeoMetadata, ARTIST_SEO } from "@/lib/seo";
 import { formatWorkCount } from "@/lib/workCounts";
 import { artworkPath } from "@/lib/artworkPath";
 import Bi from "@/components/Bi";
+import { SITE, ORG_REF, absoluteUrl, artistId, breadcrumb, jsonLdString, videoObject } from "@/lib/structuredData";
 
 // 인스타그램 외 작가 공식 프로필 (구조화 데이터 sameAs용 — Google이 작가 이름과 이 페이지를 연결하는 데 사용)
 const ARTIST_EXTRA_PROFILES: Record<string, string[]> = {
@@ -166,33 +167,45 @@ export default async function ArtistPage({
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: artist.name,
-    alternateName: artist.name_ko ? artist.name_ko.split(" ") : undefined,
-    description: artist.bio,
-    jobTitle: jobTitles.length ? jobTitles : undefined,
-    url: `https://www.foem.co.kr/artists/${artist.slug}`,
-    image: artist.photo
-      ? (artist.photo.startsWith("http")
-          ? artist.photo
-          : `https://www.foem.co.kr${artist.photo.startsWith("/") ? "" : "/"}${artist.photo}`)
-      : undefined,
-    sameAs: [
-      ...(artist.instagram ? [`https://www.instagram.com/${artist.instagram.replace("@", "")}`] : []),
-      ...(ARTIST_EXTRA_PROFILES[artist.slug] ?? []),
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": `${SITE}/artists/${artist.slug}`,
+        url: `${SITE}/artists/${artist.slug}`,
+        name: artistSeo?.title ?? artist.name,
+        inLanguage: ["ko", "en"],
+        mainEntity: { "@id": artistId(artist.slug) },
+      },
+      {
+        "@type": "Person",
+        "@id": artistId(artist.slug),
+        name: artist.name,
+        alternateName: artist.name_ko ? artist.name_ko.split(" ") : undefined,
+        description: artistSeo?.description ?? artist.bio,
+        jobTitle: jobTitles.length ? jobTitles : undefined,
+        url: `${SITE}/artists/${artist.slug}`,
+        image: absoluteUrl(artist.photo),
+        sameAs: [
+          ...(artist.instagram ? [`https://www.instagram.com/${artist.instagram.replace("@", "")}`] : []),
+          ...(ARTIST_EXTRA_PROFILES[artist.slug] ?? []),
+        ],
+        affiliation: ORG_REF,
+      },
+      breadcrumb([
+        { name: "Artists", path: "/artists" },
+        { name: artist.name, path: `/artists/${artist.slug}` },
+      ]),
+      ...(featuredVideo
+        ? [videoObject(featuredVideo, `${artistLabel} — ${artistSeo?.description ?? artist.bio}`)].filter(Boolean)
+        : []),
     ],
-    memberOf: {
-      "@type": "Organization",
-      name: "FOEM",
-      url: "https://www.foem.co.kr",
-    },
   };
 
   return (
     <div className="bg-[#F6F4EB]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
       />
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-24">
 

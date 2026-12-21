@@ -1,25 +1,8 @@
 import { Metadata } from "next";
 import Bi from "@/components/Bi";
+import { buildSeoMetadata, JOIN_SEO } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Join",
-  description: "FOEM과 함께 세계 무대로 나갈 작가를 모집합니다. 2027년 작가 모집을 준비 중입니다.",
-  alternates: {
-    canonical: "https://www.foem.co.kr/join",
-  },
-  openGraph: {
-    title: "FOEM — 작가 참여 모집",
-    description: "아티스트 영상으로 더 풍부하게 전달하고, 세계 무대로 함께 나갑니다. 2027년 작가 모집 준비 중.",
-    url: "https://www.foem.co.kr/join",
-    images: [{ url: "https://www.foem.co.kr/og-main.png", width: 2172, height: 1258 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "FOEM — 작가 참여 모집",
-    description: "아티스트 영상으로 더 풍부하게 전달하고, 세계 무대로 함께 나갑니다.",
-    images: ["https://www.foem.co.kr/og-main.png"],
-  },
-};
+export const metadata: Metadata = buildSeoMetadata({ ...JOIN_SEO, path: "/join" });
 
 export default function JoinPage() {
   return (

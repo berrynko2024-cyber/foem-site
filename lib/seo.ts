@@ -11,9 +11,9 @@ const SITE = "https://www.foem.co.kr";
 const DEFAULT_OG_IMAGE = { url: "/og-main.png", width: 2172, height: 1258, alt: "FOEM — Field of Emotion" };
 
 export const HOME_SEO = {
-  title: "FOEM 포엠 | 글로벌 컨템포러리 아트 · 작품 구매",
+  title: "FOEM 포엠 | 컨템포러리 아트 갤러리 · 2027 작가 8인",
   description:
-    "유럽·아시아 아트페어에서 주목받은 컨템포러리 작가들의 회화, 사진, 유리, 조각. 포엠(FOEM)에서 소장하세요. 정품 인증서 포함, 해외 배송.",
+    "베티문, 서병관, 정재은, 이영재, 정정훈, 정회윤, 임영수, 임세현. 유럽·아시아 아트페어에서 주목받은 포엠(FOEM) 작가 8인의 회화, 사진, 유리, 조각, 옻칠, 도자 작품을 만나보세요. 정품 인증서 포함, 해외 배송.",
 };
 
 export const ARTISTS_SEO = {
@@ -59,6 +59,24 @@ export const ABOUT_SEO = {
   title: "포엠 소개 — 서울 강남 컨템포러리 아트 갤러리 | FOEM 포엠",
   description:
     "포엠(FOEM, Field of Emotions)은 감각과 의미 사이를 탐구하는 작가들과 함께하는 서울 강남의 컨템포러리 아트 갤러리입니다. 화–토 오전 11시–오후 6시.",
+};
+
+export const VIDEO_SEO = {
+  title: "작가 영상 — 작업실·전시 인터뷰 | FOEM 포엠",
+  description:
+    "베티문, 이영재, 서병관 작가의 작업 과정과 전시를 담은 포엠(FOEM)의 아티스트 필름을 만나보세요.",
+};
+
+export const CONSULTING_SEO = {
+  title: "아트 컨설팅 — 공간에 맞는 원화 추천 | FOEM 포엠",
+  description:
+    "집·사무실·상업 공간에 어울리는 그림을 찾고 계신가요? 공간과 취향, 예산에 맞춰 포엠(FOEM)이 원화를 제안해 드립니다.",
+};
+
+export const JOIN_SEO = {
+  title: "작가 모집 — 해외 아트페어·전시 | FOEM 포엠",
+  description:
+    "포엠(FOEM)과 함께 세계 무대로 나갈 작가를 모집합니다. 2027년 작가 모집을 준비 중입니다.",
 };
 
 /**
