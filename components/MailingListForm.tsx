@@ -36,7 +36,6 @@ export default function MailingListForm() {
     return (
       <p
         className="text-lg text-[#268042] tracking-wide"
-        style={{ fontFamily: "var(--font-playfair)" }}
       >
         <Bi ko="감사합니다. 곧 소식을 전해드리겠습니다." en="Thank you. We’ll be in touch." />
       </p>

@@ -9,8 +9,6 @@ import { ExhibitionGallery } from "./ExhibitionGallery";
 import { ExhibitionWorks } from "./ExhibitionWorks";
 import { exhibitionPath } from "@/lib/exhibitionPath";
 import { FONT_BODY, FONT_HEADLINE } from "./fonts";
-// 한글 = Pretendard (이 페이지에서만 로드)
-import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import Bi from "@/components/Bi";
 import { bilingual } from "@/lib/translations";
 

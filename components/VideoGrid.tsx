@@ -119,20 +119,20 @@ export function VideoCard({
       <div className="mt-3">
         <p
           className="text-[15px] md:text-base text-[#268042] leading-snug"
-          style={{ fontFamily: "var(--font-inter)", fontWeight: 600 }}
+          style={{ fontFamily: "var(--font-body)", fontWeight: 600 }}
         >
           {video.artistName}
         </p>
         <p
           className="text-[13px] md:text-sm text-[#5a9e72] leading-snug mt-0.5"
-          style={{ fontFamily: "var(--font-inter)" }}
+          style={{ fontFamily: "var(--font-body)" }}
         >
           {video.title}
         </p>
         {medium && (
           <p
             className="text-[11px] tracking-[0.08em] uppercase text-[#5a9e72]/70 mt-1.5"
-            style={{ fontFamily: "var(--font-inter)" }}
+            style={{ fontFamily: "var(--font-body)" }}
           >
             {medium}
           </p>
@@ -157,7 +157,7 @@ function FeaturedVideo({ video }: { video: ArtistVideo }) {
       <div className="md:pb-2">
         <p
           className="text-[10px] tracking-[0.3em] uppercase text-[#268042] mb-4"
-          style={{ fontFamily: "var(--font-inter)", fontWeight: 700 }}
+          style={{ fontFamily: "var(--font-body)", fontWeight: 700 }}
         >
           <Bi ko="오늘의 추천" en="Today’s Pick" />
         </p>

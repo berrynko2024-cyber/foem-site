@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display, Bebas_Neue, Oswald, Barlow_Condensed } from "next/font/google";
+import { Playfair_Display, Bebas_Neue, Oswald, Barlow_Condensed } from "next/font/google";
+// 본문 글씨체 (한글·영문 공통) — 화면에 쓰인 글자 조각만 내려받음
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -7,14 +9,8 @@ import { CartProvider } from "@/store/CartContext";
 import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 const playfair = Playfair_Display({
-  variable: "--font-playfair",
+  variable: "--font-playfair-src",
   subsets: ["latin"],
   display: "swap",
 });
@@ -27,7 +23,7 @@ const bebasNeue = Bebas_Neue({
 });
 
 const oswald = Oswald({
-  variable: "--font-oswald",
+  variable: "--font-oswald-src",
   subsets: ["latin"],
   weight: ["700"],
   display: "swap",
@@ -86,7 +82,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" suppressHydrationWarning className={`${inter.variable} ${playfair.variable} ${bebasNeue.variable} ${oswald.variable} ${barlowCondensed.variable}`}>
+    <html lang="ko" suppressHydrationWarning className={`${playfair.variable} ${bebasNeue.variable} ${oswald.variable} ${barlowCondensed.variable}`}>
       <head>
         {/* 저장해 둔 언어를 화면이 그려지기 전에 적용 (깜빡임 방지) — lib/lang.ts */}
         <script

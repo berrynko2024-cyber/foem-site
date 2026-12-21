@@ -25,20 +25,12 @@ export default function AboutPage() {
 
         {/* Introduction */}
         <div className="border-t border-[#d4e8da] py-16 md:py-20">
-          {/* 한글은 기울임체를 쓰지 않음 */}
-          <p
-            lang="en"
-            className="lang-en text-2xl md:text-3xl text-[#268042] leading-relaxed max-w-3xl italic"
-            style={{ fontFamily: "var(--font-playfair)" }}
-          >
-            FOEM — Field of Emotions — is a Seoul-based contemporary art gallery
-            dedicated to artists whose work navigates the terrain between
-            sensation and meaning.
-          </p>
-          <p lang="ko" className="lang-ko text-xl md:text-2xl font-medium text-[#268042] leading-relaxed max-w-3xl break-keep">
-            포엠(FOEM, Field of Emotions)은 감각과 의미 사이를 탐구하는 작가들과
-            함께하는 서울의 컨템포러리 아트 갤러리입니다.
-          </p>
+          <Bi
+            as="p"
+            className="text-xl md:text-2xl font-medium text-[#268042] leading-relaxed max-w-3xl break-keep"
+            ko="포엠(FOEM, Field of Emotions)은 감각과 의미 사이를 탐구하는 작가들과 함께하는 서울의 컨템포러리 아트 갤러리입니다."
+            en="FOEM — Field of Emotions — is a Seoul-based contemporary art gallery dedicated to artists whose work navigates the terrain between sensation and meaning."
+          />
           <Bi
             as="p"
             className="text-base text-[#4A4A4A] leading-relaxed max-w-2xl mt-8 break-keep"

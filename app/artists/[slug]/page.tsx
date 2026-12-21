@@ -250,7 +250,7 @@ export default async function ArtistPage({
             {artist.name_ko && (
               <p
                 className={`text-base text-[#5a9e72] ${artistSeo?.roleKo ? "mb-1" : "mb-8"}`}
-                style={{ fontFamily: "var(--font-inter)" }}
+                style={{ fontFamily: "var(--font-body)" }}
               >
                 {artist.name_ko}
               </p>

@@ -37,7 +37,7 @@
 - **2026.05 업데이트**: 아래 변경사항 참고
 - **2026-12-09 세션 마감** — 이어서 할 일:
   - ✅ 12-15 e12 전시 `past`로 변경 완료 (DB 어드민 API + mockData)
-  - 한글 Pretendard를 사이트 전체로 확대할지 사용자 결정 대기 (현재 전시 상세 페이지만)
+  - ✅ Pretendard 사이트 전체 본문 적용 (2026-12-21)
   - 임하정 e12 출품작 마지막 "Positive" 이미지 없음 → 사진 받으면 `works`에 추가
   - 권영빈·김혜진 작가 프로필 없음 → 만들면 e12 works의 `artistSlug` 지정(→ Artist Page 버튼 자동 표시)
   - 어드민 폼에 입력란 없는 필드: 전시 `slug`·`works`, 아트페어 `bannerImage` → 필요 시 폼에 추가
@@ -55,7 +55,7 @@
 - 보조 텍스트: `#5a9e72` (연한 그린)
 - 구분선: `#d4e8da` (그린 틴트)
 - 헤더: 테두리 없음, 좌우 분할 네비 (좌: Home/Shop/Artists, 우: Email/Instagram/Cart)
-- 폰트: Oswald 700 (대형 타이틀) + Playfair Display (서브타이틀/세리프) + Inter (본문)
+- 폰트: Oswald 700 (대형 타이틀) + Playfair Display (작가·작품명) + Pretendard (본문, 한글·영문)
 - 히어로: 풀스크린, 중앙 정렬, FIELD OF EMOTIONS (Oswald 18vw, tracking -0.02em)
 
 ## 콘텐츠
@@ -204,8 +204,7 @@ cd /Users/ko/Projects/foem-site && npm run dev
   - 링크는 항상 `exhibitionPath(ex)` (`lib/exhibitionPath.ts`) 사용 — `/exhibitions/${ex.id}` 직접 쓰지 말 것
   - 예전 id 주소(`/exhibitions/e12`)는 slug 주소로 308 이동. 새 전시 추가 시 slug도 DB에 지정 (어드민 폼엔 입력란 없음)
   - ⚠️ DB 컬럼 추가 직후 로컬 빌드는 `.next/cache/fetch-cache`의 예전 응답(최대 1시간)을 재사용함 → 새 컬럼이 안 보이면 그 폴더 지우고 다시 빌드
-- 한글 폰트 Pretendard (2026-12-09): **전시 상세 페이지에만** 적용 (`pretendard` npm, dynamic-subset CSS를 `app/exhibitions/[id]/page.tsx`에서 import). 폰트 스택은 `app/exhibitions/[id]/fonts.ts` — 영문은 Inter/Oswald 그대로, 한글만 Pretendard. 사이트 전체 적용은 아직 안 함
-  - ⚠️ `globals.css`가 h1~h4에 Playfair를 걸기 때문에, 한글이 들어가는 제목 태그는 `fontFamily`를 직접 지정해야 함 (안 하면 한글이 명조로 빠짐)
+- 글씨체 (2026-12-21, 사이트 전체): 본문·메뉴·버튼은 한글·영문 모두 **Pretendard**(`--font-body`), 큰 제목은 Oswald, 작가·작품명은 Playfair. 변수 정의는 `app/globals.css`, 제목 글씨체에 없는 한글은 자동으로 Pretendard. Inter는 제거함
 - 전시 서문(`description`)에서 `# `로 시작하는 문단은 굵은 큰 제목으로 표시 (메타/JSON-LD에서는 `# ` 제거). e12 서문 첫 문단이 이 형식
 - 아트페어 `bannerImage`(DB `banner_image`, 2026-12-09): 메인 화면 하이라이트에만 쓰는 가로 배너 (원본 비율, 배경색 없음). 없으면 기존 4:5 포스터 틀. f10 Karlsruhe = `public/art-fairs/art-karlsruhe-2027/banner-v2.png` (원본 오른쪽 가장자리 1px 흰 선 제거본). 어드민 폼엔 입력란 없음
 - 상세 제목(h1)은 쉼표 뒤에서 자동 줄바꿈 (UNTIL NOW, / FROM HERE)

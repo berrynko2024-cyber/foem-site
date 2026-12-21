@@ -204,7 +204,7 @@ export default async function ArtworkPage({
                   return (
                     <Bi
                       as="p"
-                      className="text-sm text-[#4A4A4A] leading-relaxed [&:not(:lang(ko))]:italic"
+                      className="text-sm text-[#4A4A4A] leading-relaxed"
                       ko={note.ko && `“${note.ko}”`}
                       en={note.en && `“${note.en}”`}
                     />

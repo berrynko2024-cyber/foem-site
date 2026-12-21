@@ -105,7 +105,7 @@ export default async function HomePage() {
         {/* Bottom subtitle */}
         <p
           className="text-[11px] md:text-[13px] tracking-[0.5em] uppercase text-[#268042] mt-12 md:mt-16"
-          style={{ fontFamily: "var(--font-inter)", fontWeight: 700 }}
+          style={{ fontFamily: "var(--font-body)", fontWeight: 700 }}
         >
           FIELD OF EMOTIONS
         </p>
@@ -148,7 +148,7 @@ export default async function HomePage() {
                 <div>
                   <p
                     className="text-[10px] tracking-[0.3em] uppercase text-[#268042] mb-4"
-                    style={{ fontFamily: "var(--font-inter)", fontWeight: 700 }}
+                    style={{ fontFamily: "var(--font-body)", fontWeight: 700 }}
                   >
                     {highlightFair.status === "current" ? "FOEM · On Now" : "FOEM · Art Fair"}
                   </p>
@@ -248,8 +248,7 @@ export default async function HomePage() {
       <section className="max-w-7xl mx-auto px-6 py-24 md:py-32">
         <div className="max-w-2xl">
           <p
-            className="text-2xl md:text-3xl font-normal text-[#268042] leading-relaxed"
-            style={{ fontFamily: "var(--font-playfair)" }}
+            className="text-2xl md:text-3xl font-normal text-[#268042] leading-relaxed break-keep"
           >
             <Bi
               ko="“포엠의 모든 작품은 원화입니다. 손으로 만들고, 감정으로 빚고, 의도를 담아 전합니다.”"
@@ -267,7 +266,7 @@ export default async function HomePage() {
             <div>
               <p
                 className="text-[10px] tracking-[0.3em] uppercase text-[#5a9e72] mb-4"
-                style={{ fontFamily: "var(--font-inter)", fontWeight: 700 }}
+                style={{ fontFamily: "var(--font-body)", fontWeight: 700 }}
               >
                 Newsletter
               </p>
@@ -281,7 +280,7 @@ export default async function HomePage() {
             <div>
               <p
                 className="text-sm text-[#5a9e72] leading-relaxed mb-8"
-                style={{ fontFamily: "var(--font-inter)" }}
+                style={{ fontFamily: "var(--font-body)" }}
               >
                 <Bi
                   ko="새 작품과 작가 이야기, 아트페어 소식을 메일로 보내드립니다."
