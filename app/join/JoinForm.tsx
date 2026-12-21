@@ -31,7 +31,6 @@ export default function JoinForm() {
       <div className="border border-[#268042] p-10 text-center">
         <p
           className="text-2xl font-bold text-[#268042] mb-3"
-          style={{ fontFamily: "var(--font-oswald)" }}
         >
           문의가 접수되었습니다.
         </p>

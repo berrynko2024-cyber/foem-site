@@ -39,7 +39,6 @@ export default function JoinPage() {
           </h1>
           <p
             className="text-xl md:text-2xl text-[#268042] mt-8 max-w-2xl leading-relaxed font-bold tracking-tight"
-            style={{ fontFamily: "var(--font-oswald)" }}
           >
             <Bi ko="FOEM과 함께 세계 무대로 나갈 작가를 모집합니다." en="We are looking for artists ready to step onto the world stage with FOEM." />
           </p>
@@ -53,7 +52,6 @@ export default function JoinPage() {
           <div className="max-w-3xl space-y-8">
             <p
               className="text-2xl md:text-4xl text-[#268042] leading-tight font-bold"
-              style={{ fontFamily: "var(--font-oswald)" }}
             >
               <Bi ko={<>단순히 작품 사진으로<br />홍보하는 곳이 아닙니다.</>} en={<>More than a place that<br />promotes work through photos.</>} />
             </p>
@@ -92,7 +90,6 @@ export default function JoinPage() {
             <div className="border-l-4 border-[#268042] pl-6 py-2">
               <p
                 className="text-lg md:text-xl text-[#268042] font-bold leading-snug"
-                style={{ fontFamily: "var(--font-oswald)" }}
               >
                 <Bi
                   ko={<>
@@ -120,7 +117,6 @@ export default function JoinPage() {
           </p>
           <p
             className="text-4xl md:text-6xl text-[#268042] leading-tight font-bold"
-            style={{ fontFamily: "var(--font-oswald)" }}
           >
             <Bi ko="2027년 준비 중입니다." en="Preparing for 2027." />
           </p>
