@@ -160,7 +160,7 @@ export default async function ArtistPage({
   // 홈·작가 목록의 작품 수와 맞도록 전체 작품을 보여준다 (시리즈 없는 작가는 최신 추가순).
   const hasSeries = allWorks.some(w => w.series);
   const works = hasSeries ? allWorks : allWorks.reverse();
-  const availableCount = works.filter(w => !w.isSold).length;
+  const availableCount = works.filter(w => !w.isSold && !w.notForSale).length;
   const videos = getVideosByArtist(artist.id);
   const featuredVideo = videos[0] ?? null;
   // 이미지 검색·접근성용: "작품명 — 서병관 Byeong Gwan Seo"

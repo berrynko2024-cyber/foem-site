@@ -101,6 +101,26 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
     description:
       "철로 구조와 부재를 탐구하는 조각가 서병관. 선악과를 주제로 한 「The Forbidden Fruit」 연작 등 철 조각 작품을 소개하고 판매합니다.",
   },
+  "hoe-yoon-choung": {
+    nameKo: "정회윤",
+    nameEn: "Hoe Yoon Choung",
+    title: "정회윤 Hoe Yoon Choung — 옻칠·자개 회화 작가 | FOEM 포엠",
+    description:
+      "옻칠과 자개로 바람과 버드나무를 그리는 화가 정회윤. 전통 목태칠기 기법을 회화로 확장한 「버드나무」「한강」 연작을 소개합니다.",
+    roleEn: "Lacquer Painter",
+    roleKo: "옻칠 회화 작가",
+    keywords: ["옻칠 작가", "옻칠 회화", "자개 작가", "버드나무 화가", "목태칠기"],
+  },
+  "junghoon-jung": {
+    nameKo: "정정훈",
+    nameEn: "Junghoon Jung",
+    title: "유리작가 정정훈 Junghoon Jung — 블로잉 유리 조형 · Glass Artist | FOEM 포엠",
+    description:
+      "뜨거운 유리를 불어 긴장과 조화의 형태를 만드는 유리작가 정정훈. 유리와 돌, 금속이 만나는 「Kairos」 연작 등 블로잉 유리 작품을 소개합니다.",
+    roleEn: "Glass Artist",
+    roleKo: "유리작가",
+    keywords: ["유리작가 정정훈", "유리작가", "유리 블로잉", "Glass Artist"],
+  },
   "jae-eun-jeong": {
     nameKo: "정재은",
     nameEn: "Jae Eun Jeong",
@@ -125,7 +145,7 @@ export function artworkSeo(work: Artwork, artistSlug?: string) {
 
   return {
     title: `${work.title} — ${byline} | FOEM 포엠`,
-    description: `${snippet}${artist?.roleKo ? `${artist.roleKo.split(" · ")[0]} ${nameKo ?? nameEn}의` : `${nameKo ?? nameEn} 작가의`} 「${work.title}」${year}.${specs ? ` ${specs}.` : ""} 정품 인증서 포함 원화 구매·문의는 FOEM.`,
+    description: `${snippet}${artist?.roleKo ? `${artist.roleKo.split(" · ")[0]} ${nameKo ?? nameEn}의` : `${nameKo ?? nameEn} 작가의`} 「${work.title}」${year}.${specs ? ` ${specs}.` : ""} ${work.notForSale ? "FOEM 포엠 소개 작품." : "정품 인증서 포함 원화 구매·문의는 FOEM."}`,
   };
 }
 

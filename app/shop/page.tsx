@@ -24,5 +24,6 @@ export default async function ShopPage() {
       ? (data.map(mapDbArtworkToArtwork) as Artwork[])
       : artworks;
 
-  return <ShopClient initialArtworks={initialArtworks} />;
+  // 미판매 작품은 샵에 올리지 않는다
+  return <ShopClient initialArtworks={initialArtworks.filter((a) => !a.notForSale)} />;
 }

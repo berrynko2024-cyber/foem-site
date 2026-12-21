@@ -3,7 +3,10 @@
 import { useState } from "react";
 import Bi from "@/components/Bi";
 import { useLang } from "@/lib/lang";
-export default function MailingListForm() {
+
+/** variant="footer": 초록 바탕용 — 한 줄 밑선 안에 입력칸과 신청 버튼 */
+export default function MailingListForm({ variant = "default" }: { variant?: "default" | "footer" }) {
+  const footer = variant === "footer";
   const lang = useLang();
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -35,10 +38,38 @@ export default function MailingListForm() {
   if (submitted) {
     return (
       <p
-        className="text-lg text-[#268042] tracking-wide"
+        role="status"
+        className={`text-lg ${footer ? "text-[#F6F4EB]" : "text-[#268042] tracking-wide"}`}
       >
         <Bi ko="감사합니다. 곧 소식을 전해드리겠습니다." en="Thank you. We’ll be in touch." />
       </p>
+    );
+  }
+
+  if (footer) {
+    return (
+      <div>
+        <form onSubmit={handleSubmit} className="flex items-center border-b border-[#F6F4EB] focus-within:shadow-[0_1px_0_0_#F6F4EB]">
+          <input
+            type="email"
+            required
+            autoComplete="email"
+            aria-label={lang === "en" ? "Your email address" : "이메일 주소"}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder={lang === "en" ? "Email" : "이메일"}
+            className="flex-1 min-w-0 bg-transparent py-3 text-xl text-[#F6F4EB] placeholder:text-[#F6F4EB] outline-none"
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className="shrink-0 pl-6 pr-1 py-3 text-sm font-bold hover:opacity-70 active:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F6F4EB] disabled:opacity-50 disabled:cursor-not-allowed transition-opacity duration-200"
+          >
+            {loading ? "..." : <Bi ko="구독하기" en="Subscribe" />}
+          </button>
+        </form>
+        {error && <p role="alert" className="mt-3 text-sm font-semibold">{error}</p>}
+      </div>
     );
   }
 

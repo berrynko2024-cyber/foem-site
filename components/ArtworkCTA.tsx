@@ -24,6 +24,8 @@ export default function ArtworkCTA({ work }: { work: Artwork }) {
     setTimeout(() => setAdded(false), 2000);
   };
 
+  if (work.notForSale) return null;
+
   if (work.isSold) {
     return (
       <div className="w-full py-4 text-center text-xs tracking-[0.15em] uppercase text-[#9A9A9A] border border-[#E8E6E2]">

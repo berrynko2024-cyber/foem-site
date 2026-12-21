@@ -27,6 +27,7 @@ type DbArtworkRow = {
   dimensions: string | null;
   orientation: Artwork["orientation"] | null;
   price_display: string | null;
+  not_for_sale?: boolean | null; // DB 컬럼은 아직 없음 (schema.sql 참고)
   emotions: string[] | null;
   artist_statement: string | null;
   fill_frame: boolean | null;
@@ -115,6 +116,7 @@ export function mapDbArtworkToArtwork(dbArt: DbArtworkRow | null): Artwork {
     dimensions: dbArt.dimensions || undefined,
     orientation: dbArt.orientation || "portrait",
     priceDisplay: dbArt.price_display || undefined,
+    notForSale: dbArt.not_for_sale ?? undefined,
     emotions: dbArt.emotions || [],
     artistStatement: dbArt.artist_statement || undefined,
     fillFrame: dbArt.fill_frame ?? undefined,

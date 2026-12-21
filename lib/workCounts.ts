@@ -1,6 +1,6 @@
 import type { Artist } from "@/lib/mockData";
 
-type WorkLike = { artistId: string; isSold?: boolean };
+type WorkLike = { artistId: string; isSold?: boolean; notForSale?: boolean };
 
 export type ArtistWithCounts = Artist & { availableCount: number };
 
@@ -18,7 +18,7 @@ export function withLiveWorkCounts(artists: Artist[], works: WorkLike[]): Artist
     return {
       ...a,
       artworkCount: own.length,
-      availableCount: own.filter((w) => !w.isSold).length,
+      availableCount: own.filter((w) => !w.isSold && !w.notForSale).length,
     };
   });
 }
@@ -26,6 +26,7 @@ export function withLiveWorkCounts(artists: Artist[], works: WorkLike[]): Artist
 /** "12 works · 7 available" — 품절이 없으면 "10 works available". */
 export function formatWorkCount(total: number, available: number) {
   if (total === 0) return "Works coming soon";
+  if (available === 0) return `${total} works`;
   if (available === total) return `${total} works available`;
   return `${total} works · ${available} available`;
 }

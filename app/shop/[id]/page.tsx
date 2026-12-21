@@ -83,16 +83,15 @@ export default async function ArtworkPage({
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": work.notForSale ? "VisualArtwork" : "Product",
     name: work.title,
     description: work.description_ko || work.description || `${work.title} by ${work.artistName}`,
     image: work.images[0]?.startsWith("/")
       ? `https://www.foem.co.kr${work.images[0]}`
       : work.images[0] || undefined,
-    brand: { "@type": "Brand", name: "FOEM" },
-    category: work.category,
+    ...(work.notForSale ? {} : { brand: { "@type": "Brand", name: "FOEM" }, category: work.category }),
     creator: { "@type": "Person", name: work.artistName },
-    offers: {
+    offers: work.notForSale ? undefined : {
       "@type": "Offer",
       availability: work.isSold
         ? "https://schema.org/SoldOut"
@@ -161,7 +160,7 @@ export default async function ArtworkPage({
               </div>
             )}
 
-            {work.artistId !== "a2" && (
+            {work.artistId !== "a2" && !work.notForSale && (
               <p className="text-2xl font-medium text-[#1A1A1A] mb-8">
                 {work.isSold
                   ? "Sold Out"
@@ -175,7 +174,7 @@ export default async function ArtworkPage({
                 { label: "Year", value: String(work.year) },
                 ...(work.medium ? [{ label: "Medium", value: work.medium }] : []),
                 ...(work.dimensions ? [{ label: "Dimensions", value: work.dimensions }] : []),
-                { label: "Availability", value: work.isSold ? "Sold" : work.stock > 1 ? `${work.stock} available` : "1 of 1" },
+                ...(work.notForSale ? [] : [{ label: "Availability", value: work.isSold ? "Sold" : work.stock > 1 ? `${work.stock} available` : "1 of 1" }]),
               ].map(({ label, value }) => (
                 <div key={label}>
                   <p className="text-[11px] tracking-[0.12em] uppercase text-[#9A9A9A] mb-1">{label}</p>
@@ -219,7 +218,7 @@ export default async function ArtworkPage({
             {/* AI Chat */}
             <ArtworkChat artworkId={work.id} artworkTitle={work.title} />
 
-            {work.artistId !== "a2" && (
+            {work.artistId !== "a2" && !work.notForSale && (
               <p className="text-[11px] text-[#9A9A9A] mt-4 text-center">
                 <Bi ko="해외 배송 가능 · 정품 인증서 포함" en="Worldwide shipping · Certificate of authenticity included" />
               </p>

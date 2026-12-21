@@ -28,6 +28,8 @@ CREATE TABLE IF NOT EXISTS artworks (
 -- 작품이 6개로 잘려 보이는 버그가 있었다 — 반드시 실행할 것.
 ALTER TABLE artworks ADD COLUMN IF NOT EXISTS series TEXT;
 ALTER TABLE artworks ADD COLUMN IF NOT EXISTS fill_frame BOOLEAN;
+-- 미판매 작품(정회윤 등): 가격·문의·장바구니 숨김. 2027 리뉴얼 공개 때 실행할 것 (2026-12-21 기준 미실행)
+ALTER TABLE artworks ADD COLUMN IF NOT EXISTS not_for_sale BOOLEAN;
 
 -- 2026-11-19: 작품 상세 URL을 /shop/{slug}로 (예: bettymoon-murmur). 소문자·하이픈 없이 저장.
 -- 없으면 id로 폴백, id(w82)로 들어오면 slug 주소로 308 이동. 대소문자 섞어 입력해도 열림
