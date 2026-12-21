@@ -1,5 +1,6 @@
 "use client";
 
+import { PRICE_HIDDEN } from "@/components/Price";
 import { useState, useMemo, useEffect } from "react";
 import { type Artwork } from "@/lib/mockData";
 import { supabase, mapDbArtworkToArtwork } from "@/lib/supabase";
@@ -60,7 +61,7 @@ function getPriceInKrw(work: Artwork): number {
 
 function priceMatches(work: Artwork, range: string): boolean {
   if (range === "all") return true;
-  if (range === "inquiry") return work.priceDisplay === "문의";
+  if (range === "inquiry") return work.priceDisplay === "문의" || work.priceDisplay === PRICE_HIDDEN;
   const p = getPriceInKrw(work);
   if (range === "under1m") return p > 0 && p < 1000000;
   if (range === "1m-3m") return p >= 1000000 && p < 3000000;
@@ -87,7 +88,8 @@ export default function ShopClient({ initialArtworks }: { initialArtworks: Artwo
           .order("created_at", { ascending: false });
 
         if (!error && data && data.length > 0) {
-          setShopArtworks(data.map(mapDbArtworkToArtwork) as Artwork[]);
+          // 미판매 작품은 샵에 올리지 않는다 (page.tsx와 같은 규칙)
+          setShopArtworks((data.map(mapDbArtworkToArtwork) as Artwork[]).filter((a) => !a.notForSale));
         }
       } catch (err) {
         console.error("Client artworks fetch error:", err);

@@ -11,7 +11,7 @@ import { getBlurDataUrl } from "@/lib/blurUrl";
 import { artworkSeo, buildSeoMetadata } from "@/lib/seo";
 import { artworkPath } from "@/lib/artworkPath";
 import Bi from "@/components/Bi";
-import Price from "@/components/Price";
+import Price, { PRICE_HIDDEN } from "@/components/Price";
 import { bilingual } from "@/lib/translations";
 
 // 공개 페이지는 ISR 캐시(최대 1시간) — 어드민·결제에서 데이터가 바뀌면 lib/revalidate.ts로 즉시 무효화
@@ -81,17 +81,21 @@ export default async function ArtworkPage({
     .filter((a) => a && a.images && a.images[0] && a.images[0].startsWith('/artworks/'))
     .slice(0, 3);
 
+  const priceHidden = work.priceDisplay === PRICE_HIDDEN;
+  // 가격이 없는 작품은 상품(Product)이 아니라 미술 작품으로 표시
+  const noOffer = work.notForSale || priceHidden;
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": work.notForSale ? "VisualArtwork" : "Product",
+    "@type": noOffer ? "VisualArtwork" : "Product",
     name: work.title,
     description: work.description_ko || work.description || `${work.title} by ${work.artistName}`,
     image: work.images[0]?.startsWith("/")
       ? `https://www.foem.co.kr${work.images[0]}`
       : work.images[0] || undefined,
-    ...(work.notForSale ? {} : { brand: { "@type": "Brand", name: "FOEM" }, category: work.category }),
+    ...(noOffer ? {} : { brand: { "@type": "Brand", name: "FOEM" }, category: work.category }),
     creator: { "@type": "Person", name: work.artistName },
-    offers: work.notForSale ? undefined : {
+    offers: noOffer ? undefined : {
       "@type": "Offer",
       availability: work.isSold
         ? "https://schema.org/SoldOut"
@@ -160,7 +164,7 @@ export default async function ArtworkPage({
               </div>
             )}
 
-            {work.artistId !== "a2" && !work.notForSale && (
+            {work.artistId !== "a2" && !work.notForSale && (work.isSold || !priceHidden) && (
               <p className="text-2xl font-medium text-[#1A1A1A] mb-8">
                 {work.isSold
                   ? "Sold Out"

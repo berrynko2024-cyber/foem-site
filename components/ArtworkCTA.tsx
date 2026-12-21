@@ -5,6 +5,7 @@ import { useCart } from "@/store/CartContext";
 import InquiryForm from "@/components/InquiryForm";
 import type { Artwork } from "@/lib/mockData";
 import Bi from "@/components/Bi";
+import { PRICE_HIDDEN } from "@/components/Price";
 
 export default function ArtworkCTA({ work }: { work: Artwork }) {
   const { addItem } = useCart();
@@ -34,7 +35,7 @@ export default function ArtworkCTA({ work }: { work: Artwork }) {
     );
   }
 
-  if (work.priceDisplay === "문의") {
+  if (work.priceDisplay === "문의" || work.priceDisplay === PRICE_HIDDEN) {
     return (
       <InquiryForm
         artworkId={work.id}

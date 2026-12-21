@@ -1484,7 +1484,7 @@ export const artworks: Artwork[] = [
     "medium": "Blown glass",
     "dimensions": "25 × 25 × 36 cm",
     "orientation": "portrait",
-    "priceDisplay": "문의",
+    "priceDisplay": "비공개",
     "emotions": []
   },
   {
@@ -1508,7 +1508,7 @@ export const artworks: Artwork[] = [
     "medium": "Blown glass",
     "dimensions": "73 × 73 × 20 cm",
     "orientation": "landscape",
-    "priceDisplay": "문의",
+    "priceDisplay": "비공개",
     "emotions": []
   },
   {
@@ -1531,7 +1531,7 @@ export const artworks: Artwork[] = [
     "year": 2026,
     "medium": "Blown glass",
     "orientation": "portrait",
-    "priceDisplay": "문의",
+    "priceDisplay": "비공개",
     "emotions": []
   },
   {
@@ -1555,7 +1555,7 @@ export const artworks: Artwork[] = [
     "medium": "Blown glass",
     "dimensions": "15 × 15 × 56 cm",
     "orientation": "portrait",
-    "priceDisplay": "문의",
+    "priceDisplay": "비공개",
     "emotions": []
   },
   {
@@ -1579,7 +1579,7 @@ export const artworks: Artwork[] = [
     "medium": "Glass",
     "dimensions": "23 × 23 × 43 cm",
     "orientation": "portrait",
-    "priceDisplay": "문의",
+    "priceDisplay": "비공개",
     "emotions": []
   },
   {
@@ -1602,7 +1602,7 @@ export const artworks: Artwork[] = [
     "year": 2025,
     "medium": "Blown glass",
     "orientation": "landscape",
-    "priceDisplay": "문의",
+    "priceDisplay": "비공개",
     "emotions": []
   },
   {
@@ -1626,7 +1626,7 @@ export const artworks: Artwork[] = [
     "medium": "Blown glass",
     "dimensions": "16 × 16 × 22 cm",
     "orientation": "landscape",
-    "priceDisplay": "문의",
+    "priceDisplay": "비공개",
     "emotions": []
   },
   {
@@ -1650,7 +1650,7 @@ export const artworks: Artwork[] = [
     "medium": "Glass, castable blown",
     "dimensions": "25 × 15 × 35 cm",
     "orientation": "portrait",
-    "priceDisplay": "문의",
+    "priceDisplay": "비공개",
     "emotions": []
   },
   {
@@ -1674,7 +1674,7 @@ export const artworks: Artwork[] = [
     "medium": "Glass, stone",
     "dimensions": "31 × 15 × 61 cm",
     "orientation": "portrait",
-    "priceDisplay": "문의",
+    "priceDisplay": "비공개",
     "emotions": []
   },
   {
@@ -1698,7 +1698,7 @@ export const artworks: Artwork[] = [
     "medium": "Glass, aluminium",
     "dimensions": "29 × 20 × 36 cm",
     "orientation": "portrait",
-    "priceDisplay": "문의",
+    "priceDisplay": "비공개",
     "emotions": []
   },
   {
