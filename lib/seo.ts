@@ -111,6 +111,16 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
     roleKo: "옻칠 회화 작가",
     keywords: ["옻칠 작가", "옻칠 회화", "자개 작가", "버드나무 화가", "목태칠기"],
   },
+  "young-soo-lim": {
+    nameKo: "임영수",
+    nameEn: "Young Soo Lim",
+    title: "임영수 Young Soo Lim — 회화 작가 | FOEM 포엠",
+    description:
+      "색과 선, 겹겹이 쌓은 마티에르로 기억과 소멸의 흔적을 그리는 화가 임영수. 「지리산」 연작과 「존재의 흔적」 등 혼합 재료 회화를 소개합니다.",
+    roleEn: "Painter",
+    roleKo: "회화 작가",
+    keywords: ["임영수 작가", "혼합 재료 회화", "지리산 그림", "마티에르"],
+  },
   "junghoon-jung": {
     nameKo: "정정훈",
     nameEn: "Junghoon Jung",

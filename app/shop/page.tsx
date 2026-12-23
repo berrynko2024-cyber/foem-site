@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { artworks, type Artwork } from "@/lib/mockData";
 import { supabase, mapDbArtworkToArtwork } from "@/lib/supabase";
+import { isInShop } from "@/lib/shopWorks";
 import ShopClient from "./ShopClient";
 import { buildSeoMetadata, SHOP_SEO } from "@/lib/seo";
 
@@ -24,6 +25,5 @@ export default async function ShopPage() {
       ? (data.map(mapDbArtworkToArtwork) as Artwork[])
       : artworks;
 
-  // 미판매 작품은 샵에 올리지 않는다
-  return <ShopClient initialArtworks={initialArtworks.filter((a) => !a.notForSale)} />;
+  return <ShopClient initialArtworks={initialArtworks.filter(isInShop)} />;
 }

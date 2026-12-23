@@ -45,7 +45,7 @@
   - 🟢 **2027 작가 라인업 "준비 중" 블러 (2026-12-15 배포됨)**: 메인(히어로·아트페어 아래 전부)·`/artists` 목록·`/shop`·`/video` 목록을 블러 + "2027 Artist Lineup / Coming Soon / 내년 작가 라인업을 준비 중입니다" 표시. 켜고 끄기는 `components/LineupComingSoon.tsx`의 `ARTIST_LINEUP_PREPARING`. 개별 작가 페이지는 그대로 열림
   - 사용자 할 일: Search Console 사이트맵 재제출 + `/exhibitions/until-now-from-here-2026` 색인 요청
 
-- **2027 리뉴얼 시안 (브랜치 `renewal-2027`, 미배포)** — 전/후 비교와 공개 전 할 일은 `docs/renewal-2027.md`: `/main-2027`, `/about-2027`. 정정훈(a10, junghoon-jung, 작품 w201~w210)·정회윤(a11, hoe-yoon-choung, 작품 w211~w220, 영상 없음)은 `lib/mockData.ts`에만 있고 **DB에는 없음** → 공개할 때 DB 등록 필요. 정정훈은 가격 표시 안 함(`priceDisplay: "비공개"` = DB `price_display` → 가격 자리만 비움, 문의 양식은 유지). 정회윤은 **미판매**(`notForSale: true` → 가격·문의·장바구니 숨김, DB 등록 때 `not_for_sale` 컬럼 추가. `/shop` 목록에서는 자동 제외)
+- **2027 리뉴얼 시안 (브랜치 `renewal-2027`, 미배포)** — 전/후 비교와 공개 전 할 일은 `docs/renewal-2027.md`: `/main-2027`, `/about-2027`. 정정훈(a10, junghoon-jung, 작품 w201~w210)·정회윤(a11, hoe-yoon-choung, 작품 w211~w220, 영상 없음)·임영수(a12, young-soo-lim, 작품 w221~w231, 영상 없음, 가격 비공개)는 `lib/mockData.ts`에만 있고 **DB에는 없음** → 공개할 때 DB 등록 필요. 정정훈은 가격 표시 안 함(`priceDisplay: "비공개"` = DB `price_display` → 가격 자리를 비우고 `/shop` 목록에서 제외, 문의 양식은 유지. 샵 노출 규칙은 `lib/shopWorks.ts`). 정회윤은 **미판매**(`notForSale: true` → 가격·문의·장바구니 숨김, DB 등록 때 `not_for_sale` 컬럼 추가. `/shop` 목록에서는 자동 제외)
 
 ## 네비게이션 구조 (2026.05 기준)
 좌측: Home / Shop / Artists / Video / Art Fair / Exhibitions

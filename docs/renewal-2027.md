@@ -18,16 +18,17 @@
 - 전: 크림 바탕, 작은 글씨 3칸 (소개 / Shop·Artists·Cart / 안내)
 - 후: 포엠 초록(#268042) 바탕, 크림색 Pretendard. 왼쪽 메일 신청, 오른쪽 Gallery·Works·Contact, 아래 사업자 정보 → 원화 안내 → 저작권, KR/EN
 
-## 작가 (4명 → 6명)
-- **정정훈** Junghoon Jung (a10, 유리): 작품 w201~w210, 가격 표시 없음(`priceDisplay: "비공개"` — 가격 자리만 비우고 작품 페이지의 문의 양식은 유지), 유튜브 Qo9Wi5HBpiw 연결
+## 작가 (4명 → 7명)
+- **정정훈** Junghoon Jung (a10, 유리): 작품 w201~w210, 가격 표시 없음(`priceDisplay: "비공개"` — 가격 자리만 비우고 작품 페이지의 문의 양식은 유지, 샵 목록에서 제외 `lib/shopWorks.ts`), 유튜브 Qo9Wi5HBpiw 연결
 - **정회윤** Hoe Yoon Choung (a11, 옻칠·자개 회화): 작품 w211~w220, **미판매**(`notForSale` — 가격·문의·장바구니·샵 목록에서 제외), 영상 없음
-- 두 작가는 `lib/mockData.ts`에만 있고 DB에는 없음
+- **임영수** Young Soo Lim (a12, 혼합 재료 회화): 작품 w221~w231 (캡션 hwp에 있는 11점), 가격 표시 없음·샵 제외(정정훈과 같은 `비공개`), 영상 없음. 자료: 바탕화면 FOEM/임영수 작가 (작품 캡션.hwp, 작품 촬영), CV는 Beauty up project/8_임영수
+- 세 작가는 `lib/mockData.ts`에만 있고 DB에는 없음
 
 ## 먼저 커밋돼 있던 것 (브랜치 `lang-toggle`, 역시 미배포)
 KR/EN 전환 버튼, 본문 글씨체 Pretendard
 
 ## 공개 전 할 일
-1. DB: `not_for_sale` 컬럼 추가 → 작가 2명·작품 20점 등록 (`/artists` 목록과 샵은 DB만 읽음). `app/artists/page.tsx`의 작품 수 조회에 `not_for_sale` 포함
+1. DB: `not_for_sale` 컬럼 추가 → 작가 3명·작품 31점 등록 (`/artists` 목록과 샵은 DB만 읽음). `app/artists/page.tsx`의 작품 수 조회에 `not_for_sale` 포함
 2. `/main-2027` 내용을 `app/page.tsx`로 옮기기 (기존 검색용 제목·JSON-LD 유지), `/main-2027`·`/about-2027` 삭제
 3. `components/LineupComingSoon.tsx`의 `ARTIST_LINEUP_PREPARING`을 `false`로 (메인·Artists·Shop·Video 함께 열림)
 4. 기존 About의 중복 메일 신청 정리 (About 새 디자인은 첫 화면·갤러리 소개가 반려되어 다시 만들 것)
@@ -35,8 +36,10 @@ KR/EN 전환 버튼, 본문 글씨체 Pretendard
 
 ## 확인 받을 것
 - ✅ 정정훈·정회윤 작가의 사이트 공개 동의 받음 (2026-12-21)
+- ✅ 임영수 작가 사이트 공개 동의 받음, 가격은 우선 빼고 공개 (2026-12-23)
 - ✅ 작가노트 영어 번역·메인 작가 소개 문장 그대로 사용, 작품명 "Horaizon" 맞음, 정정훈 가격 표시 안 함 (2026-12-21)
 - 정정훈: Tea pot·Horaizon 크기, K3_Cave 큰 사진
+- 임영수: 가격(넣을지), 제목 없는 촬영 사진 3장(04 흑백 세로, 07 회색 질감, 14 얼굴·빨간 입술), 소개 문장·영어 번역(초안), 「인간새」「에너지」「존재의 흔적」「지우개」는 CV엔 없고 캡션 hwp에만 있음
 - 정회윤: 한글 작품명의 영어 제목, 작업 영상 / 정재은: 작업 영상 / 이영재: 고화질 영상
 
 ## 되돌리기
