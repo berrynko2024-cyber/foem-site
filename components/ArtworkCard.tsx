@@ -4,7 +4,8 @@ import { artworkPath } from "@/lib/artworkPath";
 import Price from "@/components/Price";
 
 // 샵/메인 공용 작품 카드 — 원본 비율 그대로(크롭 없음) + 제목/가격
-export default function ArtworkCard({ work }: { work: Artwork }) {
+// hidePrice: 샵 목록은 가격 없이 제목만 (2026-12-23)
+export default function ArtworkCard({ work, hidePrice = false }: { work: Artwork; hidePrice?: boolean }) {
   return (
     <Link href={artworkPath(work)} className="group block">
       <div className="relative overflow-hidden bg-[#F2F2F2]">
@@ -25,9 +26,11 @@ export default function ArtworkCard({ work }: { work: Artwork }) {
         <h3 className="text-sm font-bold uppercase tracking-wide text-black">
           {work.title}
         </h3>
-        <p className="text-sm uppercase tracking-wide text-[#767676] mt-0.5">
-          {work.isSold && !work.priceDisplay && !(work.price > 0) ? "Sold Out" : <Price work={work} />}
-        </p>
+        {!hidePrice && (
+          <p className="text-sm uppercase tracking-wide text-[#767676] mt-0.5">
+            {work.isSold && !work.priceDisplay && !(work.price > 0) ? "Sold Out" : <Price work={work} />}
+          </p>
+        )}
       </div>
     </Link>
   );

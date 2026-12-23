@@ -15,10 +15,10 @@ export const metadata: Metadata = buildSeoMetadata({ ...ARTISTS_SEO, path: "/art
 export default async function ArtistsPage() {
   const [{ data: dbArtists }, { data: dbWorks }] = await Promise.all([
     supabase.from("artists").select("*").order("id", { ascending: true }),
-    supabase.from("artworks").select("artist_id, is_sold"),
+    supabase.from("artworks").select("artist_id, is_sold, not_for_sale"),
   ]);
   const mappedDbArtists = dbArtists ? dbArtists.map(mapDbArtistToArtist) : [];
-  const works = (dbWorks ?? []).map((w) => ({ artistId: w.artist_id as string, isSold: !!w.is_sold }));
+  const works = (dbWorks ?? []).map((w) => ({ artistId: w.artist_id as string, isSold: !!w.is_sold, notForSale: !!w.not_for_sale }));
   const artists = withLiveWorkCounts(mappedDbArtists.length > 0 ? mappedDbArtists : mockArtists, works);
 
   return (

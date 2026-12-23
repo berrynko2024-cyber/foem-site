@@ -42,10 +42,10 @@
   - 권영빈·김혜진 작가 프로필 없음 → 만들면 e12 works의 `artistSlug` 지정(→ Artist Page 버튼 자동 표시)
   - 어드민 폼에 입력란 없는 필드: 전시 `slug`·`works`, 아트페어 `bannerImage` → 필요 시 폼에 추가
   - 🔴 **Vercel 이미지 최적화 무료 한도 초과 (2026-12-10 발견)**: `/_next/image`가 **새 이미지**에 402 `OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED` 반환 (이미 변환된 기존 이미지는 정상). 유튜브 썸네일은 `unoptimized`로 해결함. 새 작품 업로드·새 전시 이미지도 깨질 수 있음 → 이미지 추가 후 반드시 `/_next/image?url=...&w=1200&q=75` 응답코드 확인. 근본 해결: Vercel Pro 결제 또는 `next.config.ts` `images.unoptimized: true`(사용자 결정 필요)
-  - 🟢 **2027 작가 라인업 "준비 중" 블러 (2026-12-15 배포됨)**: 메인(히어로·아트페어 아래 전부)·`/artists` 목록·`/shop`·`/video` 목록을 블러 + "2027 Artist Lineup / Coming Soon / 내년 작가 라인업을 준비 중입니다" 표시. 켜고 끄기는 `components/LineupComingSoon.tsx`의 `ARTIST_LINEUP_PREPARING`. 개별 작가 페이지는 그대로 열림
+  - ⚪ **2027 작가 라인업 "준비 중" 블러 (2026-12-15 배포 → 2026-12-23 리뉴얼 공개로 끔)**: 메인(히어로·아트페어 아래 전부)·`/artists` 목록·`/shop`·`/video` 목록을 블러 + "2027 Artist Lineup / Coming Soon / 내년 작가 라인업을 준비 중입니다" 표시. 켜고 끄기는 `components/LineupComingSoon.tsx`의 `ARTIST_LINEUP_PREPARING`. 개별 작가 페이지는 그대로 열림
   - 사용자 할 일: Search Console 사이트맵 재제출 + `/exhibitions/until-now-from-here-2026` 색인 요청
 
-- **2027 리뉴얼 시안 (브랜치 `renewal-2027`, 미배포)** — 전/후 비교와 공개 전 할 일은 `docs/renewal-2027.md`: `/main-2027`, `/about-2027`. 정정훈(a10, junghoon-jung, 작품 w201~w210)·정회윤(a11, hoe-yoon-choung, 작품 w211~w220, 영상 없음)·임영수(a12, young-soo-lim, 작품 w221~w231, 영상 없음, 가격 비공개)는 `lib/mockData.ts`에만 있고 **DB에는 없음** → 공개할 때 DB 등록 필요. 정정훈은 가격 표시 안 함(`priceDisplay: "비공개"` = DB `price_display` → 가격 자리를 비우고 `/shop` 목록에서 제외, 문의 양식은 유지. 샵 노출 규칙은 `lib/shopWorks.ts`). 정회윤은 **미판매**(`notForSale: true` → 가격·문의·장바구니 숨김, DB 등록 때 `not_for_sale` 컬럼 추가. `/shop` 목록에서는 자동 제외)
+- **2027 리뉴얼 공개 (2026-12-23 배포)** — 전/후 비교는 `docs/renewal-2027.md`. 새 메인 = `app/page.tsx`, 초록 푸터, 작가 8명, 라인업 블러 꺼짐(`ARTIST_LINEUP_PREPARING=false`). 정정훈(a10, junghoon-jung, 작품 w201~w210)·정회윤(a11, hoe-yoon-choung, 작품 w211~w220, 영상 없음)·임영수(a12, young-soo-lim, 작품 w221~w231, 영상 없음, 가격 비공개)·임세현(a13, se-hyun-yim, 작품 w232~w241, 가격 비공개)은 2026-12-23 DB에 등록함 (mockData에도 있음, DB `artworks.not_for_sale` 컬럼 추가함). 정정훈은 가격 표시 안 함(`priceDisplay: "비공개"` = DB `price_display` → 가격 자리를 비움, 문의 양식은 유지). `/shop` 목록은 모든 작품 가격 숨김·가격 필터 없음, 정회윤만 샵에서 제외(`lib/shopWorks.ts`). 정회윤은 **미판매**(`notForSale: true` → 가격·문의·장바구니 숨김, DB 등록 때 `not_for_sale` 컬럼 추가. `/shop` 목록에서는 자동 제외)
 
 ## 네비게이션 구조 (2026.05 기준)
 좌측: Home / Shop / Artists / Video / Art Fair / Exhibitions

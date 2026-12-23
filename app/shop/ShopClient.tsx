@@ -1,6 +1,6 @@
 "use client";
 
-import { isInShop } from "@/lib/shopWorks";
+import { shopWorks } from "@/lib/shopWorks";
 import { useState, useMemo, useEffect } from "react";
 import { type Artwork } from "@/lib/mockData";
 import { supabase, mapDbArtworkToArtwork } from "@/lib/supabase";
@@ -44,37 +44,10 @@ const EMOTION_LABELS: Record<string, string> = {
   contrast: "Contrast",
 };
 
-const PRICE_RANGES = [
-  { value: "all", label: "All prices" },
-  { value: "under1m", label: "Under ₩1M" },
-  { value: "1m-3m", label: "₩1M – ₩3M" },
-  { value: "3m-10m", label: "₩3M – ₩10M" },
-  { value: "over10m", label: "Over ₩10M" },
-  { value: "inquiry", label: "On request" },
-];
-
-function getPriceInKrw(work: Artwork): number {
-  if (work.currency === "EUR") return work.price * 1500;
-  if (work.currency === "USD") return work.price * 1350;
-  return work.price;
-}
-
-function priceMatches(work: Artwork, range: string): boolean {
-  if (range === "all") return true;
-  if (range === "inquiry") return work.priceDisplay === "문의";
-  const p = getPriceInKrw(work);
-  if (range === "under1m") return p > 0 && p < 1000000;
-  if (range === "1m-3m") return p >= 1000000 && p < 3000000;
-  if (range === "3m-10m") return p >= 3000000 && p < 10000000;
-  if (range === "over10m") return p >= 10000000;
-  return true;
-}
-
 export default function ShopClient({ initialArtworks }: { initialArtworks: Artwork[] }) {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [activeEmotion, setActiveEmotion] = useState<string>("all");
   const [activeArtist, setActiveArtist] = useState<string>("all");
-  const [activePriceRange, setActivePriceRange] = useState<string>("all");
   const [showFilters, setShowFilters] = useState(false);
   const [shopArtworks, setShopArtworks] = useState<Artwork[]>(initialArtworks);
 
@@ -89,7 +62,7 @@ export default function ShopClient({ initialArtworks }: { initialArtworks: Artwo
 
         if (!error && data && data.length > 0) {
           // page.tsx와 같은 규칙
-          setShopArtworks((data.map(mapDbArtworkToArtwork) as Artwork[]).filter(isInShop));
+          setShopArtworks(shopWorks(data.map(mapDbArtworkToArtwork) as Artwork[]));
         }
       } catch (err) {
         console.error("Client artworks fetch error:", err);
@@ -115,19 +88,17 @@ export default function ShopClient({ initialArtworks }: { initialArtworks: Artwo
       if (activeCategory !== "all" && a.category !== activeCategory) return false;
       if (activeEmotion !== "all" && !a.emotions?.includes(activeEmotion)) return false;
       if (activeArtist !== "all" && a.artistId !== activeArtist) return false;
-      if (!priceMatches(a, activePriceRange)) return false;
       return true;
     });
-  }, [activeCategory, activeEmotion, activeArtist, activePriceRange, shopArtworks]);
+  }, [activeCategory, activeEmotion, activeArtist, shopArtworks]);
 
   const hasActiveFilters =
-    activeEmotion !== "all" || activeArtist !== "all" || activePriceRange !== "all";
+    activeEmotion !== "all" || activeArtist !== "all";
 
   function clearAll() {
     setActiveCategory("all");
     setActiveEmotion("all");
     setActiveArtist("all");
-    setActivePriceRange("all");
   }
 
   return (
@@ -246,26 +217,6 @@ export default function ShopClient({ initialArtworks }: { initialArtworks: Artwo
               </div>
             </div>
 
-            {/* Price range filter */}
-            <div>
-              <p className="text-[10px] tracking-[0.2em] uppercase text-[#9A9A9A] mb-2">Price</p>
-              <div className="flex flex-wrap gap-2">
-                {PRICE_RANGES.map((r) => (
-                  <button
-                    key={r.value}
-                    onClick={() => setActivePriceRange(activePriceRange === r.value ? "all" : r.value)}
-                    className={`text-xs px-3 py-1 border transition-colors ${
-                      activePriceRange === r.value
-                        ? "border-black text-white bg-black"
-                        : "border-[#D0D0D0] text-[#9A9A9A] hover:border-[#4A4A4A] hover:text-[#4A4A4A]"
-                    }`}
-                  >
-                    {r.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
             {hasActiveFilters && (
               <button
                 onClick={clearAll}
@@ -280,7 +231,7 @@ export default function ShopClient({ initialArtworks }: { initialArtworks: Artwo
         {/* Grid — natural aspect ratio, no cropping */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-16 items-start">
           {filtered.map((work) => (
-            <ArtworkCard key={work.id} work={work} />
+            <ArtworkCard key={work.id} work={work} hidePrice />
           ))}
         </div>
 

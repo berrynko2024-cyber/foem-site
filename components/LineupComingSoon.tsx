@@ -7,7 +7,7 @@ import Bi from "@/components/Bi";
  * 메인: 히어로·아트페어 하이라이트 아래 전부(영상·작품·작가·인용·뉴스레터) / /artists 목록 페이지.
  * /shop 목록(제목 아래 필터·작품 그리드) / /video 목록. 개별 작가 페이지·작품 상세(/shop/[id])는 그대로 열림.
  */
-export const ARTIST_LINEUP_PREPARING = true;
+export const ARTIST_LINEUP_PREPARING = false;
 
 export default function LineupComingSoon({ children }: { children: ReactNode }) {
   if (!ARTIST_LINEUP_PREPARING) return <>{children}</>;

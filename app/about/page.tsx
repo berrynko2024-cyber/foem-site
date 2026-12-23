@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import MailingListForm from "@/components/MailingListForm";
 import { buildSeoMetadata, ABOUT_SEO } from "@/lib/seo";
 import Bi from "@/components/Bi";
 
@@ -108,25 +107,6 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Mailing List */}
-        <div className="border-t border-[#d4e8da] py-16 md:py-20">
-          <p className="text-[10px] tracking-[0.25em] uppercase text-[#9A9A9A] mb-6">
-            Newsletter
-          </p>
-          <h2
-            className="text-3xl md:text-4xl text-[#268042] mb-4 leading-tight"
-            style={{ fontFamily: "var(--font-playfair)" }}
-          >
-            Want to Know More?
-          </h2>
-          <p className="text-sm text-[#4A4A4A] mb-8 max-w-md leading-relaxed">
-            <Bi
-              ko="메일링 리스트에 등록하시면 갤러리 소식과 전시 안내, 작가 이야기를 가장 먼저 보내드립니다."
-              en="Join our mailing list to be among the first to receive gallery news, exhibition announcements, and artist updates."
-            />
-          </p>
-          <MailingListForm />
-        </div>
 
       </div>
     </div>

@@ -19,16 +19,16 @@ export const HOME_SEO = {
 export const ARTISTS_SEO = {
   title: "작가 소개 — 회화·사진·유리·조각 | FOEM 포엠",
   description:
-    "베티문, 이영재, 서병관, 정재은. 포엠과 함께하는 작가 4인의 작품 세계와 원화를 만나보세요.",
+    "베티문, 이영재, 서병관, 정재은, 정정훈, 정회윤, 임영수, 임세현. 포엠과 함께하는 작가 8인의 작품 세계와 원화를 만나보세요.",
   introEn:
-    "Betty Moon, Young Jae Lee, Byeong Gwan Seo and Jae Eun Jeong. Meet the four artists of FOEM and their original works.",
+    "Betty Moon, Young Jae Lee, Byeong Gwan Seo, Jae Eun Jeong, Junghoon Jung, Hoe Yoon Choung, Young Soo Lim and Se Hyun Yim. Meet the eight artists of FOEM and their original works.",
 };
 
 /** 목록 페이지는 제목·설명에 더해 페이지 상단에 보이는 한글 소개(intro)도 함께 둔다 — 화면 글이 거의 영어뿐이라 한국어 검색에 걸릴 본문이 부족했음. */
 export const SHOP_SEO = {
   title: "작품 구매 — 회화·사진·유리·조각 원화 | FOEM 포엠",
   description:
-    "베티문, 이영재, 서병관, 정재은 등 포엠 작가들의 회화·사진·유리·조각 원화를 온라인으로 소장하세요. 정품 인증서 포함, 해외 배송.",
+    "베티문, 이영재, 서병관, 정재은, 정정훈, 임영수, 임세현 등 포엠 작가들의 회화·사진·유리·조각 원화를 온라인으로 소장하세요. 정품 인증서 포함, 해외 배송.",
   intro:
     "포엠(FOEM) 작가들의 회화, 사진, 유리, 조각 원화를 한곳에서 만나보세요. 모든 작품은 정품 인증서와 함께 보내드리며 해외 배송도 가능합니다.",
   introEn:
@@ -120,6 +120,16 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
     roleEn: "Painter",
     roleKo: "회화 작가",
     keywords: ["임영수 작가", "혼합 재료 회화", "지리산 그림", "마티에르"],
+  },
+  "se-hyun-yim": {
+    nameKo: "임세현",
+    nameEn: "Se Hyun Yim",
+    title: "임세현 Se Hyun Yim — 도자 회화 작가 | FOEM 포엠",
+    description:
+      "도자기 조각과 여러 재료로 평범한 일상의 사물과 풍경을 그리는 도자 회화 작가 임세현. 「장식장」「시각놀이」「하나의 끝, 하나의 시작」 등을 소개합니다.",
+    roleEn: "Ceramic Painter",
+    roleKo: "도자 회화 작가",
+    keywords: ["임세현 작가", "도자 회화", "도자기 그림", "세라믹 아트"],
   },
   "junghoon-jung": {
     nameKo: "정정훈",
