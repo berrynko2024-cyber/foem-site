@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { artists as mockArtists } from "@/lib/mockData";
 import { supabase, mapDbArtistToArtist } from "@/lib/supabase";
+import { byArtistId } from "@/lib/artistOrder";
 import { withLiveWorkCounts } from "@/lib/workCounts";
 import ArtistsGrid from "@/components/ArtistsGrid";
 import LineupComingSoon from "@/components/LineupComingSoon";
@@ -19,7 +20,7 @@ export default async function ArtistsPage() {
   ]);
   const mappedDbArtists = dbArtists ? dbArtists.map(mapDbArtistToArtist) : [];
   const works = (dbWorks ?? []).map((w) => ({ artistId: w.artist_id as string, isSold: !!w.is_sold, notForSale: !!w.not_for_sale }));
-  const artists = withLiveWorkCounts(mappedDbArtists.length > 0 ? mappedDbArtists : mockArtists, works);
+  const artists = withLiveWorkCounts([...(mappedDbArtists.length > 0 ? mappedDbArtists : mockArtists)].sort(byArtistId), works);
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-16 md:py-24">

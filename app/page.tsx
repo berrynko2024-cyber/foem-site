@@ -10,6 +10,7 @@ import { getBlurDataUrl } from "@/lib/blurUrl";
 import { artFairs as mockArtFairs, artists as mockArtists, artworks as mockArtworks } from "@/lib/mockData";
 import { supabase, mapDbArtFairToArtFair, mapDbArtistToArtist, mapDbArtworkToArtwork } from "@/lib/supabase";
 import { buildSeoMetadata, HOME_SEO } from "@/lib/seo";
+import { byArtistId } from "@/lib/artistOrder";
 import { formatWorkCount, withLiveWorkCounts } from "@/lib/workCounts";
 
 // 2027 리뉴얼 메인 (2026-12-23 공개). 이전 메인은 git 커밋 aec0a2c의 app/page.tsx
@@ -68,7 +69,7 @@ export default async function HomePage() {
     })
     .sort((a, b) => a.turn - b.turn)
     .map((x) => x.work);
-  const artists = withLiveWorkCounts([...dbArtistList, ...newArtists], allWorks);
+  const artists = withLiveWorkCounts([...dbArtistList, ...newArtists].sort(byArtistId), allWorks);
   const fair = pickHighlightFair(dbFairs?.length ? dbFairs.map(mapDbArtFairToArtFair) : mockArtFairs);
   const day = (d: string, locale: string) =>
     new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d));

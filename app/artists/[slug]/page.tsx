@@ -11,7 +11,6 @@ import { buildSeoMetadata, ARTIST_SEO } from "@/lib/seo";
 import { formatWorkCount } from "@/lib/workCounts";
 import { artworkPath } from "@/lib/artworkPath";
 import Bi from "@/components/Bi";
-import Price from "@/components/Price";
 
 // 인스타그램 외 작가 공식 프로필 (구조화 데이터 sameAs용 — Google이 작가 이름과 이 페이지를 연결하는 데 사용)
 const ARTIST_EXTRA_PROFILES: Record<string, string[]> = {
@@ -55,11 +54,8 @@ function WorkTile({ work, heightClassName, artistLabel }: { work: Artwork; heigh
           <p lang="ko" className="lang-ko text-xs text-[#9A9A9A] mb-1">{work.title_ko}</p>
         )}
         {work.dimensions && <p className="text-xs text-[#9A9A9A] mb-2">{work.dimensions}</p>}
-        {(work.isSold || work.priceDisplay || work.price > 0) && (
-          <p className="text-sm text-[#4A4A4A]">
-            {work.isSold ? "Sold Out" : <Price work={work} />}
-          </p>
-        )}
+        {/* 작가 페이지는 가격 없이 (2026-12-23), 판매 완료만 표시 */}
+        {work.isSold && <p className="text-sm text-[#4A4A4A]">Sold Out</p>}
       </div>
     </Link>
   );
@@ -382,11 +378,8 @@ export default async function ArtistPage({
                         <div className="p-5">
                           <h3 className="text-base font-normal text-[#268042] mb-1" style={{ fontFamily: "var(--font-playfair)" }}>{work.title}</h3>
                           {work.dimensions && <p className="text-xs text-[#9A9A9A] mb-2">{work.dimensions}</p>}
-                          {(work.isSold || work.priceDisplay || work.price > 0) && (
-                            <p className="text-sm text-[#4A4A4A]">
-                              {work.isSold ? "Sold Out" : <Price work={work} />}
-                            </p>
-                          )}
+                          {/* 작가 페이지는 가격 없이 (2026-12-23), 판매 완료만 표시 */}
+                          {work.isSold && <p className="text-sm text-[#4A4A4A]">Sold Out</p>}
                         </div>
                       </Link>
                     );
