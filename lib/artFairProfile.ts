@@ -24,8 +24,8 @@ export const ART_FAIR_PROFILE: Record<string, ArtFairProfile> = {
         en: "FOEM, a contemporary art gallery from Seoul, takes part in art karlsruhe 2027 in Germany from February 18 to 21, 2027. Founded in 2004, art karlsruhe is an international fair for classical modern and contemporary art, held at Messe Karlsruhe.",
       },
       {
-        ko: "포엠은 회화, 사진, 조각, 공예를 아우르며 한국 동시대 작가를 세계에 소개합니다. 독일에서는 2026년 9월 POSITIONS Berlin Art Fair에 이어 두 번째 아트페어입니다. 참여 작가와 부스 번호는 확정되는 대로 이 페이지에서 알려드립니다.",
-        en: "FOEM presents Korean contemporary artists working in painting, photography, sculpture and craft. This is the gallery’s second art fair in Germany, following POSITIONS Berlin Art Fair in September 2026. Participating artists and the booth number will be announced on this page.",
+        ko: "포엠은 회화, 사진, 조각, 공예를 아우르며 한국 동시대 작가를 세계에 소개합니다. 2026년 9월 POSITIONS Berlin Art Fair에 이어 다시 독일을 찾습니다. 참여 작가와 부스 번호는 확정되는 대로 이 페이지에서 알려드립니다.",
+        en: "FOEM presents Korean contemporary artists working in painting, photography, sculpture and craft. The gallery returns to Germany following POSITIONS Berlin Art Fair in September 2026. Participating artists and the booth number will be announced on this page.",
       },
     ],
     local: {
