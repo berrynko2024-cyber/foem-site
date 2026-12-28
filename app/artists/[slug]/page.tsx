@@ -8,6 +8,7 @@ import { supabase, mapDbArtworkToArtwork, mapDbArtistToArtist } from "@/lib/supa
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import NaturalImage from "@/components/NaturalImage";
 import { buildSeoMetadata, ARTIST_SEO } from "@/lib/seo";
+import { ARTIST_PROFILE } from "@/lib/artistProfile";
 import { formatWorkCount } from "@/lib/workCounts";
 import { artworkPath } from "@/lib/artworkPath";
 import Bi from "@/components/Bi";
@@ -15,7 +16,7 @@ import { SITE, ORG_REF, absoluteUrl, artistId, breadcrumb, jsonLdString, videoOb
 
 // 인스타그램 외 작가 공식 프로필 (구조화 데이터 sameAs용 — Google이 작가 이름과 이 페이지를 연결하는 데 사용)
 const ARTIST_EXTRA_PROFILES: Record<string, string[]> = {
-  "betty-moon": ["https://www.youtube.com/@bettymoonstudio"],
+  "betty-moon": ["https://www.youtube.com/@bettymoonstudio", "https://www.bettymoonstudio.com"],
 };
 
 // 공개 페이지는 ISR 캐시(최대 1시간) — 어드민·결제에서 데이터가 바뀌면 lib/revalidate.ts로 즉시 무효화
@@ -163,6 +164,9 @@ export default async function ArtistPage({
   // 이미지 검색·접근성용: "작품명 — 서병관 Byeong Gwan Seo"
   const artistLabel = artist.name_ko ? `${artist.name_ko.split(" ")[0]} ${artist.name}` : artist.name;
   const artistSeo = ARTIST_SEO[slug];
+  const profile = ARTIST_PROFILE[slug];
+  // 큰 제목에 한글 이름을 함께 쓰므로, 그 아래 줄에는 다른 이름(예: 문유경)이 있을 때만 표시
+  const otherNames = artistSeo ? artist.name_ko?.split(" ").filter((n) => n !== artistSeo.nameKo).join(" ") : artist.name_ko;
   const jobTitles = [artistSeo?.roleEn, ...(artistSeo?.roleKo?.split(" · ") ?? [])].filter(Boolean) as string[];
 
   const jsonLd = {
@@ -181,7 +185,8 @@ export default async function ArtistPage({
         "@id": artistId(artist.slug),
         name: artist.name,
         alternateName: artist.name_ko ? artist.name_ko.split(" ") : undefined,
-        description: artistSeo?.description ?? artist.bio,
+        description: profile ? `${profile.introKo} ${profile.introEn}` : artistSeo?.description ?? artist.bio,
+        award: profile?.awards.map((a) => a.en),
         jobTitle: jobTitles.length ? jobTitles : undefined,
         url: `${SITE}/artists/${artist.slug}`,
         image: absoluteUrl(artist.photo),
@@ -254,18 +259,30 @@ export default async function ArtistPage({
               className="text-4xl md:text-5xl font-normal text-[#268042] mb-2"
               style={{ fontFamily: "var(--font-playfair)" }}
             >
+              {artistSeo && (
+                <span lang="ko" className="block mb-1" style={{ fontFamily: "var(--font-body)" }}>{artistSeo.nameKo}{" "}</span>
+              )}
               {artist.name}
             </h1>
-            {artist.name_ko && (
+            {otherNames && (
               <p
                 className={`text-base text-[#5a9e72] ${artistSeo?.roleKo ? "mb-1" : "mb-8"}`}
                 style={{ fontFamily: "var(--font-body)" }}
               >
-                {artist.name_ko}
+                {otherNames}
               </p>
             )}
             {artistSeo?.roleKo && (
               <p className="text-xs tracking-wide text-[#9A9A9A] mb-8">{artistSeo.roleKo}</p>
+            )}
+
+            {profile && (
+              <Bi
+                as="p"
+                className="mb-8 text-base text-[#1A1A1A] leading-relaxed break-keep"
+                ko={profile.introKo}
+                en={profile.introEn}
+              />
             )}
 
             {!artist.statement && (
@@ -310,6 +327,38 @@ export default async function ArtistPage({
             </div>
           </div>
         </div>
+
+        {/* 이력 — 내용은 lib/artistProfile.ts */}
+        {profile && (
+          <section className="border-t border-[#d4e8da] pt-12 mb-20 grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12">
+            <div>
+              <h2 className="text-2xl font-normal text-[#268042] mb-2" style={{ fontFamily: "var(--font-playfair)" }}>
+                <Bi ko="주요 전시" en="Selected Exhibitions" />
+              </h2>
+              <p className="text-sm text-[#5a9e72] mb-6"><Bi {...profile.counts} /></p>
+              <ul className="space-y-3">
+                {profile.exhibitions.map((e) => (
+                  <li key={e.en} className="flex gap-5 text-sm text-[#4A4A4A] leading-relaxed">
+                    <span className="shrink-0 tabular-nums text-[#268042]">{e.year}</span>
+                    <Bi className="break-keep" ko={e.ko} en={e.en} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="text-2xl font-normal text-[#268042] mb-6" style={{ fontFamily: "var(--font-playfair)" }}>
+                <Bi ko="수상과 선정" en="Awards" />
+              </h2>
+              <ul className="space-y-3">
+                {profile.awards.map((a) => (
+                  <li key={a.en} className="text-sm text-[#4A4A4A] leading-relaxed">
+                    <Bi className="break-keep" ko={a.ko} en={a.en} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         {/* 3. 작품 그리드 */}
         {works.length === 0 && (

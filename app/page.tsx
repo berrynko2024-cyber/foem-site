@@ -9,7 +9,7 @@ import { artFairPath, pickHighlightFair } from "@/lib/artFairStatus";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import { artFairs as mockArtFairs, artists as mockArtists, artworks as mockArtworks } from "@/lib/mockData";
 import { supabase, mapDbArtFairToArtFair, mapDbArtistToArtist, mapDbArtworkToArtwork } from "@/lib/supabase";
-import { buildSeoMetadata, HOME_SEO } from "@/lib/seo";
+import { ARTIST_SEO, buildSeoMetadata, HOME_SEO } from "@/lib/seo";
 import { byArtistId } from "@/lib/artistOrder";
 import { formatWorkCount, withLiveWorkCounts } from "@/lib/workCounts";
 
@@ -165,6 +165,9 @@ export default async function HomePage() {
                   style={{ fontFamily: "var(--font-playfair)" }}
                 >
                   {artist.name}
+                  {ARTIST_SEO[artist.slug] && (
+                    <span lang="ko" className="ml-2 text-sm" style={{ fontFamily: "var(--font-body)" }}>{ARTIST_SEO[artist.slug].nameKo}</span>
+                  )}
                 </h3>
               </Link>
             ))}

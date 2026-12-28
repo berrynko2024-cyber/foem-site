@@ -10,6 +10,7 @@ import { artFairPath } from "@/lib/artFairStatus";
 import { artworkPath } from "@/lib/artworkPath";
 import { exhibitionPath } from "@/lib/exhibitionPath";
 import { ARTIST_SEO } from "@/lib/seo";
+import { ARTIST_PROFILE } from "@/lib/artistProfile";
 import { FAQ } from "@/lib/faq";
 import { byArtistId } from "@/lib/artistOrder";
 import { SITE } from "@/lib/structuredData";
@@ -33,7 +34,7 @@ export async function GET() {
   const lines: string[] = [
     "# FOEM (포엠)",
     "",
-    "> FOEM (Field of Emotions, 포엠) is a contemporary art gallery in Gangnam, Seoul, presenting and selling original paintings, photographs, glass, sculpture, lacquer and ceramic works by eight Korean artists, and exhibiting at international art fairs. 포엠은 한국 컨템포러리 작가들의 회화·사진·유리·조각·옻칠·도자 원화를 소개하고 판매하는 서울 강남의 아트 갤러리입니다.",
+    "> FOEM (Field of Emotions, 포엠) is a contemporary art gallery in Gangnam, Seoul, presenting Korean artists to an international audience. Its program spans painting, photography, sculpture and craft by eight artists, shared through art fairs abroad, an online platform and 4K artist films. 포엠은 한국 동시대 작가를 세계에 소개하는 서울 강남의 컨템포러리 아트 갤러리입니다. 작가 8인의 회화, 사진, 조각, 공예를 해외 아트페어, 온라인 플랫폼, 4K 아티스트 필름으로 알립니다.",
     "",
     "- Address: 8 Nonhyeon-ro 69-gil, Gangnam-gu, Seoul (서울특별시 강남구 논현로69길 8)",
     "- Hours: Tuesday – Saturday, 11 am – 6 pm",
@@ -53,7 +54,9 @@ export async function GET() {
     "",
     ...artists.map((x) => {
       const seo = ARTIST_SEO[x.slug];
-      return `- [${x.name}${seo ? ` (${seo.nameKo})` : ""}](${SITE}/artists/${x.slug}): ${seo?.description ?? x.bio.replace(/\s+/g, " ").slice(0, 160)}`;
+      const profile = ARTIST_PROFILE[x.slug];
+      const about = profile ? `${profile.introEn} ${profile.introKo}` : seo?.description ?? x.bio.replace(/\s+/g, " ").slice(0, 160);
+      return `- [${x.name}${seo ? ` (${seo.nameKo})` : ""}](${SITE}/artists/${x.slug}): ${about}`;
     }),
     "",
     "## Art fairs",

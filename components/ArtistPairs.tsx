@@ -59,14 +59,14 @@ export default function ArtistPairs() {
       <Pair
         flip
         image="/artworks/byeong-gwan-seo/the-forbidden-fruit-25x25x34.jpg"
-        alt="서병관, 금단의 열매 — 철로 만든 사과 조각"
+        alt="서병관, 선악과 — 철로 만든 사과 조각"
         clip="seo-studio"
         clipLabel="철을 용접해 사과를 만드는 서병관 작가의 작업 영상"
         name="Byeong Gwan Seo"
         slug="byeong-gwan-seo"
         ko="서병관은 철선을 하나씩 용접해 사과의 형태를 만듭니다. 비어 있는 안쪽까지 작품이 됩니다."
         en="Byeong Gwan Seo welds iron wire, strand by strand, into the shape of an apple. The empty space inside is part of the work."
-        work={<><p className="font-semibold text-[#1A1A1A]">Byeong Gwan Seo</p><Bi as="p" ko="금단의 열매" en="The Forbidden Fruit" /><p>Steel, acetylene welding, 25 × 25 × 34 cm, 2022</p></>}
+        work={<><p className="font-semibold text-[#1A1A1A]">Byeong Gwan Seo</p><Bi as="p" ko="선악과" en="The Forbidden Fruit" /><p>Steel, acetylene welding, 25 × 25 × 34 cm, 2022</p></>}
       />
 
       <Pair

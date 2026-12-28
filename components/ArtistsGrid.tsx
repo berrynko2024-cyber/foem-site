@@ -6,6 +6,8 @@ import Image from "next/image";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import { formatWorkCount, type ArtistWithCounts } from "@/lib/workCounts";
 import Bi from "@/components/Bi";
+import { ARTIST_SEO } from "@/lib/seo";
+import { ARTIST_PROFILE } from "@/lib/artistProfile";
 
 const MEDIUM_TABS = [
   { value: "all", label: "All" },
@@ -72,9 +74,12 @@ export default function ArtistsGrid({ artists }: { artists: ArtistWithCounts[] }
                 style={{ fontFamily: "var(--font-playfair)" }}
               >
                 {artist.name}
+                {ARTIST_SEO[artist.slug] && (
+                  <span lang="ko" className="ml-2 text-sm text-[#4A4A4A]" style={{ fontFamily: "var(--font-body)" }}>{ARTIST_SEO[artist.slug].nameKo}</span>
+                )}
               </h2>
               <p className="text-sm text-[#4A4A4A] leading-relaxed line-clamp-2 mb-3">
-                <Bi ko={artist.bio_ko} en={artist.bio} />
+                <Bi ko={ARTIST_PROFILE[artist.slug]?.introKo ?? artist.bio_ko} en={ARTIST_PROFILE[artist.slug]?.introEn ?? artist.bio} />
               </p>
               <p className="text-[11px] tracking-[0.15em] uppercase text-[#9A9A9A]">
                 {formatWorkCount(artist.artworkCount, artist.availableCount)}

@@ -165,7 +165,7 @@ export const artworks: Artwork[] = [
     "id": "w101",
     "slug": "youngjaelee-citylandscape2",
     "title": "City Landscape",
-    "title_ko": "City Landscape",
+    "title_ko": "도시풍경",
     "description": "Glass Fusing.",
     "description_ko": "유리 퓨징.",
     "price": 900,
@@ -328,7 +328,7 @@ export const artworks: Artwork[] = [
     "id": "w100",
     "slug": "youngjaelee-citylandscape",
     "title": "City Landscape",
-    "title_ko": "City Landscape",
+    "title_ko": "도시풍경",
     "description": "Glass Fusing.",
     "description_ko": "유리 퓨징.",
     "price": 900,
@@ -1081,7 +1081,7 @@ export const artworks: Artwork[] = [
   {
     "id": "w78",
     "title": "The Forbidden Fruit",
-    "title_ko": "금단의 열매",
+    "title_ko": "선악과",
     "description": "",
     "description_ko": "",
     "price": 2800,
@@ -1106,7 +1106,7 @@ export const artworks: Artwork[] = [
   {
     "id": "w79",
     "title": "The Forbidden Fruit (Red)",
-    "title_ko": "금단의 열매 (레드)",
+    "title_ko": "선악과 (레드)",
     "description": "",
     "description_ko": "",
     "price": 1000000,
@@ -1130,7 +1130,7 @@ export const artworks: Artwork[] = [
   {
     "id": "w80",
     "title": "The Forbidden Fruit (Teal)",
-    "title_ko": "금단의 열매 (틸)",
+    "title_ko": "선악과 (틸)",
     "description": "",
     "description_ko": "",
     "price": 1000000,
@@ -1205,7 +1205,7 @@ export const artworks: Artwork[] = [
   {
     "id": "w74",
     "title": "The Forbidden Fruit",
-    "title_ko": "금단의 열매",
+    "title_ko": "선악과",
     "description": "",
     "description_ko": "",
     "price": 0,
@@ -1230,7 +1230,7 @@ export const artworks: Artwork[] = [
   {
     "id": "w75",
     "title": "The Forbidden Fruit",
-    "title_ko": "금단의 열매",
+    "title_ko": "선악과",
     "description": "",
     "description_ko": "",
     "price": 10000000,
@@ -1253,7 +1253,7 @@ export const artworks: Artwork[] = [
   {
     "id": "w76",
     "title": "The Forbidden Fruit",
-    "title_ko": "금단의 열매",
+    "title_ko": "선악과",
     "description": "",
     "description_ko": "",
     "price": 5000000,
@@ -1276,7 +1276,7 @@ export const artworks: Artwork[] = [
   {
     "id": "w77",
     "title": "The Forbidden Fruit",
-    "title_ko": "금단의 열매",
+    "title_ko": "선악과",
     "description": "",
     "description_ko": "",
     "price": 5000000,
@@ -1299,7 +1299,7 @@ export const artworks: Artwork[] = [
   {
     "id": "w81",
     "title": "The Forbidden Fruit",
-    "title_ko": "금단의 열매",
+    "title_ko": "선악과",
     "description": "",
     "description_ko": "",
     "price": 2800,

@@ -43,12 +43,12 @@ export const metadata: Metadata = {
     default: "FOEM — Field of Emotion",
     template: "%s | FOEM",
   },
-  description: "FOEM is a curated platform showcasing and selling original artworks — paintings, photographs, and crafts — by independent artists.",
+  description: "FOEM is a contemporary art gallery in Seoul, presenting Korean painting, photography, sculpture and craft to an international audience.",
   keywords: ["art gallery", "original artwork", "paintings", "photography", "art shop", "FOEM", "contemporary art", "Korean artists", "art consulting", "아트갤러리", "원화구매", "현대미술", "아트컨설팅", "갤러리", "그림구매", "베티문", "이영재", "서병관", "정재은", "정정훈", "정회윤", "임영수", "임세현", "아트페어"],
   authors: [{ name: "FOEM", url: "https://www.foem.co.kr" }],
   openGraph: {
     title: "FOEM — Field of Emotion",
-    description: "Original artworks by independent artists. Paintings, photography, and crafts.",
+    description: "Contemporary art gallery in Seoul. Korean painting, photography, sculpture and craft.",
     url: "https://www.foem.co.kr",
     siteName: "FOEM",
     type: "website",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "FOEM — Field of Emotion",
-    description: "Original artworks by independent artists.",
+    description: "Contemporary art gallery in Seoul, presenting Korean artists.",
     images: ["/og-main.png"],
   },
   robots: {
@@ -91,6 +91,8 @@ export default function RootLayout({
             __html: `try{if(localStorage.getItem("foem-lang")==="en"){document.documentElement.dataset.lang="en";document.documentElement.lang="en"}}catch(e){}`,
           }}
         />
+        {/* AI 검색용 사이트 요약 위치 안내 */}
+        <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
         <meta name="naver-site-verification" content="cbcba41d399c86f33645e8cab8c3c33014d71d54" />
         <script
           type="application/ld+json"

@@ -2,7 +2,7 @@
 export const FAQ: { q: string; a: string }[] = [
   {
     q: "포엠(FOEM)은 어떤 갤러리인가요?",
-    a: "포엠(FOEM, Field of Emotions)은 서울 강남에 있는 컨템포러리 아트 갤러리입니다. 회화·사진·조각·유리·옻칠·도자 분야의 한국 작가 8인을 소개하고, 원화를 온라인으로 판매하며, 해외 아트페어에 참가합니다.",
+    a: "포엠(FOEM, Field of Emotions)은 한국 동시대 작가를 세계에 소개하는 서울 강남의 컨템포러리 아트 갤러리입니다. 회화·사진·조각·공예(유리·철·도자·자개) 분야의 한국 작가 8인과 함께하며, 해외 아트페어, 온라인 플랫폼, 4K 아티스트 필름으로 작가의 작업을 알립니다.",
   },
   {
     q: "갤러리는 어디에 있고 언제 여나요?",
@@ -10,7 +10,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "어떤 작가의 작품을 볼 수 있나요?",
-    a: "파인아트 사진가 베티문(Betty Moon), 철 조각가 서병관(Byeong Gwan Seo), 회화 작가 정재은(Jae Eun Jeong), 유리작가 이영재(Young Jae Lee), 유리작가 정정훈(Junghoon Jung), 옻칠 회화 작가 정회윤(Hoe Yoon Choung), 회화 작가 임영수(Young Soo Lim), 도자 회화 작가 임세현(Se Hyun Yim)의 작품을 소개합니다.",
+    a: "사진작가 베티문(Betty Moon), 철 조각가 서병관(Byeong Gwan Seo), 회화 작가 정재은(Jae Eun Jeong), 유리작가 이영재(Young Jae Lee), 유리작가 정정훈(Junghoon Jung), 옻칠 회화 작가 정회윤(Hoe Yoon Choung), 회화 작가 임영수(Young Soo Lim), 도자 회화 작가 임세현(Se Hyun Yim)의 작품을 소개합니다.",
   },
   {
     q: "작품은 어떻게 구매하나요?",

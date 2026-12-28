@@ -13,7 +13,7 @@ const DEFAULT_OG_IMAGE = { url: "/og-main.png", width: 2172, height: 1258, alt: 
 export const HOME_SEO = {
   title: "FOEM 포엠 | 컨템포러리 아트 갤러리 · 2027 작가 8인",
   description:
-    "베티문, 서병관, 정재은, 이영재, 정정훈, 정회윤, 임영수, 임세현. 유럽·아시아 아트페어에서 주목받은 포엠(FOEM) 작가 8인의 회화, 사진, 유리, 조각, 옻칠, 도자 작품을 만나보세요. 정품 인증서 포함, 해외 배송.",
+    "포엠(FOEM)은 한국 동시대 작가를 세계에 소개하는 서울의 컨템포러리 아트 갤러리입니다. 베티문, 서병관, 이영재, 정재은 등 작가 8인의 회화, 사진, 조각, 공예를 만나보세요.",
 };
 
 export const ARTISTS_SEO = {
@@ -58,7 +58,7 @@ export const EXHIBITIONS_SEO = {
 export const ABOUT_SEO = {
   title: "포엠 소개 — 서울 강남 컨템포러리 아트 갤러리 | FOEM 포엠",
   description:
-    "포엠(FOEM, Field of Emotions)은 감각과 의미 사이를 탐구하는 작가들과 함께하는 서울 강남의 컨템포러리 아트 갤러리입니다. 화–토 오전 11시–오후 6시.",
+    "포엠(FOEM, Field of Emotions)은 한국 동시대 작가를 세계에 소개하는 서울 강남의 컨템포러리 아트 갤러리입니다. 해외 아트페어, 온라인 플랫폼, 4K 아티스트 필름으로 작가를 알립니다.",
 };
 
 export const VIDEO_SEO = {
@@ -98,26 +98,32 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "betty-moon": {
     nameKo: "베티문",
     nameEn: "Betty Moon",
-    title: "베티문 Betty Moon — 파인아트 사진가 | FOEM 포엠",
+    title: "베티문 Betty Moon 사진작가 — 파인아트 사진 작품 | FOEM 포엠",
     description:
-      "제주 오름과 캘리포니아 사막에서 빛이 바뀌는 순간을 기다려 담는 파인아트 사진가 베티문(문유경). 아카이벌 피그먼트 프린트 작품 구매·문의.",
+      "모든 사물에 흐르는 고유한 에너지를 믿고, 공기의 결이 바뀌는 순간을 기다립니다. 뉴욕에서 15년 이상 활동한 사진작가 베티문(문유경)의 감성 사진.",
+    roleEn: "Fine Art Photographer",
+    roleKo: "사진작가 · 파인아트 사진작가",
+    keywords: ["베티문 사진작가", "사진작가 베티문", "문유경", "파인아트 사진", "감성 사진"],
   },
   "young-jae-lee": {
     nameKo: "이영재",
     nameEn: "Young Jae Lee",
-    title: "유리작가 이영재 Young Jae Lee — 유리 공예가 · Glass Artist | FOEM 포엠",
+    title: "이영재 유리작가 Young Jae Lee — 유리 캐스팅 작품 | FOEM 포엠",
     description:
-      "유리작가·유리 공예가 이영재(Glass Artist Young Jae Lee). 녹인 유리를 틀에 부어 빛을 형태로 굳히는 캐스트 글라스로 고요한 시간과 계절의 순간을 담은 유리 작품을 소개하고 판매합니다.",
+      "우리는 시간을 가두어 둘 수 있을까요? 유리 캐스팅과 퓨징으로 지나가는 빛과 시간이 잠시 머물 자리를 만드는 유리작가 이영재의 「새벽」, 「Dream」, 「도시풍경」 연작.",
     roleEn: "Glass Artist",
     roleKo: "유리작가 · 유리 공예가",
-    keywords: ["유리작가 이영재", "유리작가", "유리 공예가", "유리공예가", "Glass Artist", "글라스 아티스트", "캐스트 글라스", "유리 공예"],
+    keywords: ["유리작가 이영재", "유리작가", "유리 공예가", "유리공예가", "Glass Artist", "글라스 아티스트", "캐스트 글라스", "유리 캐스팅", "유리 퓨징", "유리 공예"],
   },
   "byeong-gwan-seo": {
     nameKo: "서병관",
     nameEn: "Byeong Gwan Seo",
-    title: "서병관 Byeong Gwan Seo — 철 조각가 | FOEM 포엠",
+    title: "서병관 조각가 Byeong Gwan Seo — 선악과 철 조각 | FOEM 포엠",
     description:
-      "철로 구조와 부재를 탐구하는 조각가 서병관. 선악과를 주제로 한 「The Forbidden Fruit」 연작 등 철 조각 작품을 소개하고 판매합니다.",
+      "붓 대신 불대를 듭니다. 3,000도의 불꽃으로 사과의 속을 비우고, 상처 입은 철을 이어 회복을 그리는 조각가 서병관의 「선악과(The Forbidden Fruit)」 연작.",
+    roleEn: "Sculptor",
+    roleKo: "조각가 · 철 조각가",
+    keywords: ["서병관 조각가", "조각가 서병관", "선악과", "철 조각", "용접 조각", "The Forbidden Fruit"],
   },
   "hoe-yoon-choung": {
     nameKo: "정회윤",
@@ -162,10 +168,31 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "jae-eun-jeong": {
     nameKo: "정재은",
     nameEn: "Jae Eun Jeong",
-    title: "정재은 Jae Eun Jeong — 회화 작가 | FOEM 포엠",
+    title: "정재은 작가 Jae Eun Jeong — Interval 연작 회화 | FOEM 포엠",
     description:
-      "선과 색면, 건축적 이미지로 기억과 현재 사이의 '간격'을 그리는 화가 정재은. 「Interval」「구조와 속력으로」 연작 원화 구매 문의.",
+      "사라진 장소는 어디에 남을까요? 보이지 않는 기억과 보이는 형태 사이의 간격을 선과 색면으로 그리는 회화 작가 정재은의 「Interval」 연작.",
+    roleEn: "Painter",
+    roleKo: "회화 작가",
+    keywords: ["정재은 작가", "정재은 Interval", "Interval", "구조와 속력으로", "회화 작가"],
   },
+};
+
+/**
+ * 이름이 같은 작품끼리 검색 제목이 겹치지 않게 하는 구분. 값이 "spec"이면 연도·크기를, 숫자면 번호를 붙인다.
+ * 같은 작가가 같은 제목의 작품을 새로 올리면 여기에 id를 추가할 것.
+ */
+const SAME_TITLE: Record<string, { mark: string; label: string }> = {
+  w74: { mark: "spec", label: "서병관 철 조각" },
+  w75: { mark: "spec", label: "서병관 철 조각" },
+  w76: { mark: "spec", label: "서병관 철 조각" },
+  w77: { mark: "spec", label: "서병관 철 조각" },
+  w78: { mark: "spec", label: "서병관 철 조각" },
+  w81: { mark: "spec", label: "서병관 철 조각" },
+  w45: { mark: "spec", label: "이영재 유리 캐스팅" },
+  w46: { mark: "spec", label: "이영재 유리 캐스팅" },
+  w103: { mark: "spec", label: "이영재 유리 캐스팅" },
+  w100: { mark: "1", label: "이영재 유리 퓨징" },
+  w101: { mark: "2", label: "이영재 유리 퓨징" },
 };
 
 /** 작품 상세 페이지용 제목·설명 템플릿 (작품이 많아 개별 작성 대신 자동 생성). */
@@ -181,9 +208,15 @@ export function artworkSeo(work: Artwork, artistSlug?: string) {
   // 짧은 설명("유리 퓨징.")엔 말줄임표를 붙이지 않음
   const snippet = descKo ? `${descKo.length > 110 ? `${descKo.slice(0, 110)}…` : descKo} ` : "";
 
+  // 한글 제목이 따로 있으면 "선악과 The Forbidden Fruit"처럼 함께 쓴다
+  const fullTitle = work.title_ko && work.title_ko !== work.title ? `${work.title_ko} ${work.title}` : work.title;
+  const same = SAME_TITLE[work.id];
+  const mark = same?.mark === "spec" ? `${work.year}, ${work.dimensions?.replace(/\s+/g, "") ?? ""}` : same?.mark;
+  const name = same && same.mark !== "spec" ? `${fullTitle} ${same.mark}` : fullTitle;
+
   return {
-    title: `${work.title} — ${byline} | FOEM 포엠`,
-    description: `${snippet}${artist?.roleKo ? `${artist.roleKo.split(" · ")[0]} ${nameKo ?? nameEn}의` : `${nameKo ?? nameEn} 작가의`} 「${work.title}」${year}.${specs ? ` ${specs}.` : ""} ${work.notForSale ? "FOEM 포엠 소개 작품." : "정품 인증서 포함 원화 구매·문의는 FOEM."}`,
+    title: same ? `${fullTitle} ${mark} — ${same.label} | FOEM` : `${fullTitle} — ${byline} | FOEM 포엠`,
+    description: `${snippet}${artist?.roleKo ? `${artist.roleKo.split(" · ")[0]} ${nameKo ?? nameEn}의` : `${nameKo ?? nameEn} 작가의`} 「${name}」${year}.${specs ? ` ${specs}.` : ""} ${work.notForSale ? "FOEM 포엠 소개 작품." : "정품 인증서 포함 원화 구매·문의는 FOEM."}`,
   };
 }
 

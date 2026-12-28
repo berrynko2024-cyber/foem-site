@@ -19,7 +19,7 @@ export const ORGANIZATION = {
   logo: `${SITE}/og-main.png`,
   image: `${SITE}/og-main.png`,
   description:
-    "포엠(FOEM, Field of Emotions)은 한국 컨템포러리 작가들의 회화·사진·조각·유리 작품을 소개하고 판매하는 서울 강남의 아트 갤러리입니다. FOEM is a Seoul-based contemporary art gallery presenting Korean artists at international art fairs.",
+    "포엠(FOEM, Field of Emotions)은 한국 동시대 작가를 세계에 소개하는 서울의 컨템포러리 아트 갤러리입니다. 회화, 사진, 조각, 공예를 아우르며 해외 아트페어, 온라인 플랫폼, 4K 아티스트 필름으로 작가의 작업을 알립니다. FOEM is a contemporary art gallery in Seoul, presenting Korean artists to an international audience through art fairs abroad, an online platform and 4K artist films.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "논현로69길 8",

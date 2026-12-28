@@ -29,14 +29,14 @@ export default function AboutPage() {
           <Bi
             as="p"
             className="text-xl md:text-2xl font-medium text-[#268042] leading-relaxed max-w-3xl break-keep"
-            ko="포엠(FOEM, Field of Emotions)은 감각과 의미 사이를 탐구하는 작가들과 함께하는 서울의 컨템포러리 아트 갤러리입니다."
-            en="FOEM — Field of Emotions — is a Seoul-based contemporary art gallery dedicated to artists whose work navigates the terrain between sensation and meaning."
+            ko="포엠(FOEM, Field of Emotions)은 한국 동시대 작가를 세계에 소개하는 서울의 컨템포러리 아트 갤러리입니다. 회화와 사진, 조각에서 유리·철·도자·자개를 다루는 공예까지, 재료와 장르의 경계를 넘어 감정을 전하는 작업을 선보입니다."
+            en="FOEM (Field of Emotions) is a contemporary art gallery in Seoul, presenting Korean artists to an international audience. Its program ranges from painting, photography and sculpture to craft in glass, iron, ceramics and mother-of-pearl, bringing together work that carries emotion across materials and genres."
           />
           <Bi
             as="p"
             className="text-base text-[#4A4A4A] leading-relaxed max-w-2xl mt-8 break-keep"
-            ko="예술은 감정을 가장 직접적으로 전하는 언어라는 믿음에서 출발해, 한국과 해외에서 활동하는 회화·사진·조각·유리 작가들을 엄선해 소개합니다. 작업실에서 전시장까지 작가와 긴밀히 협업하며, 작품을 전 세계 컬렉터와 기관에 연결합니다."
-            en="Founded with a belief that art is a direct transmission of feeling, FOEM represents a carefully selected group of painters, photographers, and multidisciplinary artists working across Korea and beyond. We collaborate closely with our artists from studio to exhibition, connecting their work with collectors and institutions worldwide."
+            ko="포엠은 해외 아트페어에 작가와 함께 나가 세계 각국의 컬렉터, 기관과 만납니다. 온라인 플랫폼에서는 작품과 전시를 상시 소개하고, 4K 아티스트 필름으로 작업실과 제작 과정을 기록합니다. 작품 한 점을 넘어 작가의 세계를 오래 알리는 것이 포엠의 일입니다."
+            en="FOEM takes its artists to art fairs abroad, where their work meets collectors and institutions. Its online platform presents works and exhibitions year-round, and its 4K artist films document the studio and the making of each work. Beyond the single artwork, FOEM is committed to building lasting recognition for its artists."
           />
         </div>
 
