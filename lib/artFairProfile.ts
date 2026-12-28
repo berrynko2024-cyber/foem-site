@@ -77,10 +77,10 @@ export const ART_FAIR_PROFILE: Record<string, ArtFairProfile> = {
         caption: { ko: "베티문의 사진과 이영재의 유리 작품을 보는 관람객", en: "Visitors viewing photographs by Betty Moon and glass works by Young Jae Lee" },
       },
       {
-        src: "/art-fairs/positions-berlin-2026/visitor-uiyeong-park.webp",
-        width: 1200,
-        height: 1600,
-        caption: { ko: "박의영의 「The Wall and The Wait」 연작을 보는 관람객", en: "A visitor viewing The Wall and The Wait series by Uiyeong Park" },
+        src: "/art-fairs/positions-berlin-2026/visitors-byeong-gwan-seo-sculpture.webp",
+        width: 1110,
+        height: 1480,
+        caption: { ko: "서병관의 철 조각 「선악과」 앞에서 작품 설명을 듣는 관람객", en: "A visitor hearing about the work beside The Forbidden Fruit, iron sculptures by Byeong Gwan Seo" },
       },
     ],
     more: [
