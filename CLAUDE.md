@@ -274,7 +274,8 @@ cd /Users/ko/Projects/foem-site && npm run dev
 
 ### 블로그·인스타 초안 메일 (2026-12-28 정리)
 - 흐름: Vercel 크론(`vercel.json`) → Claude API가 글 작성 → Resend가 `onboarding@resend.dev`로 관리자 메일 발송
-  - 블로그: `app/api/blog-draft` 매주 월 09시(KST), 4주 순환(포엠 소개 → 작가 → 작품 → 컨설팅)
+  - 블로그: `app/api/blog-draft` 매주 월 09시(KST), 4주 순환(포엠 소개 → 작가 → 작품 → 컨설팅). **2027-01-04~03-15는 `FOCUS_PLAN`에 정한 순서**
+  - 홍보 우선순위(사용자 결정 2026-12-28): FOEM → 포지션스 베를린 2026 → 아트 카를스루에 2027, 작가는 이영재 → 서병관 → 베티문 → 정재은 → 임영수 → 나머지
   - 인스타: `app/api/instagram-draft` 매일 08시(KST)
 - 비용: **Anthropic 콘솔 크레딧**(`ANTHROPIC_API_KEY`는 Vercel 환경변수에만 있음, `.env.local`엔 없음). Vercel 크론·Resend는 무료
 - 블로그 형식(`WRITING_RULES`): 네이버 "foem" 검색 상단 글(룩인사이드 갤러리 보도자료형)을 참고 — 제목 "FOEM + 작가 이름…", ■ 정보 블록, "이름+재료+작업" 소개 줄, `[사진: …]` 자리 6곳+, 기사체 800~1,200자, 개요 표, 끝에 "네이버 태그:" 5~10개. 이모지·해시태그 20개·이웃추가 유도·가격 금지

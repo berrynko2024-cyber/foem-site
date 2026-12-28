@@ -4,6 +4,7 @@ import { Resend } from "resend";
 import { artists, artworks } from "@/lib/mockData";
 import { artworkPath } from "@/lib/artworkPath";
 import { ARTIST_SEO } from "@/lib/seo";
+import { ART_FAIR_PROFILE } from "@/lib/artFairProfile";
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -14,6 +15,32 @@ const CRON_SECRET = process.env.CRON_SECRET;
 // 4주 사이클 주제
 const TOPICS = ["foem", "artist", "artwork", "consulting"] as const;
 const START_WEEK = 21; // 2026년 21번째 주부터 시작
+const TOPIC_NAMES = { foem: "FOEM 소개", artist: "작가 소개", artwork: "작품 소개", consulting: "아트 컨설팅 팁", fair: "아트 카를스루에" } as const;
+
+type Slot = { topic: keyof typeof TOPIC_NAMES; title?: string; artist?: string; work?: string; note?: string };
+
+/**
+ * 2027년 초 집중 순서 (사용자 결정 2026-12-28): FOEM·포지션스 베를린·아트 카를스루에를 먼저 알리고,
+ * 작가는 이영재 → 서병관 → 베티문 → 정재은 → 임영수, 그다음 나머지. 키는 getWeekNumber() 값.
+ * 여기 없는 주는 원래대로 4주 순환. 네이버 발행 계획 문서와 짝이 맞으므로 순서를 바꾸면 함께 고칠 것.
+ */
+const FOCUS_PLAN: Record<number, Slot> = {
+  54: { topic: "foem", title: "FOEM 2027 작가 8인 — 사진·조각·회화·유리·옻칠·도자" }, // 1/4
+  55: { topic: "artwork", work: "w47" }, // 1/11 이영재
+  56: { topic: "fair", title: "FOEM, 2027 아트 카를스루에 참가 준비 — 서울에서 독일로", note: "2026년 9월 포지션스 베를린 참가 경험에서 카를스루에로 이어지는 흐름으로 쓴다." }, // 1/18
+  57: { topic: "artwork", work: "w75" }, // 1/25 서병관
+  58: { topic: "artwork", work: "w83" }, // 2/1 베티문
+  59: { topic: "artwork", work: "w53" }, // 2/8 정재은
+  60: { topic: "fair", title: "FOEM, 이번 주 아트 카를스루에 2027 개막 — 1홀 A05a", note: "이번 주 목요일 개막을 알리는 안내 글. 아직 열리지 않았으므로 현장 반응이나 성과는 쓰지 않는다." }, // 2/15
+  61: { topic: "artwork", work: "w231" }, // 2/22 임영수
+  62: { topic: "artist", artist: "junghoon-jung" }, // 3/1
+  63: { topic: "artist", artist: "hoe-yoon-choung" }, // 3/8
+  64: { topic: "artist", artist: "se-hyun-yim" }, // 3/15
+};
+
+function getSlot(week: number): Slot {
+  return FOCUS_PLAN[week] ?? { topic: TOPICS[(week - START_WEEK + 4) % 4] };
+}
 
 // 해가 바뀌어도 이어지는 주차. 2026-12-28(월)이 53주차이고 매주 월요일에 1씩 늘어난다.
 // (연초에 1로 돌아가면 주제 순번이 음수가 되어 메일 제목이 undefined로 나가고 "FOEM 소개"만 반복된다)
@@ -30,20 +57,19 @@ FOEM 브랜드 스토리 (모든 포스팅에 맥락으로 활용):
 그 한계를 넘어서기 위해 FOEM을 시작했다.
 
 [무엇을 하는가]
-FOEM(Field of Emotions, 감정의 장)은 독립 작가들의 원화를 소개하고 판매하는 큐레이션 플랫폼이다.
+FOEM(Field of Emotions, 감정의 장, 포엠)은 한국 동시대 작가를 세계에 소개하는 서울 강남의 컨템포러리 아트 갤러리다. 해외 아트페어, 온라인 플랫폼, 4K 아티스트 필름으로 작가를 알린다. (온라인 플랫폼이 아니라 갤러리로 먼저 소개할 것)
 루이지애나 채널(Louisiana Channel)처럼 '살아있는 예술 아카이브'를 지향한다.
 작품을 장르가 아닌 감정으로 경험하게 한다.
 
 [궁극적인 목표]
 국내 작가들의 해외 진출 발판을 만드는 것.
-해외 아트페어 참가를 통해 한국 작가를 세계에 알린다. 실제 참가 이력: AQUA Art Miami 2025, 서울아트쇼 2025, ARTANKARA 2026, BANK Art Fair 2026, Affordable Art Fair Hong Kong 2026, Positions Berlin 2026에 참가했고, 2027년 2월 독일 art KARLSRUHE에 참가할 예정이다. (이 목록에 없는 아트페어는 참가했다고 쓰지 말 것)
+해외 아트페어 참가를 통해 한국 작가를 세계에 알린다. 실제 참가 이력: AQUA Art Miami 2025, 서울아트쇼 2025, ARTANKARA 2026, BANK Art Fair 2026, Affordable Art Fair Hong Kong 2026, Positions Berlin 2026에 참가했고, 2027년 2월 독일 아트 카를스루에(art KARLSRUHE)에 참가할 예정이다. 한글 표기는 항상 "아트 카를스루에", "포지션스 베를린". (이 목록에 없는 아트페어는 참가했다고 쓰지 말 것)
 
 [2027 소속 작가 8인]
 베티문(사진), 서병관(철 조각), 정재은(회화), 이영재(유리), 정정훈(블로잉 유리), 정회윤(옻칠·자개 회화), 임영수(혼합 재료 회화), 임세현(도자 회화)
 
 [가격 안내]
 사이트에는 작품 가격을 표시하지 않는다. 가격은 작품 페이지의 '구매 문의'로 안내한다. 글에 구체적인 금액을 쓰지 말 것.
-오프라인의 한계를 온라인으로 극복하고, 온라인의 깊이를 오프라인으로 완성한다.
 
 [브랜드 철학]
 "이곳은 단순한 갤러리가 아니라, 예술이 만들어내는 감정의 장이다."
@@ -71,8 +97,8 @@ function artistLine(slug: string, fallbackName: string) {
   return seo ? `${seo.nameKo}(${seo.nameEn}), ${seo.roleKo ?? ""} — ${seo.description}` : fallbackName;
 }
 
-function buildPrompt(topicIndex: number): string {
-  const topic = TOPICS[topicIndex % 4];
+function buildPrompt(slot: Slot): string {
+  const { topic } = slot;
   const head = `
 당신은 FOEM(Field of Emotions, 포엠) 갤러리의 홍보 담당자입니다.
 아래 정보를 바탕으로 네이버 블로그에 올릴 글을 한국어로 작성해주세요.
@@ -81,9 +107,27 @@ ${FOEM_STORY}
 ${WRITING_RULES}
 `;
 
+  if (topic === "fair") {
+    return `${head}
+글 주제: "${slot.title}"
+
+확인된 정보 (이 안의 사실만 쓸 것):
+${ART_FAIR_PROFILE["art-karlsruhe-2027"].about.map((p) => p.ko).join("\n")}
+${ART_FAIR_PROFILE["positions-berlin-2026"].about.map((p) => p.ko).join("\n")}
+
+${slot.note ?? ""}
+참여 작가는 확정 전이므로 이름을 쓰지 말고 "확정되는 대로 알린다"고만 쓴다. 짧은 소개 줄에는 작가 대신 기간·장소·부스를 한 줄씩 쓴다.
+맨 위 정보 블록 예: ■ 행사 / ■ 기간 / ■ 장소 / ■ 포엠 부스.
+마지막 개요 표 예: 행사 | 기간 | 장소 | 부스 | 문의.
+사진 자리는 아트 카를스루에 배너, 포지션스 베를린 포엠 부스와 관람객 위주로.
+링크: https://www.foem.co.kr/art-fair/art-karlsruhe-2027
+`;
+  }
+
   if (topic === "artist") {
     const activeArtists = artists.filter((a) => a.artworkCount > 0);
-    const artist = activeArtists[Math.floor(getWeekNumber() / 4) % activeArtists.length];
+    const artist =
+      activeArtists.find((a) => a.slug === slot.artist) ?? activeArtists[Math.floor(getWeekNumber() / 4) % activeArtists.length];
     const koName = ARTIST_SEO[artist.slug]?.nameKo ?? artist.name_ko?.split(" ")[0] ?? artist.name;
     const works = artworks.filter((w) => w.artistId === artist.id).slice(0, 6).map((w) => `${w.title}${w.year ? ` (${w.year})` : ""}${w.medium ? `, ${w.medium}` : ""}`);
     return `${head}
@@ -104,7 +148,7 @@ ${WRITING_RULES}
     const activeWorks = artworks.filter(
       (a) => !a.isSold && !a.notForSale && a.images[0]?.startsWith("/artworks/")
     );
-    const work = activeWorks[getWeekNumber() % activeWorks.length];
+    const work = artworks.find((w) => w.id === slot.work) ?? activeWorks[getWeekNumber() % activeWorks.length];
     const artist = artists.find((a) => a.id === work.artistId);
     const koName = (artist && ARTIST_SEO[artist.slug]?.nameKo) ?? artist?.name_ko?.split(" ")[0] ?? work.artistName;
     return `${head}
@@ -149,10 +193,10 @@ ${WRITING_RULES}
   // foem
   const foemTopics = [
     "FOEM 2027 작가 8인 — 사진·조각·회화·유리·옻칠·도자",
-    "FOEM이 해외 아트페어에 나가는 이유 — 마이애미에서 베를린, 그리고 칼스루에까지",
-    "FOEM, 한국 작가들의 원화를 온라인으로 소개하는 갤러리",
+    "FOEM이 해외 아트페어에 나가는 이유 — 마이애미에서 베를린, 그리고 카를스루에까지",
+    "FOEM, 한국 동시대 작가를 세계에 소개하는 서울의 갤러리",
   ];
-  const chosenFoemTopic = foemTopics[getWeekNumber() % foemTopics.length];
+  const chosenFoemTopic = slot.title ?? foemTopics[getWeekNumber() % foemTopics.length];
   return `${head}
 글 주제: "${chosenFoemTopic}"
 
@@ -171,9 +215,8 @@ export async function GET(request: Request) {
   }
 
   const weekNumber = getWeekNumber();
-  const topicIndex = (weekNumber - START_WEEK + 4) % 4;
-  const topicNames = ["FOEM 소개", "작가 소개", "작품 소개", "아트 컨설팅 팁"];
-  const topicName = topicNames[topicIndex];
+  const slot = getSlot(weekNumber);
+  const topicName = TOPIC_NAMES[slot.topic];
 
   try {
     const message = await anthropic.messages.create({
@@ -182,7 +225,7 @@ export async function GET(request: Request) {
       messages: [
         {
           role: "user",
-          content: buildPrompt(topicIndex),
+          content: buildPrompt(slot),
         },
       ],
     });

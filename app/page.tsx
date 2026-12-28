@@ -124,7 +124,14 @@ export default async function HomePage() {
               ko={`${day(fair.startDate, "ko-KR")} – ${day(fair.endDate, "ko-KR")}`}
               en={`${day(fair.startDate, "en-US")} – ${day(fair.endDate, "en-US")}`}
             />
-            <Link href={artFairPath(fair)} className={`${linkClass} mt-8`}><Bi ko="아트페어 보기" en="View the fair" /></Link>
+            <p className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+              <Link href={artFairPath(fair)} className={linkClass}><Bi ko="아트페어 보기" en="View the fair" /></Link>
+              {fair.slug !== "positions-berlin-2026" && (
+                <Link href="/art-fair/positions-berlin-2026" className={linkClass}>
+                  <Bi ko="지난 참가: 포지션스 베를린 2026" en="Previous fair: POSITIONS Berlin 2026" />
+                </Link>
+              )}
+            </p>
           </div>
         </section>
       )}
