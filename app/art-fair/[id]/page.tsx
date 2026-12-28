@@ -211,7 +211,7 @@ export default async function ArtFairDetailPage({ params }: Props) {
 
           {/* Right: Description */}
           <div className="lg:col-span-2">
-            {fair.description && (
+            {fair.description && !profile && (
               <>
                 <p className="text-[10px] tracking-[0.25em] uppercase text-[#9A9A9A] mb-5">About</p>
                 <p className="text-[1.05rem] text-[#3A3A3A] leading-[1.85]">
@@ -236,6 +236,9 @@ export default async function ArtFairDetailPage({ params }: Props) {
                       <Bi ko="인스타그램 소식" en="Instagram announcement" />
                     </a>
                   )}
+                  {profile.more?.map((m) => (
+                    <a key={m.url} href={m.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4"><Bi {...m.label} /></a>
+                  ))}
                   {profile.officialUrl && (
                     <a href={profile.officialUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                       <Bi ko={`${fair.name} 공식 사이트`} en={`${fair.name} official site`} />

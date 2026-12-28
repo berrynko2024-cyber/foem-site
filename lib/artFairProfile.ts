@@ -10,6 +10,8 @@ export type ArtFairProfile = {
   about: Text[];
   /** 현지 언어 소개 (KR/EN 버튼과 상관없이 표시) */
   local?: { lang: string; text: string };
+  /** 참가 기록을 확인할 수 있는 다른 공식 페이지 */
+  more?: { label: Text; url: string }[];
   officialUrl?: string;
   /** 주최 측 참가 갤러리 목록의 FOEM 페이지 */
   listingUrl?: string;
@@ -17,6 +19,34 @@ export type ArtFairProfile = {
 };
 
 export const ART_FAIR_PROFILE: Record<string, ArtFairProfile> = {
+  "positions-berlin-2026": {
+    title: "POSITIONS Berlin Art Fair 2026 포지션스 베를린 — FOEM Gallery Seoul",
+    description:
+      "서울의 갤러리 포엠(FOEM)이 2026년 9월 10~13일 독일 포지션스 베를린 아트페어에 참가했습니다. FOEM, a contemporary art gallery from Seoul, at POSITIONS Berlin Art Fair 2026, booth A31.",
+    about: [
+      {
+        ko: "서울의 컨템포러리 아트 갤러리 포엠(FOEM)은 2026년 9월 10일부터 13일까지 독일 베를린에서 열린 포지션스 베를린 아트페어(POSITIONS Berlin Art Fair)에 참가했습니다. 포지션스 베를린은 베를린 아트 위크의 공식 파트너 아트페어로, 템펠호프 공항 격납고(Hangar 5–6)에서 열렸습니다.",
+        en: "FOEM, a contemporary art gallery from Seoul, took part in POSITIONS Berlin Art Fair 2026 in Berlin, Germany, from September 10 to 13, 2026. POSITIONS is the official partner fair of Berlin Art Week and was held in Hangars 5–6 of Tempelhof Airport.",
+      },
+      {
+        ko: "포엠은 A31 부스에서 베티문, 박의영, 하린, 박성은, 이영재, 서병관, 임하정 등 한국 동시대 작가 7인의 사진, 회화, 유리, 조각을 선보였습니다. 포엠은 2027년 2월 아트 카를스루에(art KARLSRUHE)로 다시 독일을 찾습니다.",
+        en: "At booth A31, FOEM presented photography, painting, glass and sculpture by seven Korean contemporary artists: Betty Moon, Uiyeong Park, Harin J, Sung Eun Park, Young Jae Lee, Byeong Gwan Seo and Ha Jeong Lim. FOEM returns to Germany for art KARLSRUHE in February 2027.",
+      },
+    ],
+    local: {
+      lang: "de",
+      text: "Die Galerie FOEM aus Seoul war auf der POSITIONS Berlin Art Fair 2026 vertreten: 10. bis 13. September 2026, Flughafen Tempelhof, Hangar 5–6, Stand A31. Gezeigt wurden Fotografie, Malerei, Glas und Skulptur von sieben Künstlerinnen und Künstlern aus Korea.",
+    },
+    officialUrl: "https://positions.de",
+    listingUrl: "https://positions.de/aussteller-194/gallery-543.html",
+    instagramUrl: "https://www.instagram.com/p/DdRcbLgvzG4/",
+    more: [
+      {
+        label: { ko: "베를린 아트 위크 참가 갤러리", en: "Berlin Art Week gallery list" },
+        url: "https://berlinartweek.de/en/venue/positions-berlin-art-fair/",
+      },
+    ],
+  },
   "art-karlsruhe-2027": {
     title: "art KARLSRUHE 2027 아트 카를스루에 — FOEM Gallery Seoul 포엠",
     description:
