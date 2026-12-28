@@ -47,6 +47,13 @@
 
 - **2027 리뉴얼 공개 (2026-12-23 배포)** — 전/후 비교는 `docs/renewal-2027.md`. 새 메인 = `app/page.tsx`, 초록 푸터, 작가 8명, 라인업 블러 꺼짐(`ARTIST_LINEUP_PREPARING=false`). 정정훈(a10, junghoon-jung, 작품 w201~w210)·정회윤(a11, hoe-yoon-choung, 작품 w211~w220, 영상 없음)·임영수(a12, young-soo-lim, 작품 w221~w231, 영상 없음, 가격 비공개)·임세현(a13, se-hyun-yim, 작품 w232~w241, 가격 비공개)은 2026-12-23 DB에 등록함 (mockData에도 있음, DB `artworks.not_for_sale` 컬럼 추가함). 정정훈은 가격 표시 안 함(`priceDisplay: "비공개"` = DB `price_display` → 가격 자리를 비움, 문의 양식은 유지). 메인·`/shop` 목록·작가 페이지는 모든 작품 가격 숨김(판매 완료만 표시)·가격 필터 없음, 정회윤만 샵에서 제외(`lib/shopWorks.ts`). 정회윤은 **미판매**(`notForSale: true` → 가격·문의·장바구니 숨김, DB 등록 때 `not_for_sale` 컬럼 추가. `/shop` 목록에서는 자동 제외)
 
+- **2026-12-28 작업 (이 세션)**:
+  - ✅ SEO 커밋(구조화 데이터·`/llms.txt`·About FAQ·페이지별 한글 메타)을 리뉴얼 위에 다시 얹어 배포. 메인 제목 "FOEM 포엠 | 컨템포러리 아트 갤러리 · 2027 작가 8인", FAQ·llms.txt 작가 8인 기준. 가격 비공개·미판매 작품은 JSON-LD `VisualArtwork`(offer 없음)
+  - ✅ 블로그·인스타 초안 프롬프트를 작가 8인·실제 아트페어 이력·가격 금지로 수정, 블로그 초안은 **보도자료 형식**으로 변경 (아래 "블로그·인스타 초안 메일")
+  - 사용자 할 일: Search Console 사이트맵 제출 상태 "성공" 확인 + 메인·/artists·/about·새 작가 4명 페이지 색인 요청
+  - 남은 것: 작품 상세 페이지 가격·장바구니 노출 여부 결정, 블로그 시험 메일 발송 여부(사용자 답 대기)
+  - 로컬 브랜치: 배포 기준은 `origin/main`. 옛 `seo-geo`(984d8b2)·`renewal-2027`·`seo-2027`은 이미 main에 들어감 → 새 작업은 origin/main에서 시작
+
 ## 네비게이션 구조 (2026.05 기준)
 좌측: Home / Video / Artists / Art Fair / Exhibitions / Consulting / Shop / Insights / About / Join (항목을 더 늘리면 1280px에서 넘칠 수 있음)
 우측: Email / Instagram / Cart
@@ -264,6 +271,15 @@ cd /Users/ko/Projects/foem-site && npm run dev
 - 메인 맨 아래 Insights 영역에 최신 글 6편이 직접 연결됨 → 중요한 페이지는 메인에서 한 번에 닿게 유지
 - 네이버 블로그 원고와 같은 문장 금지(중복), 가격 금지, 출처는 `sources`에
 - 다음 후보: 한지 사진(베티문), 옻칠·자개 목태칠기(정회윤), 도자 회화(임세현), 철 조각(서병관), 거실에 100호(컨설팅), 해외 아트페어의 한국 갤러리(영문)
+
+### 블로그·인스타 초안 메일 (2026-12-28 정리)
+- 흐름: Vercel 크론(`vercel.json`) → Claude API가 글 작성 → Resend가 `onboarding@resend.dev`로 관리자 메일 발송
+  - 블로그: `app/api/blog-draft` 매주 월 09시(KST), 4주 순환(포엠 소개 → 작가 → 작품 → 컨설팅)
+  - 인스타: `app/api/instagram-draft` 매일 08시(KST)
+- 비용: **Anthropic 콘솔 크레딧**(`ANTHROPIC_API_KEY`는 Vercel 환경변수에만 있음, `.env.local`엔 없음). Vercel 크론·Resend는 무료
+- 블로그 형식(`WRITING_RULES`): 네이버 "foem" 검색 상단 글(룩인사이드 갤러리 보도자료형)을 참고 — 제목 "FOEM + 작가 이름…", ■ 정보 블록, "이름+재료+작업" 소개 줄, `[사진: …]` 자리 6곳+, 기사체 800~1,200자, 개요 표, 끝에 "네이버 태그:" 5~10개. 이모지·해시태그 20개·이웃추가 유도·가격 금지
+- 작가 라인업이 바뀌면 두 프롬프트의 작가 목록도 수정. 판매 안 하는 작품(`notForSale`)은 블로그 작품 글에서 제외
+- 참고할 잘되는 글을 받으면 구조를 분석해 `WRITING_RULES`에 반영 (네이버 블로그는 외부 읽기 막힘 → 스크린샷으로 받기)
 
 ### SEO·GEO (2026-12-21)
 - 구조화 데이터 공용 코드: `lib/structuredData.ts` (갤러리 정보·작가 @id·이동 경로·영상). 주소·운영시간은 About 페이지와 항상 같게 유지
