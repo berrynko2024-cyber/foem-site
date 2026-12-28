@@ -98,8 +98,8 @@ export const ARTIST_PROFILE: Record<string, ArtistProfile> = {
     method: {
       titleKo: "유리 캐스팅과 퓨징",
       titleEn: "Glass Casting and Fusing",
-      ko: "유리 캐스팅은 틀 안의 유리를 가마에서 녹인 뒤 천천히 식혀 형태를 얻는 기법입니다. 유리작가 이영재의 「새벽」, 「Dream」, 「afternoon」이 이 방식으로 만들어졌습니다. 유리 퓨징은 색유리 조각을 겹쳐 놓고 가마의 열로 하나로 붙이는 기법으로, 「도시풍경」에 쓰였습니다. 캐스팅은 덩어리 안에 빛을 머금고, 퓨징은 얇은 색의 겹으로 빛을 통과시킵니다.",
-      en: "In glass casting, glass is melted inside a mold in the kiln and cooled slowly until it holds its form. Young Jae Lee’s Dawn, Dream and afternoon are made this way. In fusing, pieces of colored glass are layered and joined by the heat of the kiln, the method used for City Landscape. Casting holds light within a solid body; fusing lets it pass through thin layers of color.",
+      ko: "유리 공예가 이영재는 유리 공예의 여러 기법 가운데 캐스팅과 퓨징을 씁니다. 유리 캐스팅은 틀 안의 유리를 가마에서 녹인 뒤 천천히 식혀 형태를 얻는 기법입니다. 「새벽」, 「Dream」, 「afternoon」이 이 방식으로 만들어졌습니다. 유리 퓨징은 색유리 조각을 겹쳐 놓고 가마의 열로 하나로 붙이는 기법으로, 「도시풍경」에 쓰였습니다. 캐스팅은 덩어리 안에 빛을 머금고, 퓨징은 얇은 색의 겹으로 빛을 통과시킵니다.",
+      en: "Among the techniques of glass craft, Young Jae Lee works in casting and fusing. In glass casting, glass is melted inside a mold in the kiln and cooled slowly until it holds its form. Dawn, Dream and afternoon are made this way. In fusing, pieces of colored glass are layered and joined by the heat of the kiln, the method used for City Landscape. Casting holds light within a solid body; fusing lets it pass through thin layers of color.",
     },
   },
   "jae-eun-jeong": {
