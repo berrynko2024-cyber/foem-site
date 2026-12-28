@@ -11,6 +11,7 @@ import { artFairs as mockArtFairs, artists as mockArtists, artworks as mockArtwo
 import { supabase, mapDbArtFairToArtFair, mapDbArtistToArtist, mapDbArtworkToArtwork } from "@/lib/supabase";
 import { artistLabelKo, buildSeoMetadata, HOME_SEO } from "@/lib/seo";
 import { byArtistId } from "@/lib/artistOrder";
+import { INSIGHTS, insightPath } from "@/lib/insights";
 import { formatWorkCount, withLiveWorkCounts } from "@/lib/workCounts";
 
 // 2027 리뉴얼 메인 (2026-12-23 공개). 이전 메인은 git 커밋 aec0a2c의 app/page.tsx
@@ -73,6 +74,9 @@ export default async function HomePage() {
   const fair = pickHighlightFair(dbFairs?.length ? dbFairs.map(mapDbArtFairToArtFair) : mockArtFairs);
   const day = (d: string, locale: string) =>
     new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d));
+
+  // 글이 메인에서 한 번에 열리도록 최신 글은 크게, 그다음 글들은 제목으로 직접 연결한다 (목록만 거치면 두 단계가 됨)
+  const [latest, ...older] = INSIGHTS.slice(0, 6);
 
   return (
     <div className="bg-[#F6F4EB]">
@@ -181,6 +185,33 @@ export default async function HomePage() {
           <Link href="/shop" className={linkClass}><Bi ko="작품 모두 보기" en="Shop all works" /></Link>
         </div>
         <WorksGrid items={works} />
+      </section>
+
+      <section className="border-t border-[#d4e8da] px-5 md:px-8 py-20 md:py-28">
+        <div className="flex items-end justify-between mb-12">
+          <h2 className="text-3xl md:text-4xl text-[#268042]" style={{ fontFamily: "var(--font-playfair)" }}>Insights</h2>
+          <Link href="/insights" className={linkClass}><Bi ko="글 모두 보기" en="All insights" /></Link>
+        </div>
+        <div className="grid md:grid-cols-2 gap-x-px gap-y-8 items-center">
+          <Link href={insightPath(latest)} tabIndex={-1} aria-hidden="true" className="block hover:opacity-90 transition-opacity duration-200">
+            <Image src={latest.cover.src} alt={latest.cover.alt.ko} width={latest.cover.width} height={latest.cover.height} unoptimized className="w-full h-auto" />
+          </Link>
+          <div className="md:pl-8 max-w-xl break-keep">
+            <h3 className="text-2xl md:text-4xl font-semibold leading-snug text-[#268042]" style={{ fontFamily: "var(--font-body)" }}>
+              <Link href={insightPath(latest)} className="hover:opacity-70 transition-opacity duration-200"><Bi {...latest.title} /></Link>
+            </h3>
+            <Bi as="p" className="mt-4 text-base text-[#4A4A4A] leading-relaxed" {...latest.lead} />
+            {older.length > 0 && (
+              <ul className="mt-10 border-t border-[#d4e8da]">
+                {older.map((x) => (
+                  <li key={x.slug} className="border-b border-[#d4e8da]">
+                    <Link href={insightPath(x)} className="block py-4 text-base text-[#268042] hover:opacity-70 transition-opacity duration-200"><Bi {...x.title} /></Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
       </section>
     </div>
   );
