@@ -10,7 +10,7 @@ import { artworkPath } from "@/lib/artworkPath";
 import Bi from "@/components/Bi";
 import Price from "@/components/Price";
 import { bilingual } from "@/lib/translations";
-import { buildSeoMetadata } from "@/lib/seo";
+import { ARTIST_SEO, buildSeoMetadata } from "@/lib/seo";
 import { ART_FAIR_PROFILE } from "@/lib/artFairProfile";
 import { SITE, ORG_REF, artFairSummaryKo, jsonLdString } from "@/lib/structuredData";
 
@@ -204,7 +204,15 @@ export default async function ArtFairDetailPage({ params }: Props) {
               )}
               <div>
                 <p className="text-[10px] tracking-[0.12em] uppercase text-[#9A9A9A] mb-1">Artists</p>
-                <p className="text-[#1A1A1A]">{fair.artists.length > 0 ? fair.artists.join(", ") : <Bi ko="추후 공개" en="To be announced" />}</p>
+                <p className="text-[#1A1A1A]">{fair.artists.length > 0 ? fair.artists.map((name, i) => {
+                  const entry = Object.entries(ARTIST_SEO).find(([, a]) => a.nameEn === name);
+                  return (
+                    <span key={name}>
+                      {i > 0 && ", "}
+                      {entry ? <Link href={`/artists/${entry[0]}`} className="text-[#268042] underline underline-offset-4">{name} {entry[1].nameKo}</Link> : name}
+                    </span>
+                  );
+                }) : <Bi ko="추후 공개" en="To be announced" />}</p>
               </div>
             </div>
           </div>

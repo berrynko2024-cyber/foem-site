@@ -6,7 +6,7 @@ import Image from "next/image";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import { formatWorkCount, type ArtistWithCounts } from "@/lib/workCounts";
 import Bi from "@/components/Bi";
-import { ARTIST_SEO } from "@/lib/seo";
+import { artistLabelKo } from "@/lib/seo";
 import { ARTIST_PROFILE } from "@/lib/artistProfile";
 
 const MEDIUM_TABS = [
@@ -74,8 +74,8 @@ export default function ArtistsGrid({ artists }: { artists: ArtistWithCounts[] }
                 style={{ fontFamily: "var(--font-playfair)" }}
               >
                 {artist.name}
-                {ARTIST_SEO[artist.slug] && (
-                  <span lang="ko" className="ml-2 text-sm text-[#4A4A4A]" style={{ fontFamily: "var(--font-body)" }}>{ARTIST_SEO[artist.slug].nameKo}</span>
+                {artistLabelKo(artist.slug) && (
+                  <span lang="ko" className="ml-2 text-sm text-[#4A4A4A]" style={{ fontFamily: "var(--font-body)" }}>{artistLabelKo(artist.slug)}</span>
                 )}
               </h2>
               <p className="text-sm text-[#4A4A4A] leading-relaxed line-clamp-2 mb-3">

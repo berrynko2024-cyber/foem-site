@@ -8,7 +8,7 @@ import ArtworkImageGallery from "@/components/ArtworkImageGallery";
 import ArtworkChat from "@/components/ArtworkChat";
 import { supabase, mapDbArtworkToArtwork } from "@/lib/supabase";
 import { getBlurDataUrl } from "@/lib/blurUrl";
-import { ARTIST_SEO, artworkSeo, buildSeoMetadata } from "@/lib/seo";
+import { artistLabelKo, artworkSeo, buildSeoMetadata } from "@/lib/seo";
 import { seriesNote } from "@/lib/artistProfile";
 import { artworkPath } from "@/lib/artworkPath";
 import Bi from "@/components/Bi";
@@ -87,7 +87,7 @@ export default async function ArtworkPage({
   // 가격이 없는 작품(미판매·가격 비공개·"문의")은 상품(Product)이 아니라 미술 작품으로만 표시
   const hasOffer = !work.notForSale && !priceHidden && work.price > 0;
   const artistSlug = artists.find((a) => a.id === work.artistId)?.slug;
-  const nameKo = artistSlug ? ARTIST_SEO[artistSlug]?.nameKo : undefined;
+  const nameKo = artistLabelKo(artistSlug);
   const note = seriesNote(work);
   const workUrl = `${SITE}${artworkPath(work)}`;
   const jsonLd = {

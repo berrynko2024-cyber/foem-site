@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import Bi from "@/components/Bi";
 import LoopClip from "@/components/LoopClip";
+import { artistLabelKo } from "@/lib/seo";
 
 const textLink =
   "inline-block text-sm font-semibold text-[#268042] border-b border-[#268042] pb-0.5 hover:opacity-60 active:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#268042] transition-opacity duration-200";
@@ -32,7 +33,7 @@ function Pair({
           </h2>
           <Bi as="p" className="mt-4 text-base text-[#4A4A4A] leading-relaxed max-w-md break-keep" ko={ko} en={en} />
           <Link href={`/artists/${slug}`} className={`${textLink} mt-6`}>
-            <Bi ko="작가 보기" en="Meet the artist" />
+            <Bi ko={`${artistLabelKo(slug) ?? "작가"} 보기`} en={`Meet ${name}`} />
           </Link>
         </div>
       </div>

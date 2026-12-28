@@ -12,6 +12,8 @@ export type ArtistProfile = {
   counts: Line;
   exhibitions: (Line & { year: number })[];
   awards: Line[];
+  /** 작업 방식 설명 (선택) */
+  method?: { titleKo: string; titleEn: string; ko: string; en: string };
 };
 
 const BERLIN = { year: 2026, ko: "POSITIONS Berlin Art Fair, 베를린", en: "POSITIONS Berlin Art Fair, Berlin" };
@@ -79,7 +81,7 @@ export const ARTIST_PROFILE: Record<string, ArtistProfile> = {
   },
   "young-jae-lee": {
     introKo:
-      "이영재는 유리 캐스팅을 중심으로 퓨징도 함께 쓰며, 지나가는 빛과 시간이 잠시 머물 자리를 만드는 유리작가입니다. 의미를 먼저 정하지 않고 유리를 만지고 빛을 통과시키며 작업하고, 조금 덜 다듬어 보는 사람의 감각이 들어올 여백을 남깁니다. 대표 연작은 잠시 머무는 집 「새벽」, 돛도 방향타도 없는 배 「Dream」, 물 위에 비친 불빛에서 시작해 퓨징으로 만든 「도시풍경」입니다. 프랑스 유리 전문 교육기관 CERFAV와 릴의 미술학교에서 공부했습니다.",
+      "유리작가 이영재는 유리 캐스팅을 중심으로 퓨징도 함께 쓰며, 지나가는 빛과 시간이 잠시 머물 자리를 만듭니다. 의미를 먼저 정하지 않고 유리를 만지고 빛을 통과시키며 작업하고, 조금 덜 다듬어 보는 사람의 감각이 들어올 여백을 남깁니다. 대표 연작은 잠시 머무는 집 「새벽」, 돛도 방향타도 없는 배 「Dream」, 물 위에 비친 불빛에서 시작해 퓨징으로 만든 「도시풍경」입니다. 프랑스 유리 전문 교육기관 CERFAV와 릴의 미술학교에서 공부했습니다.",
     introEn:
       "Young Jae Lee is a Korean glass artist who works mainly in glass casting, and also in fusing, to make places where passing light and time can rest for a moment. Lee begins without a fixed meaning, touching the glass and letting light through it, and leaves each piece slightly unfinished so the viewer has room to enter. Key series include Dawn, a house to pause in; Dream, a boat with no sail or rudder; and City Landscape, a fused-glass series that began with night lights reflected on water. Lee trained in France at CERFAV, a glass art school, and at the art school in Lille.",
     counts: { ko: "개인전 5회, 단체전 30회 이상", en: "5 solo and over 30 group exhibitions" },
@@ -93,6 +95,12 @@ export const ARTIST_PROFILE: Record<string, ArtistProfile> = {
       { ko: "청주국제공예비엔날레 2회 수상", en: "Awarded twice, Cheongju International Craft Biennale" },
       { en: "Award, Korea Glass Art Competition" },
     ],
+    method: {
+      titleKo: "유리 캐스팅과 퓨징",
+      titleEn: "Glass Casting and Fusing",
+      ko: "유리 캐스팅은 틀 안의 유리를 가마에서 녹인 뒤 천천히 식혀 형태를 얻는 기법입니다. 유리작가 이영재의 「새벽」, 「Dream」, 「afternoon」이 이 방식으로 만들어졌습니다. 유리 퓨징은 색유리 조각을 겹쳐 놓고 가마의 열로 하나로 붙이는 기법으로, 「도시풍경」에 쓰였습니다. 캐스팅은 덩어리 안에 빛을 머금고, 퓨징은 얇은 색의 겹으로 빛을 통과시킵니다.",
+      en: "In glass casting, glass is melted inside a mold in the kiln and cooled slowly until it holds its form. Young Jae Lee’s Dawn, Dream and afternoon are made this way. In fusing, pieces of colored glass are layered and joined by the heat of the kiln, the method used for City Landscape. Casting holds light within a solid body; fusing lets it pass through thin layers of color.",
+    },
   },
   "jae-eun-jeong": {
     introKo:

@@ -267,6 +267,7 @@ cd /Users/ko/Projects/foem-site && npm run dev
 - 새 아트페어 도시는 `CITY_KO`에 한글 지명 추가
 - **작가 소개문·주요 전시·수상 (2026-12-28)**: 베티문·서병관·이영재·정재은은 `lib/artistProfile.ts` 한 곳 (작가 페이지·/artists·JSON-LD·llms.txt 공용, 출처는 작가 CV). 전시·수상이 늘면 여기를 수정. 작품 페이지의 연작 설명도 같은 파일 `seriesNote`
 - 아트페어별 검색 제목·소개문은 `lib/artFairProfile.ts` (현재 art-karlsruhe-2027, positions-berlin-2026 — 있으면 DB description 대신 표시). 부스 Hall 1 A05a는 공식 목록 기준으로 입력함. 참여작가가 확정되면 DB에 입력하고 소개문의 "확정되는 대로" 문장을 고칠 것
+- 작가 페이지로 가는 링크 글자는 `artistLabelKo(slug)`("유리작가 이영재") 사용 — 메인·작가 목록·작품 상세·메인 작가 소개에 적용됨
 - 제목이 같은 작품은 `lib/seo.ts`의 `SAME_TITLE`에 id를 넣어 검색 제목이 겹치지 않게 할 것
 - 서병관 The Forbidden Fruit의 한글 제목은 "선악과"로 통일 (이전 "금단의 열매")
 - 포엠 소개는 "한국 동시대 작가를 세계에 소개하는 서울의 컨템포러리 아트 갤러리"로 통일 — 갤러리로 먼저 보이게 할 것

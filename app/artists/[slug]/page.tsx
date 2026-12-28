@@ -7,7 +7,7 @@ import VideoPlayer from "@/components/VideoPlayer";
 import { supabase, mapDbArtworkToArtwork, mapDbArtistToArtist } from "@/lib/supabase";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import NaturalImage from "@/components/NaturalImage";
-import { buildSeoMetadata, ARTIST_SEO } from "@/lib/seo";
+import { artistLabelKo, buildSeoMetadata, ARTIST_SEO } from "@/lib/seo";
 import { ARTIST_PROFILE } from "@/lib/artistProfile";
 import { formatWorkCount } from "@/lib/workCounts";
 import { artworkPath } from "@/lib/artworkPath";
@@ -165,6 +165,8 @@ export default async function ArtistPage({
   const artistLabel = artist.name_ko ? `${artist.name_ko.split(" ")[0]} ${artist.name}` : artist.name;
   const artistSeo = ARTIST_SEO[slug];
   const profile = ARTIST_PROFILE[slug];
+  const labelKo = artistLabelKo(slug);
+  const [mainRoleKo, ...otherRolesKo] = artistSeo?.roleKo?.split(" · ") ?? [];
   // 큰 제목에 한글 이름을 함께 쓰므로, 그 아래 줄에는 다른 이름(예: 문유경)이 있을 때만 표시
   const otherNames = artistSeo ? artist.name_ko?.split(" ").filter((n) => n !== artistSeo.nameKo).join(" ") : artist.name_ko;
   const jobTitles = [artistSeo?.roleEn, ...(artistSeo?.roleKo?.split(" · ") ?? [])].filter(Boolean) as string[];
@@ -186,7 +188,7 @@ export default async function ArtistPage({
         name: artist.name,
         alternateName: artist.name_ko ? artist.name_ko.split(" ") : undefined,
         description: profile ? `${profile.introKo} ${profile.introEn}` : artistSeo?.description ?? artist.bio,
-        award: profile?.awards.map((a) => a.en),
+        award: profile?.awards.map((a) => a.ko ?? a.en),
         jobTitle: jobTitles.length ? jobTitles : undefined,
         url: `${SITE}/artists/${artist.slug}`,
         image: absoluteUrl(artist.photo),
@@ -240,7 +242,7 @@ export default async function ArtistPage({
           <div className="relative aspect-[4/5] bg-[#e8f0eb] overflow-hidden">
             <Image
               src={artist.photo}
-              alt={artist.name}
+              alt={labelKo ? `${labelKo} ${artist.name}` : artist.name}
               fill
               className="object-cover"
               style={artist.photoFilter ? { filter: artist.photoFilter } : undefined}
@@ -260,7 +262,10 @@ export default async function ArtistPage({
               style={{ fontFamily: "var(--font-playfair)" }}
             >
               {artistSeo && (
-                <span lang="ko" className="block mb-1" style={{ fontFamily: "var(--font-body)" }}>{artistSeo.nameKo}{" "}</span>
+                <span lang="ko" className="block mb-1" style={{ fontFamily: "var(--font-body)" }}>
+                  {mainRoleKo && <span className="mr-2 text-xl md:text-2xl">{mainRoleKo}{" "}</span>}
+                  {artistSeo.nameKo}{" "}
+                </span>
               )}
               {artist.name}
             </h1>
@@ -272,8 +277,9 @@ export default async function ArtistPage({
                 {otherNames}
               </p>
             )}
+            {/* 대표 직함은 큰 제목에 들어가므로 나머지 직함만 */}
             {artistSeo?.roleKo && (
-              <p className="text-xs tracking-wide text-[#9A9A9A] mt-3 mb-8">{artistSeo.roleKo}</p>
+              <p className="text-xs tracking-wide text-[#9A9A9A] mt-3 mb-8">{otherRolesKo.join(" · ")}</p>
             )}
 
             {profile && (
@@ -360,6 +366,15 @@ export default async function ArtistPage({
           </section>
         )}
 
+        {profile?.method && (
+          <section className="border-t border-[#d4e8da] pt-12 mb-20 max-w-3xl">
+            <h2 className="text-2xl font-normal text-[#268042] mb-6" style={{ fontFamily: "var(--font-playfair)" }}>
+              <Bi ko={profile.method.titleKo} en={profile.method.titleEn} />
+            </h2>
+            <Bi as="p" className="text-base text-[#4A4A4A] leading-relaxed break-keep" ko={profile.method.ko} en={profile.method.en} />
+          </section>
+        )}
+
         {/* 3. 작품 그리드 */}
         {works.length === 0 && (
           <div className="mb-20">
@@ -381,7 +396,7 @@ export default async function ArtistPage({
               className="text-2xl font-normal text-[#268042] mb-10"
               style={{ fontFamily: "var(--font-playfair)" }}
             >
-              Works
+              <Bi ko={labelKo ? `${labelKo}의 작품` : "작품"} en={`Works by ${artist.name}`} />
             </h2>
 
             {/* 시리즈 그룹 렌더링 */}
