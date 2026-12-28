@@ -22,7 +22,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "포엠은 어떤 아트페어에 참가했나요?",
-    a: "2025년 AQUA Art Miami와 서울아트쇼, 2026년 앙카라 ARTANKARA, 서울 BANK Art Fair, Affordable Art Fair Hong Kong, 베를린 Positions Berlin Art Fair에 참가했습니다. 2027년 2월에는 독일 art KARLSRUHE에 참가할 예정입니다.",
+    a: "2025년 AQUA Art Miami와 서울아트쇼, 2026년 앙카라 ARTANKARA, 서울 BANK Art Fair, Affordable Art Fair Hong Kong, 베를린 Positions Berlin Art Fair에 참가했습니다. 2027년 2월에는 독일 아트 카를스루에(art KARLSRUHE)에 참가할 예정입니다.",
   },
   {
     q: "공간에 맞는 그림을 추천받을 수 있나요?",

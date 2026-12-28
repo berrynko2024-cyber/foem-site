@@ -11,6 +11,7 @@ import { artworkPath } from "@/lib/artworkPath";
 import { exhibitionPath } from "@/lib/exhibitionPath";
 import { ARTIST_SEO } from "@/lib/seo";
 import { ARTIST_PROFILE } from "@/lib/artistProfile";
+import { ART_FAIR_PROFILE } from "@/lib/artFairProfile";
 import { FAQ } from "@/lib/faq";
 import { byArtistId } from "@/lib/artistOrder";
 import { SITE } from "@/lib/structuredData";
@@ -61,7 +62,7 @@ export async function GET() {
     "",
     "## Art fairs",
     "",
-    ...fairs.map((x) => `- [${x.name}](${SITE}${artFairPath(x)}): ${x.startDate} – ${x.endDate}, ${x.venue}, ${x.location}`),
+    ...fairs.map((x) => `- [${x.name}](${SITE}${artFairPath(x)}): ${x.startDate} – ${x.endDate}, ${x.venue}, ${x.location}${ART_FAIR_PROFILE[x.slug ?? ""] ? `. ${ART_FAIR_PROFILE[x.slug ?? ""].about[0].en}` : ""}`),
     "",
     "## Exhibitions",
     "",

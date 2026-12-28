@@ -11,6 +11,7 @@ import Bi from "@/components/Bi";
 import Price from "@/components/Price";
 import { bilingual } from "@/lib/translations";
 import { buildSeoMetadata } from "@/lib/seo";
+import { ART_FAIR_PROFILE } from "@/lib/artFairProfile";
 import { SITE, ORG_REF, artFairSummaryKo, jsonLdString } from "@/lib/structuredData";
 
 // URL 세그먼트는 slug(positions-berlin-2026) 또는 예전 id(f9) 둘 다 받는다 — id로 오면 slug 주소로 308 이동
@@ -46,9 +47,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const fair = await getArtFair(id);
   if (!fair) return {};
+  const profile = fair.slug ? ART_FAIR_PROFILE[fair.slug] : undefined;
   return buildSeoMetadata({
-    title: `${fair.name} — 아트페어 참가 | FOEM 포엠`,
-    description: [artFairSummaryKo(fair), fair.description].filter(Boolean).join(" ").slice(0, 300),
+    title: profile?.title ?? `${fair.name} — 아트페어 참가 | FOEM 포엠`,
+    description: profile?.description ?? [artFairSummaryKo(fair), fair.description].filter(Boolean).join(" ").slice(0, 300),
     path: artFairPath(fair),
     images: fair.coverImage ? [{ url: fair.coverImage, alt: fair.name }] : undefined,
   });
@@ -85,6 +87,8 @@ export default async function ArtFairDetailPage({ params }: Props) {
   if (!fair) notFound();
   if (fair.slug && id !== fair.slug) permanentRedirect(artFairPath(fair));
 
+  const profile = fair.slug ? ART_FAIR_PROFILE[fair.slug] : undefined;
+
   const artworkIds = fair.artworkIds ?? [];
   let featuredWorks: NonNullable<ReturnType<typeof getArtworkById>>[] = [];
   if (artworkIds.length > 0) {
@@ -111,7 +115,8 @@ export default async function ArtFairDetailPage({ params }: Props) {
     "@type": "ExhibitionEvent",
     name: fair.name,
     url: `${SITE}${artFairPath(fair)}`,
-    description: [artFairSummaryKo(fair), fair.description].filter(Boolean).join(" "),
+    description: [artFairSummaryKo(fair), fair.description, ...(profile?.about.map((p) => p.en) ?? [])].filter(Boolean).join(" "),
+    ...(profile?.officialUrl ? { sameAs: profile.officialUrl } : {}),
     startDate: fair.startDate,
     endDate: fair.endDate,
     image: coverUrl,
@@ -161,6 +166,7 @@ export default async function ArtFairDetailPage({ params }: Props) {
           >
             {fair.name}
           </h1>
+          {profile && <p className="mt-4 text-sm tracking-wide text-white/80">FOEM 포엠 · Contemporary Art Gallery, Seoul</p>}
         </div>
       </div>
 
@@ -214,7 +220,22 @@ export default async function ArtFairDetailPage({ params }: Props) {
               </>
             )}
 
-            {!fair.description && (
+            {profile && (
+              <div className="space-y-5 text-[1.05rem] text-[#3A3A3A] leading-[1.85] break-keep">
+                {profile.about.map((p) => <Bi key={p.en} as="p" {...p} />)}
+                {profile.local && <p lang={profile.local.lang} className="text-base text-[#4A4A4A]">{profile.local.text}</p>}
+                <p className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-[#268042]">
+                  <Link href="/artists" className="underline underline-offset-4"><Bi ko="포엠 작가 보기" en="Artists of FOEM" /></Link>
+                  {profile.officialUrl && (
+                    <a href={profile.officialUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                      <Bi ko={`${fair.name} 공식 사이트`} en={`${fair.name} official site`} />
+                    </a>
+                  )}
+                </p>
+              </div>
+            )}
+
+            {!fair.description && !profile && (
               <p className="text-[1.05rem] text-[#3A3A3A] leading-[1.85]">
                 <Bi
                   ko={`포엠은 ${fair.name}에서 엄선한 작품을 ${fair.status === "past" ? "선보였습니다" : "선보입니다"}.`}

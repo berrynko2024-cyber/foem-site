@@ -36,13 +36,13 @@ export const SHOP_SEO = {
 };
 
 export const ART_FAIR_SEO = {
-  title: "아트페어 — 베를린·홍콩·앙카라·마이애미 | FOEM 포엠",
+  title: "아트페어 — 카를스루에·베를린·홍콩·앙카라 | FOEM 포엠",
   description:
-    "포엠은 Positions Berlin, Affordable Art Fair Hong Kong, ARTANKARA, AQUA Art Miami 등 해외 아트페어에서 한국 컨템포러리 작가들을 소개합니다.",
+    "포엠은 2027년 2월 독일 art KARLSRUHE(아트 카를스루에)에 참가합니다. Positions Berlin, Affordable Art Fair Hong Kong, ARTANKARA, AQUA Art Miami 등 해외 아트페어에서 한국 컨템포러리 작가들을 소개합니다.",
   intro:
-    "포엠(FOEM)은 유럽·아시아·미국의 아트페어에서 한국 컨템포러리 작가들을 소개합니다. 2026년 베를린 Positions Berlin Art Fair, 앙카라 ARTANKARA, 홍콩 Affordable Art Fair, 서울 BANK Art Fair에 참가했고, 2025년에는 마이애미 AQUA Art Miami와 서울아트쇼에 참여했습니다.",
+    "포엠(FOEM)은 유럽·아시아·미국의 아트페어에서 한국 컨템포러리 작가들을 소개합니다. 2026년 베를린 Positions Berlin Art Fair, 앙카라 ARTANKARA, 홍콩 Affordable Art Fair, 서울 BANK Art Fair에 참가했고, 2025년에는 마이애미 AQUA Art Miami와 서울아트쇼에 참여했습니다. 2027년 2월에는 독일 아트 카를스루에(art KARLSRUHE)에 참가합니다.",
   introEn:
-    "FOEM presents contemporary Korean artists at art fairs in Europe, Asia and the United States. In 2026 we took part in Positions Berlin Art Fair, ARTANKARA in Ankara, Affordable Art Fair Hong Kong and BANK Art Fair in Seoul, following AQUA Art Miami and Seoul Art Show in 2025.",
+    "FOEM presents contemporary Korean artists at art fairs in Europe, Asia and the United States. In 2026 we took part in Positions Berlin Art Fair, ARTANKARA in Ankara, Affordable Art Fair Hong Kong and BANK Art Fair in Seoul, following AQUA Art Miami and Seoul Art Show in 2025. In February 2027 we take part in art KARLSRUHE in Germany.",
 };
 
 export const EXHIBITIONS_SEO = {
