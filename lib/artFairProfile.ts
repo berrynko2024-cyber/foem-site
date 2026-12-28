@@ -16,6 +16,11 @@ export type ArtFairProfile = {
   /** 주최 측 참가 갤러리 목록의 FOEM 페이지 */
   listingUrl?: string;
   instagramUrl?: string;
+  /**
+   * 현장 사진. 가로 사진을 앞에, 세로 사진을 뒤에 둘 것 (첫 장은 전체폭).
+   * 웹용 크기(긴 변 1600px, webp)로 줄여 넣는다. 관람객 얼굴이 또렷한 사진과 가격표가 읽히는 사진은 쓰지 않는다.
+   */
+  photos?: { src: string; width: number; height: number; caption: Text }[];
 };
 
 export const ART_FAIR_PROFILE: Record<string, ArtFairProfile> = {
@@ -40,6 +45,44 @@ export const ART_FAIR_PROFILE: Record<string, ArtFairProfile> = {
     officialUrl: "https://positions.de",
     listingUrl: "https://positions.de/aussteller-194/gallery-543.html",
     instagramUrl: "https://www.instagram.com/p/DdRcbLgvzG4/",
+    photos: [
+      {
+        src: "/art-fairs/positions-berlin-2026/foem-booth-a31.webp",
+        width: 1600,
+        height: 1200,
+        caption: { ko: "포지션스 베를린 아트페어 2026, 포엠(FOEM) A31 부스", en: "FOEM booth A31 at POSITIONS Berlin Art Fair 2026" },
+      },
+      {
+        src: "/art-fairs/positions-berlin-2026/foem-booth-tempelhof-hangar.webp",
+        width: 1600,
+        height: 1200,
+        caption: { ko: "베를린 템펠호프 공항 격납고에 자리한 포엠 부스", en: "The FOEM booth in the hangar of Tempelhof Airport, Berlin" },
+      },
+      {
+        src: "/art-fairs/positions-berlin-2026/foem-gallery-seoul-sign-a31.webp",
+        width: 1600,
+        height: 1200,
+        caption: { ko: "A31 FOEM GALLERY, KR – SEOUL 부스 표지판", en: "Booth sign: A31 FOEM GALLERY, KR – SEOUL" },
+      },
+      {
+        src: "/art-fairs/positions-berlin-2026/visitors-sung-eun-park-harin-j.webp",
+        width: 1200,
+        height: 1600,
+        caption: { ko: "박성은, 하린의 회화 앞에서 이야기를 나누는 모습", en: "In conversation in front of paintings by Sung Eun Park and Harin J" },
+      },
+      {
+        src: "/art-fairs/positions-berlin-2026/visitors-betty-moon-young-jae-lee.webp",
+        width: 1200,
+        height: 1600,
+        caption: { ko: "베티문의 사진과 이영재의 유리 작품을 보는 관람객", en: "Visitors viewing photographs by Betty Moon and glass works by Young Jae Lee" },
+      },
+      {
+        src: "/art-fairs/positions-berlin-2026/visitor-uiyeong-park.webp",
+        width: 1200,
+        height: 1600,
+        caption: { ko: "박의영의 「The Wall and The Wait」 연작을 보는 관람객", en: "A visitor viewing The Wall and The Wait series by Uiyeong Park" },
+      },
+    ],
     more: [
       {
         label: { ko: "베를린 아트 위크 참가 갤러리", en: "Berlin Art Week gallery list" },

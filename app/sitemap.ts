@@ -13,6 +13,7 @@ import {
   mapDbExhibitionToExhibition,
 } from "@/lib/supabase";
 import { artFairPath } from "@/lib/artFairStatus";
+import { ART_FAIR_PROFILE } from "@/lib/artFairProfile";
 import { artworkPath } from "@/lib/artworkPath";
 import { exhibitionPath } from "@/lib/exhibitionPath";
 
@@ -87,13 +88,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   const artFairPages: MetadataRoute.Sitemap = artFairs.map((f) => {
-    const cover = toAbsoluteUrl(f.coverImage);
+    const photos = (f.slug && ART_FAIR_PROFILE[f.slug]?.photos) || [];
+    const images = [f.coverImage, ...photos.map((p) => p.src)].map(toAbsoluteUrl).filter((x): x is string => !!x);
     return {
       url: `${BASE}${artFairPath(f)}`,
      
       priority: 0.6,
       changeFrequency: "monthly" as const,
-      images: cover ? [cover] : undefined,
+      images: images.length > 0 ? images : undefined,
     };
   });
 
