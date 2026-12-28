@@ -92,6 +92,8 @@ type ArtistSeo = {
   roleEn?: string;
   roleKo?: string;
   keywords?: string[];
+  /** 검색·공유 미리보기 사진. 프로필 원본이 너무 클 때(5MB 이상)만 가벼운 사본을 지정 */
+  ogImage?: string;
 };
 
 export const ARTIST_SEO: Record<string, ArtistSeo> = {
@@ -128,7 +130,7 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "hoe-yoon-choung": {
     nameKo: "정회윤",
     nameEn: "Hoe Yoon Choung",
-    title: "정회윤 Hoe Yoon Choung — 옻칠·자개 회화 작가 | FOEM 포엠",
+    title: "정회윤 작가 Hoe Yoon Choung — 옻칠·자개 회화 | FOEM 포엠",
     description:
       "옻칠과 자개로 바람과 버드나무를 그리는 화가 정회윤. 전통 목태칠기 기법을 회화로 확장한 「버드나무」「한강」 연작을 소개합니다.",
     roleEn: "Lacquer Painter",
@@ -138,7 +140,7 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "young-soo-lim": {
     nameKo: "임영수",
     nameEn: "Young Soo Lim",
-    title: "임영수 Young Soo Lim — 회화 작가 | FOEM 포엠",
+    title: "임영수 화가 Young Soo Lim — 지리산 연작 회화 | FOEM 포엠",
     description:
       "색과 선, 겹겹이 쌓은 마티에르로 기억과 소멸의 흔적을 그리는 화가 임영수. 「지리산」 연작과 「존재의 흔적」 등 혼합 재료 회화를 소개합니다.",
     roleEn: "Painter",
@@ -148,7 +150,7 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "se-hyun-yim": {
     nameKo: "임세현",
     nameEn: "Se Hyun Yim",
-    title: "임세현 Se Hyun Yim — 도자 회화 작가 | FOEM 포엠",
+    title: "임세현 작가 Se Hyun Yim — 도자 회화 작품 | FOEM 포엠",
     description:
       "도자기 조각과 여러 재료로 평범한 일상의 사물과 풍경을 그리는 도자 회화 작가 임세현. 「장식장」「시각놀이」「하나의 끝, 하나의 시작」 등을 소개합니다.",
     roleEn: "Ceramic Painter",
@@ -158,7 +160,7 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "junghoon-jung": {
     nameKo: "정정훈",
     nameEn: "Junghoon Jung",
-    title: "유리작가 정정훈 Junghoon Jung — 블로잉 유리 조형 · Glass Artist | FOEM 포엠",
+    title: "유리작가 정정훈 Junghoon Jung — 블로잉 유리 작품 | FOEM 포엠",
     description:
       "뜨거운 유리를 불어 긴장과 조화의 형태를 만드는 유리작가 정정훈. 유리와 돌, 금속이 만나는 「Kairos」 연작 등 블로잉 유리 작품을 소개합니다.",
     roleEn: "Glass Artist",
@@ -174,6 +176,7 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
     roleEn: "Painter",
     roleKo: "회화 작가",
     keywords: ["정재은 작가", "정재은 Interval", "Interval", "구조와 속력으로", "회화 작가"],
+    ogImage: "/og/artists/jae-eun-jeong.jpg",
   },
 };
 

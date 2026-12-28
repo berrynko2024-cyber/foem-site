@@ -129,7 +129,9 @@ export async function generateMetadata({
       title: seo.title,
       description: seo.description,
       path: `/artists/${slug}`,
-      images: artist.photo ? [{ url: artist.photo, alt: artist.name }] : undefined,
+      images: artist.photo
+        ? [{ url: ARTIST_SEO[slug]?.ogImage ?? artist.photo, alt: artistLabelKo(slug) ? `${artistLabelKo(slug)} ${artist.name}` : artist.name }]
+        : undefined,
     }),
     keywords: [artist.name, ...koKeywords, ...(ARTIST_SEO[slug]?.keywords ?? []), "FOEM", "포엠", "아트갤러리", "현대미술", "원화"],
   };
