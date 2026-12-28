@@ -273,7 +273,7 @@ export default async function ArtistPage({
               </p>
             )}
             {artistSeo?.roleKo && (
-              <p className="text-xs tracking-wide text-[#9A9A9A] mb-8">{artistSeo.roleKo}</p>
+              <p className="text-xs tracking-wide text-[#9A9A9A] mt-3 mb-8">{artistSeo.roleKo}</p>
             )}
 
             {profile && (
