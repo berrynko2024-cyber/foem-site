@@ -77,6 +77,12 @@ export const ART_FAIR_PROFILE: Record<string, ArtFairProfile> = {
         caption: { ko: "베티문의 사진과 이영재의 유리 작품을 보는 관람객", en: "Visitors viewing photographs by Betty Moon and glass works by Young Jae Lee" },
       },
       {
+        src: "/art-fairs/positions-berlin-2026/visitors-young-jae-lee-glass.webp",
+        width: 654,
+        height: 872,
+        caption: { ko: "이영재의 유리 캐스팅 「새벽(dawn)」을 보는 관람객", en: "Visitors viewing dawn, cast glass by Young Jae Lee" },
+      },
+      {
         src: "/art-fairs/positions-berlin-2026/visitors-byeong-gwan-seo-sculpture.webp",
         width: 1110,
         height: 1480,

@@ -266,9 +266,9 @@ export default async function ArtFairDetailPage({ params }: Props) {
             <h2 className="text-2xl font-normal text-[#268042] mb-8" style={{ fontFamily: "var(--font-playfair)" }}>
               <Bi ko="현장 사진" en="At the Fair" />
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-6 gap-x-4 gap-y-8">
+            <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-4 gap-y-8">
               {profile.photos.map((p, i) => (
-                <figure key={p.src} className={i === 0 ? "sm:col-span-6" : p.width > p.height ? "sm:col-span-3" : "sm:col-span-2"}>
+                <figure key={p.src} className={i === 0 ? "col-span-2 lg:col-span-12" : p.width > p.height ? "col-span-2 sm:col-span-1 lg:col-span-6" : "lg:col-span-3"}>
                   <Image
                     src={p.src}
                     alt={`${p.caption.ko} — ${p.caption.en}`}
