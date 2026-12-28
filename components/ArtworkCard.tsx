@@ -4,7 +4,7 @@ import { artworkPath } from "@/lib/artworkPath";
 import Price from "@/components/Price";
 
 // 샵/메인 공용 작품 카드 — 원본 비율 그대로(크롭 없음) + 제목/가격
-// hidePrice: 샵 목록은 가격 없이 제목만 (2026-12-23)
+// hidePrice: 샵 목록(2026-12-23)과 메인(2026-12-28)은 가격 없이 제목만
 export default function ArtworkCard({ work, hidePrice = false }: { work: Artwork; hidePrice?: boolean }) {
   return (
     <Link href={artworkPath(work)} className="group block">

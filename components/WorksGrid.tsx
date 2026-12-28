@@ -38,7 +38,7 @@ export default function WorksGrid({ items }: { items: Artwork[] }) {
   }, [items]);
 
   return (
-    // 샵 페이지와 동일한 카드/그리드 (원본 비율, 제목+가격)
+    // 샵 페이지와 동일한 카드/그리드 (원본 비율, 가격 없이 제목만 — 2026-12-28)
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-16 items-start">
       {displayed.map((artwork, idx) => (
         <div
@@ -47,7 +47,7 @@ export default function WorksGrid({ items }: { items: Artwork[] }) {
             fadingIdx === idx ? "opacity-0" : "opacity-100"
           }`}
         >
-          <ArtworkCard work={artwork} />
+          <ArtworkCard work={artwork} hidePrice />
         </div>
       ))}
     </div>
