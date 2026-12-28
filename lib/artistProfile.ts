@@ -58,7 +58,7 @@ export const ARTIST_PROFILE: Record<string, ArtistProfile> = {
   },
   "byeong-gwan-seo": {
     introKo:
-      "서병관은 불대를 붓처럼 쓰는 조각가입니다. 3,000도가 넘는 아세틸렌 불꽃으로 철을 녹이고 이어 붙여, 욕망의 상징인 사과를 해체하고 비워 냅니다. 대표작 「선악과(The Forbidden Fruit)」 연작은 욕망이 지나간 자리의 공허와, 상처 입은 철이 서로를 지탱하며 이루는 회복을 담습니다. 2026년 프랑스 노르망디의 라 미제리코르드 아트센터 레지던시에 참여했습니다.",
+      "서병관 작가는 불대를 붓처럼 쓰는 조각가입니다. 3,000도가 넘는 아세틸렌 불꽃으로 철을 녹이고 이어 붙여, 욕망의 상징인 사과를 해체하고 비워 냅니다. 대표작 「선악과(The Forbidden Fruit)」 연작은 욕망이 지나간 자리의 공허와, 상처 입은 철이 서로를 지탱하며 이루는 회복을 담습니다. 2026년 프랑스 노르망디의 라 미제리코르드 아트센터 레지던시에 참여했습니다.",
     introEn:
       "Byeong Gwan Seo is a Korean sculptor who uses a welding torch like a brush. With an acetylene flame of over 3,000°C, Seo melts and joins iron to take apart and hollow out the apple, a symbol of human desire. The signature series, The Forbidden Fruit, holds both the emptiness desire leaves behind and the recovery found when wounded pieces of iron support one another. In 2026 Seo was an artist in residence at La Miséricorde Art Center in Normandy, France.",
     counts: { ko: "개인전 16회, 단체전 100회 이상", en: "16 solo and over 100 group exhibitions" },
@@ -81,7 +81,7 @@ export const ARTIST_PROFILE: Record<string, ArtistProfile> = {
   },
   "young-jae-lee": {
     introKo:
-      "유리작가 이영재는 유리 캐스팅을 중심으로 퓨징도 함께 쓰며, 지나가는 빛과 시간이 잠시 머물 자리를 만듭니다. 의미를 먼저 정하지 않고 유리를 만지고 빛을 통과시키며 작업하고, 조금 덜 다듬어 보는 사람의 감각이 들어올 여백을 남깁니다. 대표 연작은 잠시 머무는 집 「새벽」, 돛도 방향타도 없는 배 「Dream」, 물 위에 비친 불빛에서 시작해 퓨징으로 만든 「도시풍경」입니다. 프랑스 유리 전문 교육기관 CERFAV와 릴의 미술학교에서 공부했습니다.",
+      "유리작가 이영재는 유리 캐스팅을 중심으로 퓨징도 함께 쓰며, 지나가는 빛과 시간이 잠시 머물 자리를 만듭니다. 의미를 먼저 정하지 않고 유리를 만지고 빛을 통과시키며 작업하고, 조금 덜 다듬어 보는 사람의 감각이 들어올 여백을 남깁니다. 대표 연작은 잠시 머무는 집 「새벽」, 돛도 방향타도 없는 배 「Dream」, 물 위에 비친 불빛에서 시작해 퓨징으로 만든 「도시풍경」입니다. 이영재 작가는 프랑스 유리 전문 교육기관 CERFAV와 릴의 미술학교에서 공부했습니다.",
     introEn:
       "Young Jae Lee is a Korean glass artist who works mainly in glass casting, and also in fusing, to make places where passing light and time can rest for a moment. Lee begins without a fixed meaning, touching the glass and letting light through it, and leaves each piece slightly unfinished so the viewer has room to enter. Key series include Dawn, a house to pause in; Dream, a boat with no sail or rudder; and City Landscape, a fused-glass series that began with night lights reflected on water. Lee trained in France at CERFAV, a glass art school, and at the art school in Lille.",
     counts: { ko: "개인전 5회, 단체전 30회 이상", en: "5 solo and over 30 group exhibitions" },
@@ -104,7 +104,7 @@ export const ARTIST_PROFILE: Record<string, ArtistProfile> = {
   },
   "jae-eun-jeong": {
     introKo:
-      "정재은은 「Interval」 연작으로 쉽게 사라지는 장소의 감각을 되살리는 회화 작가입니다. 캔버스에 쌓아 올린 선과 색면, 건축적 이미지는 과거의 기억과 현재가 부딪히는 지층이 됩니다. 보는 사람은 그 사이의 ‘간격’에서 하나로 고정되지 않은 시점으로 자유롭게 떠다니며 생각하게 됩니다. 홍익대학교 대학원 회화과 박사과정을 수료했고, 개인전을 17회 열었습니다.",
+      "정재은 작가는 「Interval」 연작으로 쉽게 사라지는 장소의 감각을 되살리는 회화 작가입니다. 캔버스에 쌓아 올린 선과 색면, 건축적 이미지는 과거의 기억과 현재가 부딪히는 지층이 됩니다. 보는 사람은 그 사이의 ‘간격’에서 하나로 고정되지 않은 시점으로 자유롭게 떠다니며 생각하게 됩니다. 홍익대학교 대학원 회화과 박사과정을 수료했고, 개인전을 17회 열었습니다.",
     introEn:
       "Jae Eun Jeong is a Korean painter who, in the Interval series, restores the sense of places too easily lost. Lines, color fields and architectural imagery build up in layers where past memory and present reality collide. In the interval between them, viewers drift freely among shifting viewpoints. Jeong completed Ph.D. coursework in painting at Hongik University and has held 17 solo exhibitions.",
     counts: { ko: "개인전 17회, 단체전 100회 이상", en: "17 solo and over 100 group exhibitions" },

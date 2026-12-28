@@ -110,22 +110,22 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "young-jae-lee": {
     nameKo: "이영재",
     nameEn: "Young Jae Lee",
-    title: "유리작가 이영재 Young Jae Lee — 유리 캐스팅 작품 | FOEM 포엠",
+    title: "이영재 작가 Young Jae Lee 유리작가 — 유리 캐스팅 작품 | FOEM 포엠",
     description:
       "유리작가·유리 공예가 이영재(Young Jae Lee). 우리는 시간을 가두어 둘 수 있을까요? 유리 캐스팅과 퓨징으로 지나가는 빛과 시간이 잠시 머물 자리를 만듭니다. 「새벽」, 「Dream」, 「도시풍경」 연작.",
     roleEn: "Glass Artist",
     roleKo: "유리작가 · 유리 공예가",
-    keywords: ["유리작가 이영재", "유리작가", "유리 공예가", "유리공예가", "Glass Artist", "글라스 아티스트", "캐스트 글라스", "유리 캐스팅", "유리 퓨징", "유리 공예"],
+    keywords: ["이영재 작가", "유리작가 이영재", "유리작가", "유리 공예가", "유리공예가", "Glass Artist", "글라스 아티스트", "캐스트 글라스", "유리 캐스팅", "유리 퓨징", "유리 공예"],
   },
   "byeong-gwan-seo": {
     nameKo: "서병관",
     nameEn: "Byeong Gwan Seo",
-    title: "서병관 조각가 Byeong Gwan Seo — 선악과 철 조각 | FOEM 포엠",
+    title: "서병관 작가 Byeong Gwan Seo 조각가 — 선악과 철 조각 | FOEM 포엠",
     description:
-      "붓 대신 불대를 듭니다. 3,000도의 불꽃으로 사과의 속을 비우고, 상처 입은 철을 이어 회복을 그리는 조각가 서병관의 「선악과(The Forbidden Fruit)」 연작.",
+      "붓 대신 불대를 듭니다. 3,000도의 불꽃으로 사과의 속을 비우고, 상처 입은 철을 이어 회복을 그리는 조각가 서병관 작가의 「선악과(The Forbidden Fruit)」 연작.",
     roleEn: "Sculptor",
     roleKo: "조각가 · 철 조각가",
-    keywords: ["서병관 조각가", "조각가 서병관", "선악과", "철 조각", "용접 조각", "The Forbidden Fruit"],
+    keywords: ["서병관 작가", "서병관 조각가", "조각가 서병관", "선악과", "철 조각", "용접 조각", "The Forbidden Fruit"],
   },
   "hoe-yoon-choung": {
     nameKo: "정회윤",
