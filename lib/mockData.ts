@@ -2568,6 +2568,7 @@ export const artFairs: ArtFair[] = [
     venue: "Messe Karlsruhe",
     location: "Karlsruhe, Germany",
     artists: [],
+    boothNumber: "Hall 1, A05a",
     startDate: "2027-02-18",
     endDate: "2027-02-21",
     status: "upcoming",

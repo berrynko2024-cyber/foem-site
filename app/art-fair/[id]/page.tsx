@@ -226,6 +226,16 @@ export default async function ArtFairDetailPage({ params }: Props) {
                 {profile.local && <p lang={profile.local.lang} className="text-base text-[#4A4A4A]">{profile.local.text}</p>}
                 <p className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-[#268042]">
                   <Link href="/artists" className="underline underline-offset-4"><Bi ko="포엠 작가 보기" en="Artists of FOEM" /></Link>
+                  {profile.listingUrl && (
+                    <a href={profile.listingUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                      <Bi ko="공식 갤러리 목록의 FOEM" en="FOEM in the official gallery list" />
+                    </a>
+                  )}
+                  {profile.instagramUrl && (
+                    <a href={profile.instagramUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                      <Bi ko="인스타그램 소식" en="Instagram announcement" />
+                    </a>
+                  )}
                   {profile.officialUrl && (
                     <a href={profile.officialUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                       <Bi ko={`${fair.name} 공식 사이트`} en={`${fair.name} official site`} />
