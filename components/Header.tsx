@@ -13,6 +13,7 @@ const NAV_LEFT = [
   { href: "/exhibitions", label: "Exhibitions" },
   { href: "/consulting", label: "Consulting" },
   { href: "/shop", label: "Shop" },
+  { href: "/insights", label: "Insights" },
   { href: "/about", label: "About" },
   { href: "/join", label: "Join" },
 ];
@@ -33,7 +34,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-[#F6F4EB]">
       <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
         {/* Left nav */}
-        <nav className="hidden xl:flex items-center gap-8">
+        <nav className="hidden xl:flex items-center gap-6">
           {NAV_LEFT.map(({ href, label }) => (
             <Link key={href} href={href} className={navLinkClass}>
               {label}
@@ -42,7 +43,7 @@ export default function Header() {
         </nav>
 
         {/* Right nav */}
-        <div className="hidden xl:flex items-center gap-8">
+        <div className="hidden xl:flex items-center gap-6">
           {NAV_RIGHT.map(({ href, label, external }) => (
             <a
               key={href}

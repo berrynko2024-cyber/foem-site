@@ -48,7 +48,7 @@
 - **2027 리뉴얼 공개 (2026-12-23 배포)** — 전/후 비교는 `docs/renewal-2027.md`. 새 메인 = `app/page.tsx`, 초록 푸터, 작가 8명, 라인업 블러 꺼짐(`ARTIST_LINEUP_PREPARING=false`). 정정훈(a10, junghoon-jung, 작품 w201~w210)·정회윤(a11, hoe-yoon-choung, 작품 w211~w220, 영상 없음)·임영수(a12, young-soo-lim, 작품 w221~w231, 영상 없음, 가격 비공개)·임세현(a13, se-hyun-yim, 작품 w232~w241, 가격 비공개)은 2026-12-23 DB에 등록함 (mockData에도 있음, DB `artworks.not_for_sale` 컬럼 추가함). 정정훈은 가격 표시 안 함(`priceDisplay: "비공개"` = DB `price_display` → 가격 자리를 비움, 문의 양식은 유지). `/shop` 목록과 작가 페이지는 모든 작품 가격 숨김(판매 완료만 표시)·가격 필터 없음, 정회윤만 샵에서 제외(`lib/shopWorks.ts`). 정회윤은 **미판매**(`notForSale: true` → 가격·문의·장바구니 숨김, DB 등록 때 `not_for_sale` 컬럼 추가. `/shop` 목록에서는 자동 제외)
 
 ## 네비게이션 구조 (2026.05 기준)
-좌측: Home / Shop / Artists / Video / Art Fair / Exhibitions
+좌측: Home / Video / Artists / Art Fair / Exhibitions / Consulting / Shop / Insights / About / Join (항목을 더 늘리면 1280px에서 넘칠 수 있음)
 우측: Email / Instagram / Cart
 
 ## 디자인 기준 (네오 미니멀리즘 — 2025.05)
@@ -258,6 +258,12 @@ cd /Users/ko/Projects/foem-site && npm run dev
 - DB에 한 언어만 있는 글의 번역은 `lib/translations.ts` (원문 전체가 키 → 어드민에서 원문을 고치면 번역이 빠지고 원문만 보임, 번역도 다시 넣을 것)
 - 두 언어 글 모두 HTML에 들어감. 아직 안 한 곳: 장바구니·결제 화면, 날짜 표기, 전시 장소명
 - 헤더 메뉴: 1280px 미만은 ☰ 메뉴 (전에는 태블릿 폭에서 메뉴가 넘쳤음)
+### Insights 정보 글 (2026-12-28)
+- `/insights`, `/insights/[slug]` — 원고는 `lib/insights.ts` 한 곳. 배열 맨 앞에 추가하면 목록·사이트맵·llms.txt·작가 페이지 링크에 자동 반영
+- 구조: 첫 문단에서 질문에 바로 답 → 정보 → 끝에 "이렇게 작업하는 작가가 있습니다"로 작가·작품 연결 (사용자 지정)
+- 네이버 블로그 원고와 같은 문장 금지(중복), 가격 금지, 출처는 `sources`에
+- 다음 후보: 한지 사진(베티문), 옻칠·자개 목태칠기(정회윤), 도자 회화(임세현), 철 조각(서병관), 거실에 100호(컨설팅), 해외 아트페어의 한국 갤러리(영문)
+
 ### SEO·GEO (2026-12-21)
 - 구조화 데이터 공용 코드: `lib/structuredData.ts` (갤러리 정보·작가 @id·이동 경로·영상). 주소·운영시간은 About 페이지와 항상 같게 유지
 - `/llms.txt` (AI 검색용 요약): DB에서 자동 생성, 별도 관리 불필요

@@ -73,6 +73,14 @@ export const CONSULTING_SEO = {
     "집·사무실·상업 공간에 어울리는 그림을 찾고 계신가요? 공간과 취향, 예산에 맞춰 포엠(FOEM)이 원화를 제안해 드립니다.",
 };
 
+export const INSIGHTS_SEO = {
+  title: "인사이트 — 재료와 기법으로 읽는 미술 | FOEM 포엠",
+  description:
+    "유리 캐스팅과 블로잉은 무엇이 다를까요? 재료와 기법, 작품 보는 법을 갤러리 포엠(FOEM)이 작가들의 실제 작품으로 쉽게 설명합니다.",
+  intro: "작품을 만드는 재료와 기법, 작품을 보는 법을 포엠 작가들의 작업과 함께 이야기합니다.",
+  introEn: "Materials, methods and ways of looking at art, told through the work of FOEM artists.",
+};
+
 export const JOIN_SEO = {
   title: "작가 모집 — 해외 아트페어·전시 | FOEM 포엠",
   description:

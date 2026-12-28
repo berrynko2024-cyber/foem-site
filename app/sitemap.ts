@@ -16,6 +16,7 @@ import { artFairPath } from "@/lib/artFairStatus";
 import { ART_FAIR_PROFILE } from "@/lib/artFairProfile";
 import { artworkPath } from "@/lib/artworkPath";
 import { exhibitionPath } from "@/lib/exhibitionPath";
+import { INSIGHTS, insightPath } from "@/lib/insights";
 
 const BASE = "https://www.foem.co.kr";
 
@@ -52,6 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/exhibitions`, priority: 0.7, changeFrequency: "monthly" },
     { url: `${BASE}/video`, priority: 0.6, changeFrequency: "monthly" },
     { url: `${BASE}/consulting`, priority: 0.8, changeFrequency: "monthly" },
+    { url: `${BASE}/insights`, priority: 0.8, changeFrequency: "weekly" },
     { url: `${BASE}/about`, priority: 0.5, changeFrequency: "yearly" },
     { url: `${BASE}/join`, priority: 0.5, changeFrequency: "monthly" },
   ];
@@ -110,5 +112,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  return [...staticPages, ...artworkPages, ...artistPages, ...artFairPages, ...exhibitionPages];
+  // 글은 실제 작성·수정일이 있으므로 lastModified를 넣는다
+  const insightPages: MetadataRoute.Sitemap = INSIGHTS.map((x) => ({
+    url: `${BASE}${insightPath(x)}`,
+    lastModified: x.updated ?? x.date,
+    priority: 0.8,
+    changeFrequency: "monthly" as const,
+    images: [x.cover, ...x.body.flatMap((b) => (b.type === "image" ? [b.image] : []))]
+      .map((i) => toAbsoluteUrl(i.src))
+      .filter((s): s is string => !!s),
+  }));
+
+  return [...staticPages, ...insightPages, ...artworkPages, ...artistPages, ...artFairPages, ...exhibitionPages];
 }

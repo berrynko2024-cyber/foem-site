@@ -11,6 +11,7 @@ const COLUMNS = [
       { href: "/exhibitions", label: "Exhibitions" },
       { href: "/art-fair", label: "Art Fair" },
       { href: "/video", label: "Video" },
+      { href: "/insights", label: "Insights" },
       { href: "/join", label: "Join" },
     ],
   },

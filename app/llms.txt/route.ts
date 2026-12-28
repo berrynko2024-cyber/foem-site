@@ -13,6 +13,7 @@ import { ARTIST_SEO } from "@/lib/seo";
 import { ARTIST_PROFILE } from "@/lib/artistProfile";
 import { ART_FAIR_PROFILE } from "@/lib/artFairProfile";
 import { FAQ } from "@/lib/faq";
+import { INSIGHTS, insightPath } from "@/lib/insights";
 import { byArtistId } from "@/lib/artistOrder";
 import { SITE } from "@/lib/structuredData";
 
@@ -50,6 +51,10 @@ export async function GET() {
     `- [Art Fair](${SITE}/art-fair): art fair participation`,
     `- [Exhibitions](${SITE}/exhibitions): solo and group exhibitions`,
     `- [Art Consulting](${SITE}/consulting): artwork recommendations for a space`,
+    "",
+    "## Insights",
+    "",
+    ...INSIGHTS.map((x) => `- [${x.title.en} (${x.title.ko})](${SITE}${insightPath(x)}): ${x.lead.en} ${x.lead.ko}`),
     "",
     "## Artists",
     "",

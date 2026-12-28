@@ -11,6 +11,7 @@ import { artistLabelKo, buildSeoMetadata, ARTIST_SEO } from "@/lib/seo";
 import { ARTIST_PROFILE } from "@/lib/artistProfile";
 import { formatWorkCount } from "@/lib/workCounts";
 import { artworkPath } from "@/lib/artworkPath";
+import { insightPath, insightsByArtist } from "@/lib/insights";
 import Bi from "@/components/Bi";
 import { SITE, ORG_REF, absoluteUrl, artistId, breadcrumb, jsonLdString, videoObject } from "@/lib/structuredData";
 
@@ -374,6 +375,22 @@ export default async function ArtistPage({
               <Bi ko={profile.method.titleKo} en={profile.method.titleEn} />
             </h2>
             <Bi as="p" className="text-base text-[#4A4A4A] leading-relaxed break-keep" ko={profile.method.ko} en={profile.method.en} />
+          </section>
+        )}
+
+        {/* 이 작가가 나오는 Insights 글 */}
+        {insightsByArtist(slug).length > 0 && (
+          <section className="border-t border-[#d4e8da] pt-12 mb-20 max-w-3xl">
+            <h2 className="text-2xl font-normal text-[#268042] mb-6" style={{ fontFamily: "var(--font-playfair)" }}>Insights</h2>
+            <ul className="space-y-3">
+              {insightsByArtist(slug).map((x) => (
+                <li key={x.slug}>
+                  <Link href={insightPath(x)} className="text-base text-[#268042] underline underline-offset-4 break-keep hover:opacity-70 transition-opacity">
+                    <Bi {...x.title} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

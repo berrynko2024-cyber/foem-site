@@ -1,0 +1,166 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Bi from "@/components/Bi";
+import { getInsight, insightPath, INSIGHTS, type InsightImage } from "@/lib/insights";
+import { buildSeoMetadata } from "@/lib/seo";
+import { absoluteUrl, artistId, breadcrumb, jsonLdString, ORG_REF, SITE } from "@/lib/structuredData";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return INSIGHTS.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const post = getInsight((await params).slug);
+  if (!post) return {};
+  return buildSeoMetadata({
+    title: post.seoTitle,
+    description: post.description,
+    path: insightPath(post),
+    images: [{ url: post.shareImage, alt: post.cover.alt.ko }],
+  });
+}
+
+const bodyFont = { fontFamily: "var(--font-body)" };
+const linkClass = "text-[#268042] underline underline-offset-4 hover:opacity-70 transition-opacity";
+
+function Figure({ image, priority }: { image: InsightImage; priority?: boolean }) {
+  const img = (
+    <Image
+      src={image.src}
+      alt={`${image.alt.ko} — ${image.alt.en}`}
+      width={image.width}
+      height={image.height}
+      unoptimized
+      loading={priority ? "eager" : "lazy"}
+      className="w-full h-auto"
+    />
+  );
+  return (
+    <figure style={{ maxWidth: image.height > image.width ? 520 : image.width }}>
+      {image.href ? <Link href={image.href}>{img}</Link> : img}
+      <figcaption className="mt-3 text-sm text-[#4f8f66] leading-relaxed break-keep"><Bi {...image.caption} /></figcaption>
+    </figure>
+  );
+}
+
+export default async function InsightPage({ params }: { params: Promise<{ slug: string }> }) {
+  const post = getInsight((await params).slug);
+  if (!post) notFound();
+
+  const url = `${SITE}${insightPath(post)}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: post.title.ko,
+        alternativeHeadline: post.title.en,
+        description: post.description,
+        image: absoluteUrl(post.shareImage),
+        datePublished: post.date,
+        dateModified: post.updated ?? post.date,
+        inLanguage: ["ko", "en"],
+        mainEntityOfPage: url,
+        author: ORG_REF,
+        publisher: ORG_REF,
+        mentions: post.artists.map((a) => ({ "@type": "Person", "@id": artistId(a.slug), name: a.name.en, url: `${SITE}/artists/${a.slug}` })),
+      },
+      breadcrumb([
+        { name: "Insights", path: "/insights" },
+        { name: post.title.ko, path: insightPath(post) },
+      ]),
+    ],
+  };
+
+  return (
+    <article className="max-w-3xl mx-auto px-6 py-12 md:py-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
+
+      <Link href="/insights" className="text-sm text-[#4f8f66] hover:opacity-70 transition-opacity">← Insights</Link>
+      <h1 className="mt-8 text-3xl md:text-5xl font-semibold leading-tight tracking-[-0.02em] break-keep" style={bodyFont}>
+        <Bi {...post.title} />
+      </h1>
+      <Bi as="p" className="mt-6 text-lg md:text-xl text-[#2f2f2f] leading-relaxed break-keep" {...post.lead} />
+      <time dateTime={post.date} className="block mt-5 mb-10 text-sm text-[#4f8f66]">{post.date.replaceAll("-", ".")}</time>
+      <Figure image={post.cover} priority />
+
+      <div className="text-[1.05rem] text-[#3A3A3A] leading-[1.85] break-keep">
+        {post.body.map((block, i) => {
+          if (block.type === "h2")
+            return (
+              <h2 key={i} className="mt-14 mb-4 text-2xl md:text-[28px] font-semibold leading-snug text-[#268042]" style={bodyFont}>
+                <Bi {...block.text} />
+              </h2>
+            );
+          if (block.type === "p") return <Bi key={i} as="p" className="mt-4" {...block.text} />;
+          if (block.type === "image") return <div key={i} className="mt-8"><Figure image={block.image} /></div>;
+          if (block.type === "list")
+            return (
+              <ul key={i} className="mt-4 space-y-2 list-disc pl-5 marker:text-[#5a9e72]">
+                {block.items.map((item) => <li key={item.en}><Bi {...item} /></li>)}
+              </ul>
+            );
+          return (
+            <div key={i} className="mt-6 overflow-x-auto">
+              <table className="w-full min-w-[560px] text-left text-[15px] leading-relaxed">
+                <thead>
+                  <tr className="border-b border-[#268042] text-[#268042]">
+                    {block.head.map((cell, c) => (c === 0 ? <td key={c} /> : <th key={c} scope="col" className="py-3 pr-4 font-semibold"><Bi {...cell} /></th>))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {block.rows.map((row) => (
+                    <tr key={row[0].en} className="border-b border-[#d4e8da] align-top">
+                      {row.map((cell, c) =>
+                        c === 0 ? (
+                          <th key={c} scope="row" className="py-3 pr-4 font-normal text-[#4f8f66] whitespace-nowrap"><Bi {...cell} /></th>
+                        ) : (
+                          <td key={c} className="py-3 pr-4"><Bi {...cell} /></td>
+                        )
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* 정보 다음에 작가로 연결 */}
+      <section className="mt-20 pt-12 border-t border-[#268042]">
+        <h2 className="text-2xl md:text-[28px] font-semibold leading-snug text-[#268042] break-keep" style={bodyFont}>
+          <Bi {...post.artistsTitle} />
+        </h2>
+        <div className="mt-8 grid sm:grid-cols-2 gap-x-10 gap-y-12">
+          {post.artists.map((a) => (
+            <div key={a.slug} className="break-keep">
+              <h3 className="text-xl font-semibold" style={bodyFont}><Bi {...a.name} /></h3>
+              <Bi as="p" className="mt-3 text-base text-[#3A3A3A] leading-relaxed" {...a.text} />
+              <ul className="mt-4 space-y-2 text-[15px]">
+                {a.works.map((w) => <li key={w.href}><Link href={w.href} className={linkClass}><Bi {...w.label} /></Link></li>)}
+                <li>
+                  <Link href={`/artists/${a.slug}`} className={linkClass}>
+                    <Bi ko={`${a.name.ko} 작가 페이지`} en={`About ${a.name.en}`} />
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <p className="mt-16 text-sm text-[#4f8f66] leading-relaxed">
+        <Bi ko="참고" en="Sources" />:{" "}
+        {post.sources.map((s, i) => (
+          <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{s.label}</a></span>
+        ))}
+      </p>
+    </article>
+  );
+}
