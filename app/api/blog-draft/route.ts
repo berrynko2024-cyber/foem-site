@@ -15,10 +15,10 @@ const CRON_SECRET = process.env.CRON_SECRET;
 const TOPICS = ["foem", "artist", "artwork", "consulting"] as const;
 const START_WEEK = 21; // 2026년 21번째 주부터 시작
 
+// 해가 바뀌어도 이어지는 주차. 2026-12-28(월)이 53주차이고 매주 월요일에 1씩 늘어난다.
+// (연초에 1로 돌아가면 주제 순번이 음수가 되어 메일 제목이 undefined로 나가고 "FOEM 소개"만 반복된다)
 function getWeekNumber(): number {
-  const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 1);
-  return Math.ceil(((now.getTime() - start.getTime()) / 86400000 + start.getDay() + 1) / 7);
+  return 53 + Math.floor((Date.now() - Date.UTC(2026, 11, 28)) / (7 * 86400000));
 }
 
 const FOEM_STORY = `
@@ -133,7 +133,8 @@ ${WRITING_RULES}
       "아트 컨설팅이란 — 전문가에게 그림을 추천받는 방법",
       "유리·도자·옻칠 작품, 집에서 감상하고 관리하는 법",
     ];
-    const chosenTopic = topics[getWeekNumber() % topics.length];
+    // 4주에 한 번 나오는 주제라 4로 나눈 값으로 넘겨야 매번 같은 글이 나오지 않는다
+    const chosenTopic = topics[Math.floor(getWeekNumber() / 4) % topics.length];
     return `${head}
 글 주제: FOEM 아트 컨설팅 안내 — "${chosenTopic}"
 
