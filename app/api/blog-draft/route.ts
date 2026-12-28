@@ -3,6 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { Resend } from "resend";
 import { artists, artworks } from "@/lib/mockData";
 import { artworkPath } from "@/lib/artworkPath";
+import { ARTIST_SEO } from "@/lib/seo";
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -49,48 +50,53 @@ FOEM(Field of Emotions, 감정의 장)은 독립 작가들의 원화를 소개�
 작가와 컬렉터, 그리고 예술을 처음 접하는 사람 모두가 연결되는 공간.
 `;
 
-const SEO_RULES = `
-네이버 블로그 검색 최적화 필수 규칙:
-1. 글자 수: 본문 최소 2,000자 이상 (해시태그 제외)
-2. 제목: 25~35자, 핵심 검색 키워드를 제목 앞쪽에 배치
-3. 소제목: 3~5개 사용 (▶ 또는 ✅ 이모지로 시작하면 가독성 향상)
-4. 키워드: 핵심 키워드를 본문에 자연스럽게 5~8회 반복
-5. 첫 문단: 핵심 키워드와 글의 요약을 150자 이내로 작성
-6. 문단: 3~4문장마다 줄바꿈, 한 문단 최대 5줄
-7. 해시태그: 20개 (주제 키워드 + 연관 키워드 + 브랜드 키워드 혼합)
-8. 마무리: 독자에게 공감/댓글/이웃추가 유도 문장 포함
+// 2026-12-28: 네이버에서 "foem" 검색 상단에 뜨는 룩인사이드 갤러리 글(보도자료 형식)을 참고해 규칙을 바꿈.
+// 감성 블로그체·이모지·해시태그 20개·이웃추가 유도 → 정보 먼저, 기사체, 사진 위주, 짧게.
+const WRITING_RULES = `
+네이버 블로그 작성 규칙 (반드시 지킬 것):
+1. 형식: 보도자료·기사 형식. 본문은 "~다"로 끝나는 기사체. 감성 블로그 말투, 과장, 느낌표 금지.
+2. 제목: 25~40자. 반드시 "FOEM"으로 시작하고, 그 뒤에 작가 이름과 무엇에 관한 글인지 쓴다.
+3. 맨 위 정보 블록: 제목 바로 아래에 "항목: 내용" 형식의 짧은 정보 4~5줄 (굵게 표시할 줄이라는 뜻으로 줄 앞에 ■ 표시).
+4. 짧은 소개: 정보 블록 다음에 3~5줄. 한 줄에 하나씩, "작가 이름 + 재료 + 하는 작업"이 들어가게.
+5. 사진 자리: 글 중간중간 [사진: 무엇을 찍은 사진] 형식으로 6곳 이상 표시. 소개 다음에는 사진 자리를 3곳 이상 연달아 둔다. 사진 자리 사이에는 글을 넣지 않아도 된다.
+6. 기사 본문: 헤드라인 한 줄 + 부제 한 줄 + 4~5문단. 본문 전체 800~1,200자.
+7. 검색어: "FOEM(포엠)", 작가 한글 이름, 재료·장르 단어를 제목, 소개, 본문, 마지막 표에 자연스럽게 반복한다.
+8. 마지막: "개요" 표 (항목 | 내용 형식, 4~5줄. 작가·장르·작품·보는 곳·문의) → 한 줄 인사 → 포엠 사이트 링크 한 줄.
+9. 금지: 이모지, ▶ ✅ 같은 기호 소제목, 본문 속 해시태그, "공감·댓글·이웃추가 부탁" 문구, 구체적인 가격, 사실로 확인되지 않은 수상·전시·아트페어 이력.
+10. 맨 끝에 "네이버 태그:" 한 줄로 태그 5~10개를 따로 적는다 (본문에는 넣지 않음).
 `;
+
+function artistLine(slug: string, fallbackName: string) {
+  const seo = ARTIST_SEO[slug];
+  return seo ? `${seo.nameKo}(${seo.nameEn}), ${seo.roleKo ?? ""} — ${seo.description}` : fallbackName;
+}
 
 function buildPrompt(topicIndex: number): string {
   const topic = TOPICS[topicIndex % 4];
+  const head = `
+당신은 FOEM(Field of Emotions, 포엠) 갤러리의 홍보 담당자입니다.
+아래 정보를 바탕으로 네이버 블로그에 올릴 글을 한국어로 작성해주세요.
+
+${FOEM_STORY}
+${WRITING_RULES}
+`;
 
   if (topic === "artist") {
     const activeArtists = artists.filter((a) => a.artworkCount > 0);
     const artist = activeArtists[Math.floor(getWeekNumber() / 4) % activeArtists.length];
-    const koName = artist.name_ko?.split(" ")[0] ?? artist.name;
-    return `
-당신은 FOEM(Field of Emotion) 갤러리의 블로그 에디터입니다.
-아래 작가 정보를 바탕으로 네이버 블로그용 포스팅을 한국어로 작성해주세요.
-
-${FOEM_STORY}
-${SEO_RULES}
+    const koName = ARTIST_SEO[artist.slug]?.nameKo ?? artist.name_ko?.split(" ")[0] ?? artist.name;
+    const works = artworks.filter((w) => w.artistId === artist.id).slice(0, 6).map((w) => `${w.title}${w.year ? ` (${w.year})` : ""}${w.medium ? `, ${w.medium}` : ""}`);
+    return `${head}
+글 주제: FOEM 작가 소개 — ${koName}
 
 작가 정보:
-- 이름: ${artist.name} (${artist.name_ko ?? ""})
+- ${artistLine(artist.slug, artist.name)}
 - 작가 소개: ${artist.bio_ko}
+- 대표 작품: ${works.join(" / ")}
 
-구성 (이 순서대로 작성):
-1. 제목: "[작가 소개] ${koName} — (감성적인 부제목)" 형식, 핵심 키워드 포함
-2. 첫 문단: 독자의 관심을 끄는 도입 (150자 이내 요약 포함)
-3. ▶ ${koName}는 누구인가 (작가 소개, 300자 이상)
-4. ▶ ${koName}의 작품 세계 (작품 철학과 특징, 500자 이상)
-5. ▶ 작품에서 느껴지는 감정 (독자 공감 유도, 300자 이상)
-6. ▶ FOEM에서 ${koName} 작품 만나기 (구매/감상 안내, 200자 이상)
-7. 마무리: 공감/댓글 유도 + 링크
-   "FOEM에서 ${artist.name}의 작품을 만나보세요 👉 https://www.foem.co.kr/artists/${artist.slug}"
-8. 해시태그 20개: #${koName} #${artist.name} #현대미술 #아트갤러리 #원화 #그림구매 #작가소개 #FOEM 등 포함
-
-핵심 키워드 (본문에 자연스럽게 반복): ${koName}, FOEM, 현대미술, 원화, 작가
+제목 예시 형식: "FOEM 작가 ${koName}, (작업을 한 구절로)"
+사진 자리는 대표 작품 사진과 작업 모습 위주로.
+링크: https://www.foem.co.kr/artists/${artist.slug}
 `;
   }
 
@@ -100,99 +106,59 @@ ${SEO_RULES}
     );
     const work = activeWorks[getWeekNumber() % activeWorks.length];
     const artist = artists.find((a) => a.id === work.artistId);
-    const koName = artist?.name_ko?.split(" ")[0] ?? work.artistName;
-    return `
-당신은 FOEM(Field of Emotion) 갤러리의 블로그 에디터입니다.
-아래 작품 정보를 바탕으로 네이버 블로그용 포스팅을 한국어로 작성해주세요.
-
-${FOEM_STORY}
-${SEO_RULES}
+    const koName = (artist && ARTIST_SEO[artist.slug]?.nameKo) ?? artist?.name_ko?.split(" ")[0] ?? work.artistName;
+    return `${head}
+글 주제: FOEM 작품 소개 — ${koName}의 「${work.title}」
 
 작품 정보:
-- 제목: ${work.title}
-- 작가: ${work.artistName} (${artist?.name_ko ?? ""})
+- 제목: ${work.title}${work.title_ko && work.title_ko !== work.title ? ` / ${work.title_ko}` : ""}
+- 작가: ${artist ? artistLine(artist.slug, work.artistName) : work.artistName}
 - 재료: ${work.medium ?? ""}
 - 크기: ${work.dimensions ?? ""}
+- 연도: ${work.year ?? ""}
+- 작품 설명: ${work.description_ko || work.description || ""}
 - 작가 작품 세계: ${artist?.bio_ko ?? ""}
 
-구성 (이 순서대로 작성):
-1. 제목: 검색 키워드 포함, 클릭하고 싶은 감성적 제목 (예: "이 그림 앞에서 멈추게 되는 이유 — ${koName}의 '${work.title}'")
-2. 첫 문단: 작품을 처음 본 순간의 감정 묘사 + 요약 (150자 이내)
-3. ▶ 작품 소개 — '${work.title}' (작품 기본 정보 + 감성적 묘사, 400자 이상)
-4. ▶ 이 작품이 특별한 이유 (작품 해석과 의미, 400자 이상)
-5. ▶ 작가 ${koName}의 작품 세계 (작가 소개, 300자 이상)
-6. ▶ 나의 공간에 이 작품이 있다면 (인테리어/감상 제안, 300자 이상)
-7. ▶ 구매 안내 (가격은 '구매 문의'로 안내, 정품 인증서·해외 배송, 컨설팅 안내, 200자 이상)
-8. 마무리: 공감/댓글 유도 + 링크
-   "작품 상세 보기 👉 https://www.foem.co.kr${artworkPath(work)}"
-9. 해시태그 20개: #${koName} #원화구매 #그림구매 #현대미술 #아트갤러리 #인테리어그림 #FOEM 등 포함
-
-핵심 키워드: ${koName}, 원화, 현대미술, FOEM, 그림구매
+제목 예시 형식: "FOEM ${koName} 「${work.title}」, (작품을 한 구절로)"
+사진 자리는 작품 정면, 부분 확대, 공간에 걸린 모습 위주로.
+문의 안내: 가격은 쓰지 말고 "작품 페이지의 구매 문의로 안내" + 정품 인증서·해외 배송.
+링크: https://www.foem.co.kr${artworkPath(work)}
 `;
   }
 
   if (topic === "consulting") {
     const topics = [
-      "처음 원화를 살 때 반드시 알아야 할 5가지",
-      "우리 집 공간에 어울리는 그림 고르는 법",
-      "아트 컨설팅이란? 전문가에게 그림 추천받는 방법",
-      "그림 투자 vs 감상용 구매, 어떻게 다를까?",
+      "처음 원화를 살 때 알아두면 좋은 5가지",
+      "공간에 어울리는 그림 고르는 법",
+      "아트 컨설팅이란 — 전문가에게 그림을 추천받는 방법",
+      "유리·도자·옻칠 작품, 집에서 감상하고 관리하는 법",
     ];
     const chosenTopic = topics[getWeekNumber() % topics.length];
-    return `
-당신은 FOEM(Field of Emotion) 갤러리의 블로그 에디터입니다.
-아트 컨설팅을 주제로 네이버 블로그용 포스팅을 한국어로 작성해주세요.
+    return `${head}
+글 주제: FOEM 아트 컨설팅 안내 — "${chosenTopic}"
 
-${FOEM_STORY}
-${SEO_RULES}
-
-주제: "${chosenTopic}"
-
-구성 (이 순서대로 작성):
-1. 제목: 주제를 그대로 활용하되 검색 키워드 강화
-2. 첫 문단: 독자의 고민/상황 공감 + 글 요약 (150자 이내)
-3. ✅ 소제목1 (핵심 내용 첫 번째, 400자 이상)
-4. ✅ 소제목2 (핵심 내용 두 번째, 400자 이상)
-5. ✅ 소제목3 (핵심 내용 세 번째, 400자 이상)
-6. ✅ 소제목4 (핵심 내용 네 번째, 300자 이상)
-7. ▶ FOEM 아트 컨설팅 서비스 소개 (무료 컨설팅 안내, 300자 이상)
-8. 마무리: 공감/댓글 유도 + 링크
-   "FOEM 무료 아트 컨설팅 신청 👉 https://www.foem.co.kr/consulting"
-9. 해시태그 20개: #아트컨설팅 #그림추천 #원화구매 #인테리어그림 #현대미술 #FOEM #그림고르는법 등 포함
-
-핵심 키워드: 아트컨설팅, 원화, 그림추천, FOEM, 인테리어그림
+이 주제는 정보형 안내 글이다. 기사체로 쓰되, 본문 4~5문단은 각 문단이 하나의 요점을 다룬다.
+예시로 드는 작가·작품은 아래 FOEM 소속 작가 중에서만 고른다.
+맨 위 정보 블록 예: ■ 주제 / ■ 대상 / ■ 핵심 요약 / ■ 문의.
+사진 자리는 공간에 걸린 작품, 작품 부분 확대 위주로.
+링크: https://www.foem.co.kr/consulting
 `;
   }
 
   // foem
   const foemTopics = [
-    "국내 작가들의 해외 진출을 돕는 온라인 갤러리 FOEM 이야기",
-    "오프라인 전시의 한계를 넘어 — FOEM이 온라인 갤러리를 시작한 이유",
-    "FOEM 작가들과 함께한 해외 아트페어 이야기 — 마이애미, 홍콩, 베를린, 그리고 2027 칼스루에",
+    "FOEM 2027 작가 8인 — 사진·조각·회화·유리·옻칠·도자",
+    "FOEM이 해외 아트페어에 나가는 이유 — 마이애미에서 베를린, 그리고 칼스루에까지",
+    "FOEM, 한국 작가들의 원화를 온라인으로 소개하는 갤러리",
   ];
   const chosenFoemTopic = foemTopics[getWeekNumber() % foemTopics.length];
-  return `
-당신은 FOEM(Field of Emotion) 갤러리의 블로그 에디터입니다.
-FOEM 갤러리를 소개하는 네이버 블로그용 포스팅을 한국어로 작성해주세요.
+  return `${head}
+글 주제: "${chosenFoemTopic}"
 
-${FOEM_STORY}
-${SEO_RULES}
-
-주제: "${chosenFoemTopic}"
-
-구성 (이 순서대로 작성):
-1. 제목: 주제를 활용한 검색 최적화 제목
-2. 첫 문단: 공감 가는 문제 제기 — "좋은 작가는 많은데, 알려질 곳이 없다" (150자 이내)
-3. ▶ FOEM을 시작하게 된 이유 (창업 배경 — 작가 홍보 채널 부족, 오프라인 한계, 해외 진출 필요성, 400자 이상)
-4. ▶ FOEM이란 무엇인가 (브랜드 철학 — '감정의 장', 루이지애나 채널 같은 살아있는 아카이브 지향, 400자 이상)
-5. ▶ FOEM의 작가들 (2027 소속 작가 8인 소개 — 베티문, 서병관, 정재은, 이영재, 정정훈, 정회윤, 임영수, 임세현, 400자 이상)
-6. ▶ 주제 관련 핵심 내용 (아트페어/해외 진출/온라인 갤러리 등, 400자 이상)
-7. ▶ FOEM에서 할 수 있는 것들 (원화 구매, 아트 컨설팅, 300자 이상)
-8. 마무리: "예술은 전시장에서만 만나는 것이 아닙니다" 류의 감성적 마무리 + 공감/이웃추가 유도
-   "FOEM 둘러보기 👉 https://www.foem.co.kr"
-9. 해시태그 20개: #FOEM #아트갤러리 #현대미술 #원화갤러리 #온라인갤러리 #국내작가 #한국작가 #해외아트페어 #작가지원 #원화구매 #베티문 #정정훈 #임세현 등 포함
-
-핵심 키워드: FOEM, 국내작가, 아트갤러리, 원화, 온라인갤러리, 아트페어
+짧은 소개 줄에는 2027 소속 작가들을 한 줄에 한 명씩 "이름 + 재료 + 작업"으로 쓴다 (주제에 맞게 4~8명).
+사진 자리는 작품, 전시장, 아트페어 부스 위주로.
+마지막 개요 표 예: 갤러리 | 소속 작가 | 분야 | 아트페어 | 문의.
+링크: https://www.foem.co.kr
 `;
 }
 
@@ -236,7 +202,7 @@ export async function GET(request: Request) {
             <p style="margin: 4px 0 0; opacity: 0.8; font-size: 14px;">${topicName} · ${new Date().toLocaleDateString("ko-KR")}</p>
           </div>
           <div style="background: #f9f9f7; padding: 24px; border: 1px solid #e0e0e0; border-top: none; border-radius: 0 0 8px 8px;">
-            <p style="color: #666; font-size: 13px; margin-top: 0;">아래 내용을 복사해서 네이버 블로그에 붙여넣으세요.</p>
+            <p style="color: #666; font-size: 13px; margin-top: 0;">아래 내용을 복사해서 네이버 블로그에 붙여넣으세요. [사진: …] 자리에는 그 사진을 화면 폭 가득 넣고, ■ 줄은 굵게 바꿔 주세요. 맨 끝 '네이버 태그'는 태그 칸에 넣으세요.</p>
             <hr style="border: none; border-top: 1px solid #ddd; margin: 16px 0;">
             <div style="white-space: pre-wrap; line-height: 1.8; font-size: 15px; color: #1a1a1a;">${blogPost.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
           </div>
