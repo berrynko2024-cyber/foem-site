@@ -20,8 +20,9 @@ const FOEM_CONTEXT = `
 [FOEM 브랜드 컨텍스트]
 FOEM(Field of Emotions) — 국내 독립 작가들의 원화를 소개·판매하는 온라인 큐레이션 갤러리.
 철학: 작품을 장르가 아닌 감정으로 경험하게 한다.
-소속 작가: Betty Moon(베티문, 사진), Young Jae Lee(이영재, 유리), Byeong Gwan Seo(서병관, 조각), Jae Eun Jeong(정재은, 회화)
-아트페어 참가: Affordable Art Fair Hong Kong, ARTANKARA, AQUA Art Miami, Seoul Art Show 등
+2027 소속 작가 8인: Betty Moon(베티문, 사진), Byeong Gwan Seo(서병관, 철 조각), Jae Eun Jeong(정재은, 회화), Young Jae Lee(이영재, 유리), Junghoon Jung(정정훈, 블로잉 유리), Hoe Yoon Choung(정회윤, 옻칠·자개 회화), Young Soo Lim(임영수, 혼합 재료 회화), Se Hyun Yim(임세현, 도자 회화)
+아트페어 참가: AQUA Art Miami, Seoul Art Show, ARTANKARA, BANK Art Fair, Affordable Art Fair Hong Kong, Positions Berlin / 2027년 2월 art KARLSRUHE 예정
+가격: 사이트에 가격을 표시하지 않음 — 구체적인 금액을 쓰지 말고 '구매 문의'로 안내
 사이트: https://www.foem.co.kr | 인스타그램: @foem_korea
 브랜드 컬러: 에메랄드 그린 (#268042), 따뜻한 크림 (#F6F4EB)
 `;
@@ -71,7 +72,11 @@ function buildPrompt(type: (typeof CYCLE)[number], dayIndex: number): { prompt: 
     const work = active[dayIndex % active.length];
     const artist = artists.find((a) => a.id === work.artistId);
     const koName = artist?.name_ko?.split(" ")[0] ?? work.artistName;
-    const soldNote = work.isSold ? "이미 판매된 작품 (FOMO 활용 가능)" : "현재 판매 중";
+    const soldNote = work.isSold
+      ? "이미 판매된 작품 (FOMO 활용 가능)"
+      : work.notForSale
+        ? "판매하지 않는 소개 작품 (구매 유도 문구 쓰지 말 것)"
+        : "현재 판매 중 (가격은 구매 문의로 안내)";
 
     return {
       label: `작품 — ${work.title} (${koName})`,
