@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
+import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
+import { getMember } from "@/lib/supabaseServer";
 
 
 export async function POST(req: NextRequest) {
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  // 로그인한 회원이면 문의를 회원 계정에 연결 (내 계정 → 문의 내역). 회원 id는 서버에서 확인한 값만 쓴다
+  const member = await getMember();
+  const supabase = getSupabaseAdmin();
   const resend = new Resend(process.env.RESEND_API_KEY);
 
   const { artworkId, artworkTitle, artistName, name, email, phone, message } = await req.json();
@@ -24,6 +24,7 @@ export async function POST(req: NextRequest) {
     email,
     phone: phone || null,
     message: message || null,
+    user_id: member?.id ?? null,
   });
 
   if (dbError) {

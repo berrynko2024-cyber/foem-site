@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Artwork, getArtistBySlug, getArtworksByArtist, getVideosByArtist } from "@/lib/mockData";
 import VideoPlayer from "@/components/VideoPlayer";
-import { supabase, mapDbArtworkToArtwork, mapDbArtistToArtist } from "@/lib/supabase";
+import { supabase, mapDbArtworkToArtwork, mapDbArtistToArtist, ARTWORK_PUBLIC_COLUMNS } from "@/lib/supabase";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import NaturalImage from "@/components/NaturalImage";
 import { artistLabelKo, buildSeoMetadata, ARTIST_SEO } from "@/lib/seo";
@@ -13,6 +13,7 @@ import { formatWorkCount } from "@/lib/workCounts";
 import { artworkPath } from "@/lib/artworkPath";
 import { insightPath, insightsByArtist } from "@/lib/insights";
 import Bi from "@/components/Bi";
+import MemberPrice from "@/components/MemberPrice";
 import { SITE, ORG_REF, absoluteUrl, artistId, breadcrumb, jsonLdString, videoObject } from "@/lib/structuredData";
 
 // 인스타그램 외 작가 공식 프로필 (구조화 데이터 sameAs용 — Google이 작가 이름과 이 페이지를 연결하는 데 사용)
@@ -57,8 +58,8 @@ function WorkTile({ work, heightClassName, artistLabel }: { work: Artwork; heigh
           <p lang="ko" className="lang-ko text-xs text-[#9A9A9A] mb-1">{work.title_ko}</p>
         )}
         {work.dimensions && <p className="text-xs text-[#9A9A9A] mb-2">{work.dimensions}</p>}
-        {/* 작가 페이지는 가격 없이 (2026-12-23), 판매 완료만 표시 */}
-        {work.isSold && <p className="text-sm text-[#4A4A4A]">Sold Out</p>}
+        {/* 판매 완료 표시, 가격은 회원에게만 (2026-12-30) */}
+        {work.isSold ? <p className="text-sm text-[#4A4A4A]">Sold Out</p> : !work.notForSale && <p className="text-sm text-[#4A4A4A] empty:hidden"><MemberPrice workId={work.id} asLink={false} guest="hide" /></p>}
       </div>
     </Link>
   );
@@ -151,7 +152,7 @@ export default async function ArtistPage({
   // Supabase DB에서 해당 작가의 작품 조회
   const { data: dbArtworks } = await supabase
     .from("artworks")
-    .select("*")
+    .select(ARTWORK_PUBLIC_COLUMNS)
     .eq("artist_id", artist.id)
     .order("created_at", { ascending: true });
 
@@ -474,8 +475,8 @@ export default async function ArtistPage({
                         <div className="p-5">
                           <h3 className="text-base font-normal text-[#268042] mb-1" style={{ fontFamily: "var(--font-playfair)" }}>{work.title}</h3>
                           {work.dimensions && <p className="text-xs text-[#9A9A9A] mb-2">{work.dimensions}</p>}
-                          {/* 작가 페이지는 가격 없이 (2026-12-23), 판매 완료만 표시 */}
-                          {work.isSold && <p className="text-sm text-[#4A4A4A]">Sold Out</p>}
+                          {/* 판매 완료 표시, 가격은 회원에게만 (2026-12-30) */}
+                          {work.isSold ? <p className="text-sm text-[#4A4A4A]">Sold Out</p> : !work.notForSale && <p className="text-sm text-[#4A4A4A] empty:hidden"><MemberPrice workId={work.id} asLink={false} guest="hide" /></p>}
                         </div>
                       </Link>
                     );

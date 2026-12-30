@@ -3,7 +3,7 @@
 import { shopWorks } from "@/lib/shopWorks";
 import { useState, useMemo, useEffect } from "react";
 import { type Artwork } from "@/lib/mockData";
-import { supabase, mapDbArtworkToArtwork } from "@/lib/supabase";
+import { supabase, mapDbArtworkToArtwork, ARTWORK_PUBLIC_COLUMNS } from "@/lib/supabase";
 import ArtworkCard from "@/components/ArtworkCard";
 import LineupComingSoon from "@/components/LineupComingSoon";
 import { SHOP_SEO } from "@/lib/seo";
@@ -57,7 +57,7 @@ export default function ShopClient({ initialArtworks }: { initialArtworks: Artwo
       try {
         const { data, error } = await supabase
           .from("artworks")
-          .select("*")
+          .select(ARTWORK_PUBLIC_COLUMNS)
           .order("created_at", { ascending: false });
 
         if (!error && data && data.length > 0) {
@@ -231,7 +231,7 @@ export default function ShopClient({ initialArtworks }: { initialArtworks: Artwo
         {/* Grid — natural aspect ratio, no cropping */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-16 items-start">
           {filtered.map((work) => (
-            <ArtworkCard key={work.id} work={work} hidePrice />
+            <ArtworkCard key={work.id} work={work} />
           ))}
         </div>
 

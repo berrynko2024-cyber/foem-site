@@ -8,7 +8,7 @@ import WorksGrid from "@/components/WorksGrid";
 import { artFairPath, pickHighlightFair } from "@/lib/artFairStatus";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import { artFairs as mockArtFairs, artists as mockArtists, artworks as mockArtworks } from "@/lib/mockData";
-import { supabase, mapDbArtFairToArtFair, mapDbArtistToArtist, mapDbArtworkToArtwork } from "@/lib/supabase";
+import { supabase, mapDbArtFairToArtFair, mapDbArtistToArtist, mapDbArtworkToArtwork, ARTWORK_PUBLIC_COLUMNS } from "@/lib/supabase";
 import { artistLabelKo, buildSeoMetadata, HOME_SEO } from "@/lib/seo";
 import { byArtistId } from "@/lib/artistOrder";
 import { INSIGHTS, insightPath } from "@/lib/insights";
@@ -48,7 +48,7 @@ function HeroLettersFilm() {
 
 export default async function HomePage() {
   const [{ data: dbArtworks }, { data: dbFairs }, { data: dbArtists }] = await Promise.all([
-    supabase.from("artworks").select("*").order("created_at", { ascending: false }),
+    supabase.from("artworks").select(ARTWORK_PUBLIC_COLUMNS).order("created_at", { ascending: false }),
     supabase.from("art_fairs").select("*"),
     supabase.from("artists").select("*").order("id", { ascending: true }),
   ]);

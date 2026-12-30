@@ -6,13 +6,13 @@ import { getArtworkById, artworks, artists } from "@/lib/mockData";
 import ArtworkCTA from "@/components/ArtworkCTA";
 import ArtworkImageGallery from "@/components/ArtworkImageGallery";
 import ArtworkChat from "@/components/ArtworkChat";
-import { supabase, mapDbArtworkToArtwork } from "@/lib/supabase";
+import { supabase, mapDbArtworkToArtwork, ARTWORK_PUBLIC_COLUMNS } from "@/lib/supabase";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import { artistLabelKo, artworkSeo, buildSeoMetadata } from "@/lib/seo";
 import { seriesNote } from "@/lib/artistProfile";
 import { artworkPath } from "@/lib/artworkPath";
 import Bi from "@/components/Bi";
-import Price, { PRICE_HIDDEN } from "@/components/Price";
+import MemberPrice from "@/components/MemberPrice";
 import { bilingual } from "@/lib/translations";
 import { SITE, ORG_REF, absoluteUrl, artistId, breadcrumb, jsonLdString } from "@/lib/structuredData";
 
@@ -32,10 +32,10 @@ export async function generateStaticParams() {
 async function getArtwork(rawKey: string) {
   const key = decodeURIComponent(rawKey);
   const slugKey = key.toLowerCase();
-  const { data: bySlug } = await supabase.from("artworks").select("*").eq("slug", slugKey).maybeSingle();
+  const { data: bySlug } = await supabase.from("artworks").select(ARTWORK_PUBLIC_COLUMNS).eq("slug", slugKey).maybeSingle();
   const { data } = bySlug
     ? { data: bySlug }
-    : await supabase.from("artworks").select("*").eq("id", key).maybeSingle();
+    : await supabase.from("artworks").select(ARTWORK_PUBLIC_COLUMNS).eq("id", key).maybeSingle();
   if (data) return mapDbArtworkToArtwork(data);
   return artworks.find((a) => a.slug === slugKey) ?? getArtworkById(key);
 }
@@ -73,7 +73,7 @@ export default async function ArtworkPage({
   // Related works 조회 (동일 카테고리)
   const { data: dbRelated } = await supabase
     .from("artworks")
-    .select("*")
+    .select(ARTWORK_PUBLIC_COLUMNS)
     .eq("category", work.category)
     .neq("id", work.id)
     .limit(10);
@@ -83,9 +83,8 @@ export default async function ArtworkPage({
     .filter((a) => a && a.images && a.images[0] && a.images[0].startsWith('/artworks/'))
     .slice(0, 3);
 
-  const priceHidden = work.priceDisplay === PRICE_HIDDEN;
-  // 가격이 없는 작품(미판매·가격 비공개·"문의")은 상품(Product)이 아니라 미술 작품으로만 표시
-  const hasOffer = !work.notForSale && !priceHidden && work.price > 0;
+  // 가격은 회원 전용(2026-12-30)이라 검색엔진용 정보에도 가격(offer)을 넣지 않는다
+  const hasOffer = false;
   const artistSlug = artists.find((a) => a.id === work.artistId)?.slug;
   const nameKo = artistLabelKo(artistSlug);
   const note = seriesNote(work);
@@ -192,11 +191,10 @@ export default async function ArtworkPage({
               </div>
             )}
 
-            {work.artistId !== "a2" && !work.notForSale && (work.isSold || !priceHidden) && (
-              <p className="text-2xl font-medium text-[#1A1A1A] mb-8">
-                {work.isSold
-                  ? "Sold Out"
-                  : <Price work={work} />}
+            {/* 가격은 회원 전용 (2026-12-30) — 비회원에게는 로그인 안내 */}
+            {!work.notForSale && (
+              <p className={`mb-8 ${work.isSold ? "text-2xl font-medium text-[#1A1A1A]" : "text-2xl font-medium text-[#1A1A1A] [&_a]:text-sm [&_a]:font-normal [&_a]:text-[#4A4A4A]"}`}>
+                {work.isSold ? "Sold Out" : <MemberPrice workId={work.id} />}
               </p>
             )}
 
@@ -295,7 +293,7 @@ export default async function ArtworkPage({
                       {r.title}
                     </h3>
                     <p className="text-sm text-[#4A4A4A] mt-1">
-                      {r.isSold ? "Sold Out" : <Price work={r} />}
+                      {r.isSold ? "Sold Out" : <MemberPrice workId={r.id} asLink={false} guest="hide" />}
                     </p>
                   </div>
                 </Link>

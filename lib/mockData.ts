@@ -160,6 +160,7 @@ export const artists: Artist[] = [
   },
 ];
 
+// 가격은 회원 전용(2026-12-30) — 폴백 데이터에는 가격을 넣지 않는다 (이 파일은 브라우저 번들·공개 GitHub에 포함됨)
 export const artworks: Artwork[] = [
   {
     "id": "w101",
@@ -168,7 +169,7 @@ export const artworks: Artwork[] = [
     "title_ko": "도시풍경",
     "description": "Glass Fusing.",
     "description_ko": "유리 퓨징.",
-    "price": 900,
+    "price": 0,
     "currency": "EUR",
     "category": "craft",
     "images": [
@@ -182,7 +183,6 @@ export const artworks: Artwork[] = [
     "medium": "Glass Fusing",
     "dimensions": "30 × 40 × 3.5 cm",
     "orientation": "portrait",
-    "priceDisplay": "€900",
     "emotions": []
   },
   {
@@ -192,7 +192,7 @@ export const artworks: Artwork[] = [
     "title_ko": "Afternoon",
     "description": "Glass Casting.",
     "description_ko": "유리 주조.",
-    "price": 350,
+    "price": 0,
     "currency": "EUR",
     "category": "craft",
     "images": [
@@ -206,7 +206,6 @@ export const artworks: Artwork[] = [
     "medium": "Glass Casting",
     "dimensions": "5.5 × 4.8 × 6 cm",
     "orientation": "landscape",
-    "priceDisplay": "€350",
     "emotions": []
   },
   {
@@ -215,7 +214,7 @@ export const artworks: Artwork[] = [
     "title_ko": "The Forbidden Fruit (Echoes of Desire 1)",
     "description": "Mixed Media on Canvas.",
     "description_ko": "캔버스에 혼합재료.",
-    "price": 600,
+    "price": 0,
     "currency": "EUR",
     "category": "painting",
     "images": [
@@ -229,7 +228,6 @@ export const artworks: Artwork[] = [
     "medium": "Mixed Media on Canvas",
     "dimensions": "46 × 53 cm",
     "orientation": "portrait",
-    "priceDisplay": "€600",
     "emotions": []
   },
   {
@@ -238,7 +236,7 @@ export const artworks: Artwork[] = [
     "title_ko": "The Forbidden Fruit (Boundary of Void 1)",
     "description": "Steel, Acetylene Welding.",
     "description_ko": "스틸, 아세틸렌 용접.",
-    "price": 900,
+    "price": 0,
     "currency": "EUR",
     "category": "craft",
     "images": [
@@ -252,7 +250,6 @@ export const artworks: Artwork[] = [
     "medium": "Steel, Acetylene Welding",
     "dimensions": "25 × 25 × 5 cm",
     "orientation": "square",
-    "priceDisplay": "€900",
     "emotions": []
   },
   {
@@ -261,7 +258,7 @@ export const artworks: Artwork[] = [
     "title_ko": "The Forbidden Fruit (Boundary of Void 2)",
     "description": "Steel, Acetylene Welding.",
     "description_ko": "스틸, 아세틸렌 용접.",
-    "price": 900,
+    "price": 0,
     "currency": "EUR",
     "category": "craft",
     "images": [
@@ -275,7 +272,6 @@ export const artworks: Artwork[] = [
     "medium": "Steel, Acetylene Welding",
     "dimensions": "25 × 25 × 5 cm",
     "orientation": "square",
-    "priceDisplay": "€900",
     "emotions": []
   },
   {
@@ -284,7 +280,7 @@ export const artworks: Artwork[] = [
     "title_ko": "The Forbidden Fruit (Vortex of Desire)",
     "description": "Steel, Acetylene Welding.",
     "description_ko": "스틸, 아세틸렌 용접.",
-    "price": 900,
+    "price": 0,
     "currency": "EUR",
     "category": "craft",
     "images": [
@@ -298,7 +294,6 @@ export const artworks: Artwork[] = [
     "medium": "Steel, Acetylene Welding",
     "dimensions": "25 × 25 × 5 cm",
     "orientation": "square",
-    "priceDisplay": "€900",
     "emotions": []
   },
   {
@@ -307,7 +302,7 @@ export const artworks: Artwork[] = [
     "title_ko": "The Forbidden Fruit (Echoes of Desire 2)",
     "description": "Mixed Media on Canvas.",
     "description_ko": "캔버스에 혼합재료.",
-    "price": 170,
+    "price": 0,
     "currency": "EUR",
     "category": "painting",
     "images": [
@@ -321,7 +316,6 @@ export const artworks: Artwork[] = [
     "medium": "Mixed Media on Canvas",
     "dimensions": "22 × 22 cm",
     "orientation": "square",
-    "priceDisplay": "€170",
     "emotions": []
   },
   {
@@ -331,7 +325,7 @@ export const artworks: Artwork[] = [
     "title_ko": "도시풍경",
     "description": "Glass Fusing.",
     "description_ko": "유리 퓨징.",
-    "price": 900,
+    "price": 0,
     "currency": "EUR",
     "category": "craft",
     "images": [
@@ -345,7 +339,6 @@ export const artworks: Artwork[] = [
     "medium": "Glass Fusing",
     "dimensions": "30 × 40 × 3.5 cm",
     "orientation": "portrait",
-    "priceDisplay": "€900",
     "emotions": []
   },
   {
@@ -355,7 +348,7 @@ export const artworks: Artwork[] = [
     "title_ko": "Sunday",
     "description": "Glass Casting.",
     "description_ko": "유리 주조.",
-    "price": 350,
+    "price": 0,
     "currency": "EUR",
     "category": "craft",
     "images": [
@@ -369,7 +362,6 @@ export const artworks: Artwork[] = [
     "medium": "Glass Casting",
     "dimensions": "11 × 3 × 7.5 cm",
     "orientation": "landscape",
-    "priceDisplay": "€350",
     "emotions": []
   },
   {
@@ -379,7 +371,7 @@ export const artworks: Artwork[] = [
     "title_ko": "Mur Mur",
     "description": "Archival Pigment Print on Korean Traditional Paper (Hanji).",
     "description_ko": "나는 모든 사물에는 저마다의 에너지가 흐른다고 믿는다.\n사진을 찍기 전, 그 에너지와 조용히 교감하는 순간을 기다린다. 공기의 결이 바뀌고 빛이 스며드는 찰나, 비로소 대상과 연결된다.\n제주 오름에서 마주한 말도 그랬다. 말없이 건네온 따뜻한 눈빛은 마치 나 자신을 마주하는 듯했다.\n수없이 셔터를 누른 끝에 남는 것은, 서로의 무드가 하나가 되는 단 한 순간.\n사진은 나와 세계가 가장 자연스럽게 교감하는 순간을 기록하는 일이다.",
-    "price": 1200,
+    "price": 0,
     "currency": "EUR",
     "category": "photo",
     "images": [
@@ -393,7 +385,6 @@ export const artworks: Artwork[] = [
     "medium": "Archival Pigment Print on Korean Traditional Paper (Hanji)",
     "dimensions": "80 × 54 cm",
     "orientation": "landscape",
-    "priceDisplay": "€1,200",
     "emotions": []
   },
   {
@@ -403,7 +394,7 @@ export const artworks: Artwork[] = [
     "title_ko": "Beyond the Frame (Faded)",
     "description": "Archival Pigment Print on Korean Traditional Paper (Hanji).",
     "description_ko": "한지에 아카이브 안료 프린트.",
-    "price": 1200,
+    "price": 0,
     "currency": "EUR",
     "category": "photo",
     "images": [
@@ -417,7 +408,6 @@ export const artworks: Artwork[] = [
     "medium": "Archival Pigment Print on Korean Traditional Paper (Hanji)",
     "dimensions": "80 × 54 cm",
     "orientation": "landscape",
-    "priceDisplay": "€1,200",
     "emotions": []
   },
   {
@@ -427,7 +417,7 @@ export const artworks: Artwork[] = [
     "title_ko": "Scene I",
     "description": "Archival Pigment Print on Hahnemuhle Photo Rag Satin 310g Paper.",
     "description_ko": "하네뮬레 포토 라그 새틴지에 아카이브 안료 프린트.",
-    "price": 900,
+    "price": 0,
     "currency": "EUR",
     "category": "photo",
     "images": [
@@ -441,7 +431,6 @@ export const artworks: Artwork[] = [
     "medium": "Archival Pigment Print on Hahnemuhle Photo Rag Satin 310g Paper",
     "dimensions": "40 × 29 cm",
     "orientation": "landscape",
-    "priceDisplay": "€900",
     "emotions": []
   },
   {
@@ -451,7 +440,7 @@ export const artworks: Artwork[] = [
     "title_ko": "Scene II",
     "description": "Archival Pigment Print on Hahnemuhle Photo Rag Satin 310g Paper.",
     "description_ko": "하네뮬레 포토 라그 새틴지에 아카이브 안료 프린트.",
-    "price": 900,
+    "price": 0,
     "currency": "EUR",
     "category": "photo",
     "images": [
@@ -465,7 +454,6 @@ export const artworks: Artwork[] = [
     "medium": "Archival Pigment Print on Hahnemuhle Photo Rag Satin 310g Paper",
     "dimensions": "40 × 40 cm",
     "orientation": "square",
-    "priceDisplay": "€900",
     "emotions": []
   },
   {
@@ -475,7 +463,7 @@ export const artworks: Artwork[] = [
     "title_ko": "Table is Ready",
     "description": "Archival Pigment Print on Creamish Paper.",
     "description_ko": "",
-    "price": 1200,
+    "price": 0,
     "currency": "EUR",
     "category": "photo",
     "images": [
@@ -489,7 +477,6 @@ export const artworks: Artwork[] = [
     "medium": "Archival Pigment Print on Creamish Paper",
     "dimensions": "80 × 47 cm",
     "orientation": "landscape",
-    "priceDisplay": "€1,200",
     "emotions": [
       "intimacy",
       "warmth",
@@ -504,7 +491,7 @@ export const artworks: Artwork[] = [
     "title_ko": "Arrival",
     "description": "Archival Pigment Print on Korean Traditional Paper (Hanji).",
     "description_ko": "",
-    "price": 1200,
+    "price": 0,
     "currency": "EUR",
     "category": "photo",
     "images": [
@@ -518,7 +505,6 @@ export const artworks: Artwork[] = [
     "medium": "Archival Pigment Print on Korean Traditional Paper (Hanji)",
     "dimensions": "80 × 54 cm",
     "orientation": "landscape",
-    "priceDisplay": "€1,200",
     "emotions": [
       "anticipation",
       "warmth",
@@ -533,7 +519,7 @@ export const artworks: Artwork[] = [
     "title_ko": "나 자신으로 돌아오며 I",
     "description": "Archival Pigment Print on Korean Traditional Paper (Hanji).",
     "description_ko": "한지에 아카이벌 피그먼트 프린트.",
-    "price": 1200,
+    "price": 0,
     "currency": "EUR",
     "category": "photo",
     "images": [
@@ -547,7 +533,6 @@ export const artworks: Artwork[] = [
     "medium": "Archival Pigment Print on Korean Traditional Paper (Hanji)",
     "dimensions": "80 × 54 cm",
     "orientation": "landscape",
-    "priceDisplay": "€1,200",
     "emotions": [
       "solitude",
       "renewal",
@@ -562,7 +547,7 @@ export const artworks: Artwork[] = [
     "title_ko": "afternoon",
     "description": "Glass casting sculpture.",
     "description_ko": "유리 주조 조각.",
-    "price": 3200000,
+    "price": 0,
     "currency": "KRW",
     "category": "craft",
     "images": [
@@ -590,7 +575,7 @@ export const artworks: Artwork[] = [
     "title_ko": "hope",
     "description": "Glass casting sculpture.",
     "description_ko": "유리 주조 조각.",
-    "price": 3200000,
+    "price": 0,
     "currency": "KRW",
     "category": "craft",
     "images": [
@@ -1003,7 +988,7 @@ export const artworks: Artwork[] = [
     "title_ko": "dawn",
     "description": "Glass casting sculpture.",
     "description_ko": "유리 주조 조각.",
-    "price": 1600,
+    "price": 0,
     "currency": "EUR",
     "category": "craft",
     "images": [
@@ -1017,7 +1002,6 @@ export const artworks: Artwork[] = [
     "medium": "Glass Casting",
     "dimensions": "17 × 28 × 9 cm",
     "orientation": "landscape",
-    "priceDisplay": "€1,600",
     "emotions": [
       "hope",
       "renewal",
@@ -1031,7 +1015,7 @@ export const artworks: Artwork[] = [
     "title_ko": "소통의 부재",
     "description": "",
     "description_ko": "",
-    "price": 5000000,
+    "price": 0,
     "currency": "KRW",
     "category": "craft",
     "images": [
@@ -1055,7 +1039,7 @@ export const artworks: Artwork[] = [
     "title_ko": "dreams 01",
     "description": "Glass casting sculpture.",
     "description_ko": "유리 주조 조각.",
-    "price": 1350,
+    "price": 0,
     "currency": "EUR",
     "category": "craft",
     "images": [
@@ -1070,7 +1054,6 @@ export const artworks: Artwork[] = [
     "medium": "Glass Casting",
     "dimensions": "36 × 5 × 5.5 cm",
     "orientation": "landscape",
-    "priceDisplay": "€1,350",
     "emotions": [
       "fragility",
       "stillness",
@@ -1084,7 +1067,7 @@ export const artworks: Artwork[] = [
     "title_ko": "선악과",
     "description": "",
     "description_ko": "",
-    "price": 2800,
+    "price": 0,
     "currency": "EUR",
     "category": "craft",
     "images": [
@@ -1098,7 +1081,6 @@ export const artworks: Artwork[] = [
     "medium": "Steel, Forging, Acetylene Welding",
     "dimensions": "19 × 18 × 22 cm",
     "orientation": "landscape",
-    "priceDisplay": "€2,800",
     "emotions": [],
     "fillFrame": true,
     "series": "The Forbidden Fruit"
@@ -1109,7 +1091,7 @@ export const artworks: Artwork[] = [
     "title_ko": "선악과 (레드)",
     "description": "",
     "description_ko": "",
-    "price": 1000000,
+    "price": 0,
     "currency": "KRW",
     "category": "craft",
     "images": [
@@ -1133,7 +1115,7 @@ export const artworks: Artwork[] = [
     "title_ko": "선악과 (틸)",
     "description": "",
     "description_ko": "",
-    "price": 1000000,
+    "price": 0,
     "currency": "KRW",
     "category": "craft",
     "images": [
@@ -1158,7 +1140,7 @@ export const artworks: Artwork[] = [
     "title_ko": "Light and Shadow",
     "description": "Archival Pigment Print on Hahnemuhle Photo Rag Satin 310g Paper.",
     "description_ko": "",
-    "price": 3000000,
+    "price": 0,
     "currency": "KRW",
     "category": "photo",
     "images": [
@@ -1185,7 +1167,7 @@ export const artworks: Artwork[] = [
     "title_ko": "멸종",
     "description": "",
     "description_ko": "",
-    "price": 10000000,
+    "price": 0,
     "currency": "KRW",
     "category": "craft",
     "images": [
@@ -1233,7 +1215,7 @@ export const artworks: Artwork[] = [
     "title_ko": "선악과",
     "description": "",
     "description_ko": "",
-    "price": 10000000,
+    "price": 0,
     "currency": "KRW",
     "category": "craft",
     "images": [
@@ -1256,7 +1238,7 @@ export const artworks: Artwork[] = [
     "title_ko": "선악과",
     "description": "",
     "description_ko": "",
-    "price": 5000000,
+    "price": 0,
     "currency": "KRW",
     "category": "craft",
     "images": [
@@ -1279,7 +1261,7 @@ export const artworks: Artwork[] = [
     "title_ko": "선악과",
     "description": "",
     "description_ko": "",
-    "price": 5000000,
+    "price": 0,
     "currency": "KRW",
     "category": "craft",
     "images": [
@@ -1302,7 +1284,7 @@ export const artworks: Artwork[] = [
     "title_ko": "선악과",
     "description": "",
     "description_ko": "",
-    "price": 2800,
+    "price": 0,
     "currency": "EUR",
     "category": "craft",
     "images": [
@@ -1316,7 +1298,6 @@ export const artworks: Artwork[] = [
     "medium": "Steel, Acetylene Welding",
     "dimensions": "40 × 14 × 37 cm",
     "orientation": "landscape",
-    "priceDisplay": "€2,800",
     "emotions": [],
     "fillFrame": true,
     "series": "The Forbidden Fruit"
@@ -1328,7 +1309,7 @@ export const artworks: Artwork[] = [
     "title_ko": "Mother Nature",
     "description": "Archival Pigment Print on Hahnemuhle Photo Rag Satin 310g Paper.",
     "description_ko": "",
-    "price": 3000000,
+    "price": 0,
     "currency": "KRW",
     "category": "photo",
     "images": [
@@ -1356,7 +1337,7 @@ export const artworks: Artwork[] = [
     "title_ko": "Returning to Myself II",
     "description": "Archival Pigment Print on Korean Traditional Paper (Hanji).",
     "description_ko": "",
-    "price": 2000000,
+    "price": 0,
     "currency": "KRW",
     "category": "photo",
     "images": [
@@ -1384,7 +1365,7 @@ export const artworks: Artwork[] = [
     "title_ko": "Dream 02",
     "description": "Glass casting sculpture. A slender form suspended between solid and light.",
     "description_ko": "유리 주조 조각. 고체와 빛 사이 어딘가에 정지된 가느다란 형태.",
-    "price": 1800000,
+    "price": 0,
     "currency": "KRW",
     "category": "craft",
     "images": [
@@ -1414,7 +1395,7 @@ export const artworks: Artwork[] = [
     "title_ko": "Dream 04",
     "description": "Glass casting sculpture.",
     "description_ko": "유리 주조 조각.",
-    "price": 1800000,
+    "price": 0,
     "currency": "KRW",
     "category": "craft",
     "images": [
@@ -1443,7 +1424,7 @@ export const artworks: Artwork[] = [
     "title_ko": "May 12",
     "description": "Glass casting sculpture.",
     "description_ko": "유리 주조 조각.",
-    "price": 1200000,
+    "price": 0,
     "currency": "KRW",
     "category": "craft",
     "images": [
@@ -1472,7 +1453,7 @@ export const artworks: Artwork[] = [
     "title_ko": "afternoon",
     "description": "Glass casting sculpture.",
     "description_ko": "유리 주조 조각.",
-    "price": 800000,
+    "price": 0,
     "currency": "KRW",
     "category": "craft",
     "images": [

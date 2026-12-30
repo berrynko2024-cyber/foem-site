@@ -4,8 +4,7 @@ import {
   mapDbArtistToArtist,
   mapDbArtworkToArtwork,
   mapDbArtFairToArtFair,
-  mapDbExhibitionToExhibition,
-} from "@/lib/supabase";
+  mapDbExhibitionToExhibition, ARTWORK_PUBLIC_COLUMNS } from "@/lib/supabase";
 import { artFairPath } from "@/lib/artFairStatus";
 import { artworkPath } from "@/lib/artworkPath";
 import { exhibitionPath } from "@/lib/exhibitionPath";
@@ -23,7 +22,7 @@ export const revalidate = 3600;
 export async function GET() {
   const [a, w, f, e] = await Promise.all([
     supabase.from("artists").select("*"),
-    supabase.from("artworks").select("*"),
+    supabase.from("artworks").select(ARTWORK_PUBLIC_COLUMNS),
     supabase.from("art_fairs").select("*"),
     supabase.from("exhibitions").select("*"),
   ]);

@@ -6,6 +6,14 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
+/**
+ * 공개(비회원) 조회에 쓰는 작품 열 — 가격(price, price_display)은 빠져 있다 (2026-12-30 회원 전용 가격).
+ * DB에서도 공개 키(anon)는 가격 열을 읽을 수 없게 막혀 있으므로, 공개 페이지에서 artworks를 select("*")로 읽으면 오류가 난다.
+ * 가격은 로그인한 회원의 브라우저가 components/MemberPrice로 직접 읽는다.
+ */
+export const ARTWORK_PUBLIC_COLUMNS =
+  "id, slug, title, title_ko, description, description_ko, currency, category, images, artist_id, artist_name, stock, is_sold, year, medium, dimensions, orientation, emotions, artist_statement, created_at, series, fill_frame, not_for_sale";
+
 // DB 행 타입 — supabase/schema.sql의 컬럼 정의와 1:1로 맞출 것 (컬럼 추가 시 여기도 같이 추가)
 type DbArtworkRow = {
   id: string;
@@ -14,7 +22,7 @@ type DbArtworkRow = {
   title_ko: string | null;
   description: string | null;
   description_ko: string | null;
-  price: number | string; // NUMERIC은 문자열로 올 수 있음
+  price?: number | string; // NUMERIC은 문자열로 올 수 있음. 공개 조회(비회원)에는 없음
   currency: Artwork["currency"] | null;
   category: Artwork["category"];
   images: string[] | null;
@@ -26,7 +34,7 @@ type DbArtworkRow = {
   medium: string | null;
   dimensions: string | null;
   orientation: Artwork["orientation"] | null;
-  price_display: string | null;
+  price_display?: string | null; // 공개 조회(비회원)에는 없음
   not_for_sale?: boolean | null; // DB 컬럼은 아직 없음 (schema.sql 참고)
   emotions: string[] | null;
   artist_statement: string | null;
@@ -103,7 +111,7 @@ export function mapDbArtworkToArtwork(dbArt: DbArtworkRow | null): Artwork {
     title_ko: dbArt.title_ko || "",
     description: dbArt.description || "",
     description_ko: dbArt.description_ko || "",
-    price: Number(dbArt.price),
+    price: Number(dbArt.price) || 0,
     currency: dbArt.currency || "KRW",
     category: dbArt.category,
     images: dbArt.images || [],

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/store/CartContext";
+import { useMember } from "@/components/MemberProvider";
 import LangToggle from "@/components/LangToggle";
 
 const NAV_LEFT = [
@@ -28,6 +29,8 @@ const navLinkClass =
 
 export default function Header() {
   const { totalItems } = useCart();
+  const { user } = useMember();
+  const account = user ? { href: "/account", label: "My Account" } : { href: "/login", label: "Login" };
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -54,6 +57,9 @@ export default function Header() {
               {label}
             </a>
           ))}
+          <Link href={account.href} className={navLinkClass}>
+            {account.label}
+          </Link>
           <Link href="/cart" className={navLinkClass}>
             Cart{totalItems > 0 ? ` (${totalItems})` : " ↗"}
           </Link>
@@ -83,6 +89,7 @@ export default function Header() {
           <nav className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-5">
             {[
               ...NAV_LEFT,
+              account,
               { href: "/cart", label: `Cart (${totalItems})` },
             ].map(({ href, label }) => (
               <Link

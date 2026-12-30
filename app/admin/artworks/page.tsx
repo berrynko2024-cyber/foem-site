@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { artworks } from "@/lib/mockData";
-import { supabase, mapDbArtworkToArtwork } from "@/lib/supabase";
+import { mapDbArtworkToArtwork } from "@/lib/supabase";
+import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import DeleteArtworkButton from "@/components/admin/DeleteArtworkButton";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminArtworksPage() {
   // Supabase DB에서 전체 작품 조회
-  const { data: dbArtworks } = await supabase
+  // 가격 열은 공개 키로 읽을 수 없으므로 서버 키로 조회
+  const { data: dbArtworks } = await getSupabaseAdmin()
     .from("artworks")
     .select("*")
     .order("created_at", { ascending: false });

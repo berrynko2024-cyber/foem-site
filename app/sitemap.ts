@@ -10,8 +10,7 @@ import {
   mapDbArtistToArtist,
   mapDbArtworkToArtwork,
   mapDbArtFairToArtFair,
-  mapDbExhibitionToExhibition,
-} from "@/lib/supabase";
+  mapDbExhibitionToExhibition, ARTWORK_PUBLIC_COLUMNS } from "@/lib/supabase";
 import { artFairPath } from "@/lib/artFairStatus";
 import { ART_FAIR_PROFILE } from "@/lib/artFairProfile";
 import { artworkPath } from "@/lib/artworkPath";
@@ -27,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [{ data: dbArtists }, { data: dbArtworks }, { data: dbArtFairs }, { data: dbExhibitions }] =
     await Promise.all([
       supabase.from("artists").select("*"),
-      supabase.from("artworks").select("*"),
+      supabase.from("artworks").select(ARTWORK_PUBLIC_COLUMNS),
       supabase.from("art_fairs").select("*"),
       supabase.from("exhibitions").select("*"),
     ]);

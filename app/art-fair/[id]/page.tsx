@@ -3,12 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { artFairs as mockArtFairs, getArtworkById } from "@/lib/mockData";
-import { supabase, mapDbArtFairToArtFair, mapDbArtworkToArtwork } from "@/lib/supabase";
+import { supabase, mapDbArtFairToArtFair, mapDbArtworkToArtwork, ARTWORK_PUBLIC_COLUMNS } from "@/lib/supabase";
 import { getBlurDataUrl } from "@/lib/blurUrl";
 import { resolveArtFairStatus, withResolvedStatus, artFairPath } from "@/lib/artFairStatus";
 import { artworkPath } from "@/lib/artworkPath";
 import Bi from "@/components/Bi";
-import Price from "@/components/Price";
+import MemberPrice from "@/components/MemberPrice";
 import { bilingual } from "@/lib/translations";
 import { ARTIST_SEO, buildSeoMetadata } from "@/lib/seo";
 import { ART_FAIR_PROFILE } from "@/lib/artFairProfile";
@@ -92,7 +92,7 @@ export default async function ArtFairDetailPage({ params }: Props) {
   const artworkIds = fair.artworkIds ?? [];
   let featuredWorks: NonNullable<ReturnType<typeof getArtworkById>>[] = [];
   if (artworkIds.length > 0) {
-    const { data: dbWorks } = await supabase.from("artworks").select("*").in("id", artworkIds);
+    const { data: dbWorks } = await supabase.from("artworks").select(ARTWORK_PUBLIC_COLUMNS).in("id", artworkIds);
     const mappedDbWorks = dbWorks ? dbWorks.map(mapDbArtworkToArtwork) : [];
     const worksById = new Map(
       (mappedDbWorks.length > 0 ? mappedDbWorks : artworkIds.map((wid) => getArtworkById(wid)).filter(Boolean))
@@ -338,7 +338,7 @@ export default async function ArtFairDetailPage({ params }: Props) {
                         {work.title}
                       </h3>
                       <p className="text-xs text-[#9A9A9A]">
-                        {work.isSold ? "Sold Out" : <Price work={work} />}
+                        {work.isSold ? "Sold Out" : <MemberPrice workId={work.id} asLink={false} guest="hide" />}
                       </p>
                     </div>
                   </Link>

@@ -91,6 +91,10 @@ export default function Footer() {
               <Bi ko="해외 배송이 가능합니다." en="Worldwide shipping available." />
             </p>
             <p>
+              <Link href="/terms" className="mr-4 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F6F4EB] transition-opacity duration-200"><Bi ko="이용약관" en="Terms" /></Link>
+              <Link href="/privacy" className="mr-4 font-semibold hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F6F4EB] transition-opacity duration-200"><Bi ko="개인정보처리방침" en="Privacy" /></Link>
+            </p>
+            <p>
               © {new Date().getFullYear()} FOEM — Field of Emotion. All rights reserved.
               <Link href="/admin" className="ml-4 hover:opacity-70 active:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F6F4EB] transition-opacity duration-200">Admin</Link>
             </p>

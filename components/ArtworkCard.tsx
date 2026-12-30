@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { type Artwork } from "@/lib/mockData";
 import { artworkPath } from "@/lib/artworkPath";
-import Price from "@/components/Price";
+import MemberPrice from "@/components/MemberPrice";
 
-// 샵/메인 공용 작품 카드 — 원본 비율 그대로(크롭 없음) + 제목/가격
-// hidePrice: 샵 목록(2026-12-23)과 메인(2026-12-28)은 가격 없이 제목만
-export default function ArtworkCard({ work, hidePrice = false }: { work: Artwork; hidePrice?: boolean }) {
+// 샵/메인 공용 작품 카드 — 원본 비율 그대로(크롭 없음) + 제목
+// 가격은 회원에게만 (2026-12-30). 비회원에게는 가격 줄이 보이지 않는다
+export default function ArtworkCard({ work }: { work: Artwork }) {
   return (
     <Link href={artworkPath(work)} className="group block">
       <div className="relative overflow-hidden bg-[#F2F2F2]">
@@ -26,9 +26,9 @@ export default function ArtworkCard({ work, hidePrice = false }: { work: Artwork
         <h3 className="text-sm font-bold uppercase tracking-wide text-black">
           {work.title}
         </h3>
-        {!hidePrice && (
-          <p className="text-sm uppercase tracking-wide text-[#767676] mt-0.5">
-            {work.isSold && !work.priceDisplay && !(work.price > 0) ? "Sold Out" : <Price work={work} />}
+        {!work.isSold && !work.notForSale && (
+          <p className="text-sm uppercase tracking-wide text-[#767676] mt-0.5 empty:hidden">
+            <MemberPrice workId={work.id} asLink={false} guest="hide" />
           </p>
         )}
       </div>

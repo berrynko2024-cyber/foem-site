@@ -1,24 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useCart } from "@/store/CartContext";
 import InquiryForm from "@/components/InquiryForm";
 import type { Artwork } from "@/lib/mockData";
 import Bi from "@/components/Bi";
 import { PRICE_HIDDEN } from "@/components/Price";
+import { useMember, type MemberPriceRow } from "@/components/MemberProvider";
 
 export default function ArtworkCTA({ work }: { work: Artwork }) {
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
   const [showInquiry, setShowInquiry] = useState(false);
+  // 가격은 회원에게만 — 로그인한 회원이면 가격을 불러와 장바구니 버튼을 보여준다 (2026-12-30)
+  const { user, profileDone, getPrice } = useMember();
+  const [fetched, setFetched] = useState<MemberPriceRow | null>(null);
+  const row = user && profileDone ? fetched : null;
+  useEffect(() => {
+    if (!user || !profileDone) return;
+    let alive = true;
+    getPrice(work.id).then((r) => alive && setFetched(r));
+    return () => {
+      alive = false;
+    };
+  }, [user, profileDone, work.id, getPrice]);
 
   const handleAdd = () => {
     addItem({
       id: work.id,
       title: work.title,
       artist: work.artistName,
-      price: work.price,
-      currency: work.currency ?? "KRW",
+      price: row?.price ?? 0,
+      currency: ((row?.currency ?? work.currency) || "KRW") as NonNullable<typeof work.currency>,
       image: work.images[0],
     });
     setAdded(true);
@@ -35,7 +48,8 @@ export default function ArtworkCTA({ work }: { work: Artwork }) {
     );
   }
 
-  if (work.priceDisplay === "문의" || work.priceDisplay === PRICE_HIDDEN) {
+  const buyable = row && row.price > 0 && row.price_display !== "문의" && row.price_display !== PRICE_HIDDEN;
+  if (!buyable) {
     return (
       <InquiryForm
         artworkId={work.id}

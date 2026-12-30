@@ -47,7 +47,7 @@ export default function WorksGrid({ items }: { items: Artwork[] }) {
             fadingIdx === idx ? "opacity-0" : "opacity-100"
           }`}
         >
-          <ArtworkCard work={artwork} hidePrice />
+          <ArtworkCard work={artwork} />
         </div>
       ))}
     </div>

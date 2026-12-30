@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { getArtworkById, artists as mockArtists } from "@/lib/mockData";
-import { supabase, mapDbArtworkToArtwork, mapDbArtistToArtist } from "@/lib/supabase";
+import { supabase, mapDbArtworkToArtwork, mapDbArtistToArtist, ARTWORK_PUBLIC_COLUMNS } from "@/lib/supabase";
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -12,7 +12,7 @@ export async function POST(request: Request) {
     // 1. Supabase DB에서 최신 작품 정보 조회
     const { data: dbArt } = await supabase
       .from("artworks")
-      .select("*")
+      .select(ARTWORK_PUBLIC_COLUMNS)
       .eq("id", artworkId)
       .maybeSingle();
 
@@ -43,7 +43,7 @@ The artwork you are discussing (using live gallery database):
 - Medium: ${work.medium ?? "unspecified"}
 - Dimensions: ${work.dimensions ?? "unspecified"}
 - Category: ${work.category}
-- Price Display Estimate: ${work.priceDisplay ?? (work.price > 0 ? `${work.price.toLocaleString("ko-KR")}원` : "Contact Gallery")}
+- Price: shown to members only — never mention or estimate a price
 - Emotional qualities: ${work.emotions?.join(", ") ?? "not specified"}
 ${work.artistStatement ? `- Artist's statement: "${work.artistStatement}"` : ""}
 ${work.description ? `- Description: ${work.description}` : ""}

@@ -97,6 +97,7 @@ export async function POST(req: NextRequest) {
     const cur = pendingOrder.currency === "USD" ? "USD" : "KRW";
     const { error: dbError } = await supabase.from("orders").insert({
       order_number: orderId,
+      user_id: pendingOrder.user_id ?? null, // 로그인한 회원이 주문했으면 내 계정 → 주문 내역에 보임
       customer_name: pendingOrder.customer?.name ?? "",
       customer_email: pendingOrder.customer?.email ?? "",
       customer_phone: pendingOrder.customer?.phone ?? null,

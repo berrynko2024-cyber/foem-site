@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { artworks, type Artwork } from "@/lib/mockData";
-import { supabase, mapDbArtworkToArtwork } from "@/lib/supabase";
+import { supabase, mapDbArtworkToArtwork, ARTWORK_PUBLIC_COLUMNS } from "@/lib/supabase";
 import { shopWorks } from "@/lib/shopWorks";
 import ShopClient from "./ShopClient";
 import { buildSeoMetadata, SHOP_SEO } from "@/lib/seo";
@@ -13,7 +13,7 @@ export const metadata: Metadata = buildSeoMetadata({ ...SHOP_SEO, path: "/shop" 
 export default async function ShopPage() {
   const { data, error } = await supabase
     .from("artworks")
-    .select("*")
+    .select(ARTWORK_PUBLIC_COLUMNS)
     .order("created_at", { ascending: false });
 
   if (error) {

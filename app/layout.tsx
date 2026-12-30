@@ -6,6 +6,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CartProvider } from "@/store/CartContext";
+import MemberProvider from "@/components/MemberProvider";
 import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
 import { SITE, ORG_ID, ORGANIZATION, jsonLdString } from "@/lib/structuredData";
@@ -116,11 +117,13 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-foem-cream text-foem-dark">
-        <CartProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </CartProvider>
+        <MemberProvider>
+          <CartProvider>
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </CartProvider>
+        </MemberProvider>
         <Analytics />
         {/* Google Analytics — next/script로 로드해 첫 화면 렌더링을 막지 않음 */}
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-FDMPT09PHJ" strategy="afterInteractive" />
