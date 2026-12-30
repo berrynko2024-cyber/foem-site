@@ -41,8 +41,196 @@ export type Insight = {
 /** 사진 폴더는 예전 주소 이름 그대로 둠 (블로잉 사진도 여기 있음, 블로잉 글 쓸 때 사용) */
 const GLASS = "/insights/glass-casting-blowing-fusing";
 const STEEL = "/insights/steel-sculpture-forging-welding";
+const POSITIONS = "/insights/positions-berlin-art-fair";
 
 export const INSIGHTS: Insight[] = [
+  {
+    slug: "positions-berlin-art-fair",
+    seoTitle: "포지션스 베를린 아트페어란? 베를린 아트 위크의 아트페어 | FOEM 포엠",
+    description:
+      "포지션스 베를린은 매년 9월 베를린 아트 위크 기간에 옛 템펠호프 공항 격납고에서 열리는 아트페어입니다. 2026년 20개국 96개 갤러리가 참가한 이 아트페어의 성격과 관람 정보, 서울 갤러리 포엠(FOEM)의 A31 부스를 사진과 함께 소개합니다.",
+    title: {
+      ko: "포지션스 베를린은 어떤 아트페어일까",
+      en: "What Is POSITIONS Berlin Art Fair?",
+    },
+    lead: {
+      ko: "포지션스 베를린(POSITIONS Berlin Art Fair)은 매년 9월 베를린 아트 위크 기간에 옛 템펠호프 공항 격납고에서 열리는 아트페어입니다. 2026년에는 9월 10일부터 13일까지 20개국 96개 갤러리가 참가했고, 서울의 갤러리 포엠(FOEM)은 A31 부스에서 한국 작가들의 사진, 회화, 유리, 조각을 선보였습니다.",
+      en: "POSITIONS Berlin Art Fair takes place every September during Berlin Art Week, in the hangars of the former Tempelhof Airport. In 2026 it ran from September 10 to 13 with 96 galleries from 20 countries. FOEM, a gallery from Seoul, showed photography, painting, glass and sculpture by Korean artists at booth A31.",
+    },
+    category: { ko: "아트페어", en: "Art Fair" },
+    date: "2027-01-01",
+    cover: {
+      src: `${POSITIONS}/foem-booth-a31-positions-berlin-2026.webp`,
+      width: 1600,
+      height: 1200,
+      alt: { ko: "포지션스 베를린 2026 포엠(FOEM) A31 부스 전경", en: "FOEM booth A31 at POSITIONS Berlin 2026" },
+      caption: { ko: "포지션스 베를린 2026, 포엠(FOEM) A31 부스", en: "FOEM booth A31, POSITIONS Berlin 2026" },
+      href: "/art-fair/positions-berlin-2026",
+    },
+    shareImage: `${POSITIONS}/share.jpg`,
+    body: [
+      { type: "h2", text: { ko: "베를린 아트 위크의 아트페어", en: "The art fair of Berlin Art Week" } },
+      {
+        type: "p",
+        text: {
+          ko: "베를린 아트 위크는 매년 9월 베를린의 미술관, 갤러리, 전시 공간이 함께 여는 미술 주간입니다. 포지션스 베를린은 2014년부터 베를린 아트 위크의 공식 파트너이고, 지금은 아트 위크 기간에 열리는 유일한 아트페어입니다.",
+          en: "Berlin Art Week is held every September, when the city's museums, galleries and project spaces open their programs together. POSITIONS Berlin has been its official partner since 2014 and is now the only art fair of Berlin Art Week.",
+        },
+      },
+      {
+        type: "p",
+        text: {
+          ko: "2026년은 열세 번째 행사였습니다. 20개국에서 96개 갤러리가 참가했고 2만 8천 명이 넘는 관람객이 찾았습니다. 해마다 한 나라를 정해 소개하는데, 2026년에는 튀르키예 갤러리들을 따로 조명했습니다.",
+          en: "2026 was the thirteenth edition. 96 galleries from 20 countries took part, and more than 28,000 visitors came. Each year the fair gives one country special attention. In 2026 it was galleries from Türkiye.",
+        },
+      },
+      { type: "h2", text: { ko: "옛 공항 격납고에서 열린다", en: "Held in the hangars of a former airport" } },
+      {
+        type: "p",
+        text: {
+          ko: "행사장은 2008년 문을 닫은 템펠호프 공항의 5번과 6번 격납고입니다. 비행기가 드나들던 높은 천장 아래에 부스가 줄지어 서고, 격납고 밖으로는 공원이 된 옛 활주로가 넓게 펼쳐집니다.",
+          en: "The fair is held in Hangars 5 and 6 of Tempelhof Airport, which closed in 2008. Booths stand in rows under the high roof built for aircraft, and outside the hangars the old runways have become a wide open park.",
+        },
+      },
+      {
+        type: "images",
+        images: [
+          {
+            src: `${POSITIONS}/tempelhof-airport-hangar.webp`,
+            width: 1200,
+            height: 1600,
+            alt: { ko: "초록색 철문이 이어진 템펠호프 공항 격납고 외벽", en: "The green steel doors of the Tempelhof Airport hangars" },
+            caption: { ko: "템펠호프 공항 격납고 바깥", en: "Outside the Tempelhof Airport hangars" },
+          },
+          {
+            src: `${POSITIONS}/positions-berlin-2026-entrance-wall.webp`,
+            width: 1200,
+            height: 1600,
+            alt: { ko: "POSITIONS Berlin Art Fair 10-13 Sep 2026 Flughafen Tempelhof Hangar 5-6 안내 벽", en: "The POSITIONS Berlin Art Fair 2026 wall: 10-13 Sep 2026, Flughafen Tempelhof Hangar 5-6" },
+            caption: { ko: "격납고 안 포지션스 베를린 2026 안내 벽", en: "The POSITIONS Berlin 2026 wall inside the hangar" },
+          },
+        ],
+      },
+      { type: "h2", text: { ko: "관람 전에 알아두면 좋은 것", en: "Before you go" } },
+      {
+        type: "list",
+        items: [
+          { ko: "베를린 아트 위크와 같은 주에 열립니다. 아트페어와 함께 시내 미술관과 갤러리 전시를 묶어 일정을 짜기 좋습니다.", en: "It runs in the same week as Berlin Art Week, so you can plan the fair together with museum and gallery shows across the city." },
+          { ko: "부스마다 번호가 있습니다. 보고 싶은 갤러리가 있다면 공식 사이트의 참가 갤러리 목록에서 부스 번호를 먼저 찾아 두세요.", en: "Every booth has a number. If there is a gallery you want to see, look up its booth number in the exhibitor list on the official site first." },
+          { ko: "작품 옆 벽의 작은 라벨에 작가, 제목, 재료, 크기, 제작 연도가 적혀 있습니다. 궁금한 작품은 부스에 있는 갤러리 사람에게 물어보면 됩니다.", en: "The small label beside each work gives the artist, title, medium, size and year. For anything more, ask the gallery staff in the booth." },
+          { ko: "다음 포지션스 베를린은 2027년 9월 9일부터 12일까지 같은 템펠호프 공항에서 열립니다.", en: "The next POSITIONS Berlin runs from September 9 to 12, 2027, again at Tempelhof Airport." },
+        ],
+      },
+      { type: "h2", text: { ko: "포엠(FOEM)의 A31 부스", en: "FOEM at booth A31" } },
+      {
+        type: "p",
+        text: {
+          ko: "포엠은 A31 부스에서 한국 작가 7명의 작품을 선보였습니다. 빈 벽만 서 있던 부스에 설치를 마치자, 가운데에는 서병관의 철 조각이 놓이고 벽에는 베티문의 사진과 여러 작가의 회화가 걸리고, 받침대 위에는 이영재의 유리 작품이 자리를 잡았습니다.",
+          en: "At booth A31, FOEM showed works by seven Korean artists. The booth began as bare walls. Once installed, Byeong Gwan Seo's steel sculpture stood at the center, photographs by Betty Moon and paintings hung on the walls, and Young Jae Lee's glass sat on plinths.",
+        },
+      },
+      {
+        type: "images",
+        images: [
+          {
+            src: `${POSITIONS}/foem-booth-before-installation.webp`,
+            width: 1600,
+            height: 1200,
+            alt: { ko: "설치 전 빈 벽만 서 있는 A31 부스", en: "Booth A31 with bare walls before installation" },
+            caption: { ko: "설치 전", en: "Before installation" },
+          },
+          {
+            src: `${POSITIONS}/foem-booth-after-installation.webp`,
+            width: 1600,
+            height: 1200,
+            alt: { ko: "설치를 마친 A31 부스, 가운데 탁자 위 철 조각", en: "Booth A31 after installation, with a steel sculpture on the central table" },
+            caption: { ko: "설치를 마친 부스", en: "After installation" },
+          },
+        ],
+      },
+      {
+        type: "images",
+        images: [
+          {
+            src: `${POSITIONS}/betty-moon-photographs-at-positions.webp`,
+            width: 1200,
+            height: 1600,
+            alt: { ko: "부스 벽에 걸린 베티문의 사진 작품 네 점", en: "Four photographs by Betty Moon on the booth wall" },
+            caption: { ko: "베티문의 사진 작품", en: "Photographs by Betty Moon" },
+            href: "/artists/betty-moon",
+          },
+          {
+            src: `${POSITIONS}/young-jae-lee-glass-at-positions.webp`,
+            width: 1200,
+            height: 1600,
+            alt: { ko: "받침대 위의 파란 유리 작품, 이영재", en: "Blue glass works by Young Jae Lee on a plinth" },
+            caption: { ko: "받침대 위 이영재의 유리 작품", en: "Glass by Young Jae Lee on a plinth" },
+            href: "/artists/young-jae-lee",
+          },
+        ],
+      },
+      {
+        type: "image",
+        image: {
+          src: `${POSITIONS}/byeong-gwan-seo-steel-apple-at-positions.webp`,
+          width: 1200,
+          height: 1600,
+          alt: { ko: "받침대 위에 놓인 서병관의 철 사과 조각", en: "Byeong Gwan Seo's steel apple sculpture on a plinth" },
+          caption: { ko: "서병관, 선악과 연작", en: "Byeong Gwan Seo, The Forbidden Fruit series" },
+          href: "/artists/byeong-gwan-seo",
+        },
+      },
+      { type: "h2", text: { ko: "다음은 아트 카를스루에", en: "Next: art KARLSRUHE" } },
+      {
+        type: "p",
+        text: {
+          ko: "포엠은 2027년 2월 18일부터 21일까지 독일 카를스루에에서 열리는 아트 카를스루에(art KARLSRUHE)에 참가합니다. 참여 작가와 부스 소식은 아트페어 페이지에 이어서 올립니다.",
+          en: "FOEM takes part in art KARLSRUHE in Karlsruhe, Germany, from February 18 to 21, 2027. Artists and booth details will follow on the art fair page.",
+        },
+      },
+    ],
+    artistsTitle: { ko: "포지션스 베를린에서 만난 작가", en: "Artists shown at POSITIONS Berlin" },
+    artists: [
+      {
+        slug: "betty-moon",
+        name: { ko: "사진작가 베티문", en: "Betty Moon" },
+        text: {
+          ko: "한지에 사진을 인화하는 작업으로 빛과 시간이 머문 장면을 담습니다. 포지션스 베를린에서는 한지 인화 작품과 새 연작을 함께 걸었습니다.",
+          en: "Betty Moon prints photographs on hanji, Korean paper, to hold scenes where light and time have settled. At POSITIONS Berlin, hanji prints hung beside a new series.",
+        },
+        works: [
+          { href: "/shop/bettymoon-murmur", label: { ko: "출품작 Mur Mur", en: "Mur Mur" } },
+          { href: "/shop/bettymoon-tableisready", label: { ko: "출품작 Table is Ready", en: "Table is Ready" } },
+        ],
+      },
+      {
+        slug: "young-jae-lee",
+        name: { ko: "유리작가 이영재", en: "Young Jae Lee" },
+        text: {
+          ko: "유리 캐스팅을 중심으로 퓨징도 함께 씁니다. 집과 배의 형태를 유리로 만들어 지나가는 빛과 시간이 잠시 머물 자리를 만듭니다.",
+          en: "Lee works mainly in casting, and also in fusing. Houses and boats made of glass become places where passing light and time can rest for a moment.",
+        },
+        works: [
+          { href: "/shop/youngjaelee-dawn", label: { ko: "출품작 dawn", en: "dawn" } },
+          { href: "/shop/youngjaelee-citylandscape2", label: { ko: "출품작 도시풍경", en: "City Landscape" } },
+        ],
+      },
+      {
+        slug: "byeong-gwan-seo",
+        name: { ko: "조각가 서병관", en: "Byeong Gwan Seo" },
+        text: {
+          ko: "철을 두드리고 용접해 사과를 만드는 선악과 연작을 이어 가고 있습니다. 포지션스 베를린에서는 철 조각과 평면 작업을 함께 선보였습니다.",
+          en: "Seo continues The Forbidden Fruit, a series of apples forged and welded from steel. At POSITIONS Berlin, steel sculptures were shown together with works on canvas.",
+        },
+        works: [
+          { href: "/shop/w81", label: { ko: "출품작 선악과", en: "The Forbidden Fruit" } },
+          { href: "/shop/w78", label: { ko: "출품작 선악과(베어 문 사과)", en: "The Forbidden Fruit (bitten apple)" } },
+        ],
+      },
+    ],
+    // 참고 목록은 화면에 넣지 않음 (사용자 2026-12-30). 출처: positions.de, positions.de/ueber-uns.html, positions.de/positions-berlin-en.html (2026-12-30 확인)
+    sources: [],
+  },
   {
     slug: "steel-sculpture-forging-welding",
     seoTitle: "철 조각은 어떻게 만들까: 단조와 용접, 관리법까지 | FOEM 포엠",
