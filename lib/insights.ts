@@ -11,6 +11,8 @@ export type InsightBlock =
   | { type: "p"; text: Text }
   | { type: "h2"; text: Text }
   | { type: "image"; image: InsightImage }
+  /** 세로 사진 두 장 나란히 (휴대폰에서는 위아래) */
+  | { type: "images"; images: [InsightImage, InsightImage] }
   | { type: "table"; head: Text[]; rows: Text[][] }
   | { type: "list"; items: Text[] };
 
@@ -144,6 +146,26 @@ export const INSIGHTS: Insight[] = [
           { ko: "이음매: 녹았다 굳은 자국이 방울이나 물결처럼 남아 있으면 용접한 자리입니다.", en: "Joints: beads or ripples of metal that melted and set mark a weld." },
           { ko: "표면: 망치 자국이나 완만하게 휜 면은 두드려 만든 흔적일 수 있습니다.", en: "Surface: hammer marks and gently curved planes can be signs of forging." },
           { ko: "빈 곳: 철이 없는 자리로 벽과 그림자가 어떻게 보이는지도 함께 보세요.", en: "Openings: notice how the wall and shadows appear where there is no metal." },
+        ],
+      },
+      {
+        type: "images",
+        images: [
+          {
+            src: `${STEEL}/byeong-gwan-seo-forbidden-fruit-bitten-apple-surface-detail.webp`,
+            width: 1000,
+            height: 1500,
+            alt: { ko: "한 입 베어 문 철 사과의 매끈한 겉면과 거칠게 녹은 속, 서병관 선악과 부분", en: "Detail of a bitten steel apple, smooth outside and roughly melted inside, The Forbidden Fruit by Byeong Gwan Seo" },
+            caption: { ko: "매끈한 겉면과 녹았다 굳은 속. 서병관, 선악과(부분), 19 × 18 × 22 cm, 2026", en: "A smooth skin and a melted, set core. Byeong Gwan Seo, The Forbidden Fruit (detail), 19 × 18 × 22 cm, 2026" },
+            href: "/shop/w78",
+          },
+          {
+            src: `${STEEL}/byeong-gwan-seo-forbidden-fruit-apple-core-weld-detail.webp`,
+            width: 1000,
+            height: 1500,
+            alt: { ko: "용접 자국이 물결처럼 겹친 철 사과 심의 표면, 서병관 선악과 부분", en: "Detail of a steel apple core with weld marks layered like ripples, The Forbidden Fruit by Byeong Gwan Seo" },
+            caption: { ko: "물결처럼 겹친 용접 자국. 서병관, 선악과 연작(부분)", en: "Weld marks layered like ripples. Byeong Gwan Seo, The Forbidden Fruit series (detail)" },
+          },
         ],
       },
       {

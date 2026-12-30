@@ -105,6 +105,12 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
             );
           if (block.type === "p") return <Bi key={i} as="p" className="mt-4" {...block.text} />;
           if (block.type === "image") return <div key={i} className="mt-8"><Figure image={block.image} /></div>;
+          if (block.type === "images")
+            return (
+              <div key={i} className="mt-8 grid sm:grid-cols-2 gap-6 [&_figure]:max-w-none!">
+                {block.images.map((image) => <Figure key={image.src} image={image} />)}
+              </div>
+            );
           if (block.type === "list")
             return (
               <ul key={i} className="mt-4 space-y-2 list-disc pl-5 marker:text-[#BDBDBD]">

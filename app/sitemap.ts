@@ -118,7 +118,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: x.updated ?? x.date,
     priority: 0.8,
     changeFrequency: "monthly" as const,
-    images: [x.cover, ...x.body.flatMap((b) => (b.type === "image" ? [b.image] : []))]
+    images: [x.cover, ...x.body.flatMap((b) => (b.type === "image" ? [b.image] : b.type === "images" ? b.images : []))]
       .map((i) => toAbsoluteUrl(i.src))
       .filter((s): s is string => !!s),
   }));
