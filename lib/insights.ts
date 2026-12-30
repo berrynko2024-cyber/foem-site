@@ -22,6 +22,8 @@ export type Insight = {
   title: Text;
   /** 첫 문단 — 질문에 대한 답 */
   lead: Text;
+  /** 목록 사진 아래 작은 분류 글자 */
+  category: Text;
   date: string;
   updated?: string;
   cover: InsightImage;
@@ -50,6 +52,7 @@ export const INSIGHTS: Insight[] = [
       ko: "철 조각은 주로 두 가지 방법으로 만듭니다. 달군 철을 두드려 모양을 잡는 단조, 그리고 불꽃으로 철을 녹여 잇는 용접입니다. 완성된 뒤에는 습기와 손자국을 피하는 것이 관리의 핵심입니다.",
       en: "Steel sculpture is made mainly in two ways: forging, which shapes heated metal with a hammer, and welding, which melts metal with a flame to join it. Once the work is finished, the key to its care is keeping away moisture and fingerprints.",
     },
+    category: { ko: "조각", en: "Sculpture" },
     date: "2026-12-30",
     cover: {
       src: `${STEEL}/byeong-gwan-seo-forbidden-fruit-welded-steel-lines.webp`,
@@ -208,6 +211,7 @@ export const INSIGHTS: Insight[] = [
       ko: "틀 안에서 유리를 녹여 형태를 얻으면 캐스팅, 녹은 유리에 숨을 불어 넣어 부풀리면 블로잉, 유리 조각을 겹쳐 가마의 열로 붙이면 퓨징입니다. 같은 유리지만 만드는 방법에 따라 빛이 지나가는 모습이 달라집니다.",
       en: "Casting melts glass inside a mold. Blowing inflates molten glass with breath. Fusing layers pieces of glass and joins them with the heat of a kiln. The material is the same, but each method changes how light moves through it.",
     },
+    category: { ko: "유리", en: "Glass" },
     date: "2026-12-28",
     cover: {
       src: `${GLASS}/young-jae-lee-dawn-glass-casting.webp`,
