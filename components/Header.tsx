@@ -38,6 +38,15 @@ function YouTubeIcon() {
   );
 }
 
+function CartIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-[19px] h-[19px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 8h14l-1.2 12H6.2z" />
+      <path d="M9 8V6.5a3 3 0 0 1 6 0V8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 // 글자 대신 아이콘 (aria-label로 이름은 그대로 읽힘)
 const NAV_RIGHT = [
   { href: "https://www.instagram.com/foem_korea/", label: "Instagram", Icon: InstagramIcon },
@@ -70,15 +79,25 @@ export default function Header() {
 
         {/* Right nav */}
         <div className="hidden xl:flex items-center gap-6">
-          <div className="flex items-center gap-1 -mr-2">
+          <div className="flex items-center gap-1">
             {NAV_RIGHT.map(({ href, label, Icon }) => (
               <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className={iconLinkClass}>
                 <Icon />
               </a>
             ))}
           </div>
-          <Link href="/cart" className={navLinkClass}>
-            Cart{totalItems > 0 ? ` (${totalItems})` : " ↗"}
+          <Link
+            href="/cart"
+            aria-label={`Cart (${totalItems})`}
+            title="Cart"
+            className={`relative ${iconLinkClass}`}
+          >
+            <CartIcon />
+            {totalItems > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#268042] text-white text-[10px] leading-4 text-center">
+                {totalItems}
+              </span>
+            )}
           </Link>
           <LangToggle />
         </div>
@@ -87,6 +106,19 @@ export default function Header() {
         <div className="xl:hidden flex-1 -ml-1.5">
           <LangToggle />
         </div>
+        <Link
+          href="/cart"
+          aria-label={`Cart (${totalItems})`}
+          className={`xl:hidden relative mr-2 ${iconLinkClass}`}
+          onClick={() => setMenuOpen(false)}
+        >
+          <CartIcon />
+          {totalItems > 0 && (
+            <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#268042] text-white text-[10px] leading-4 text-center">
+              {totalItems}
+            </span>
+          )}
+        </Link>
         <button
           className="xl:hidden p-1"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -104,10 +136,7 @@ export default function Header() {
       {menuOpen && (
         <div className={`xl:hidden ${bg}`}>
           <nav className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-5">
-            {[
-              ...NAV_LEFT,
-              { href: "/cart", label: `Cart (${totalItems})` },
-            ].map(({ href, label }) => (
+            {NAV_LEFT.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
