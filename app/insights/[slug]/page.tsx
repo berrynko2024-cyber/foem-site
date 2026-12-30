@@ -152,16 +152,18 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
         <div className="mt-8 grid sm:grid-cols-2 gap-x-10 gap-y-12">
           {post.artists.map((a) => (
             <div key={a.slug} className="break-keep">
-              <h3 className="text-xl font-medium text-[#1A1A1A]" style={bodyFont}><Bi {...a.name} /></h3>
+              <h3 className="text-2xl md:text-[26px] font-semibold text-[#1A1A1A]" style={bodyFont}><Bi {...a.name} /></h3>
               <Bi as="p" className="mt-3 text-base text-[#3A3A3A] leading-relaxed" {...a.text} />
               <ul className="mt-4 space-y-2 text-[15px]">
                 {a.works.map((w) => <li key={w.href}><Link href={w.href} className={linkClass}><Bi {...w.label} /></Link></li>)}
-                <li>
-                  <Link href={`/artists/${a.slug}`} className={linkClass}>
-                    <Bi ko={`${a.name.ko} 작가 페이지`} en={`About ${a.name.en}`} />
-                  </Link>
-                </li>
               </ul>
+              {/* 전시 상세 "Artist Page" 버튼과 같은 모양 */}
+              <Link
+                href={`/artists/${a.slug}`}
+                className="mt-6 inline-flex items-center gap-2 border border-[#268042] px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-[#268042] hover:bg-[#268042] hover:text-[#F6F4EB] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#268042] transition-[background-color,color,transform] duration-200"
+              >
+                <Bi ko="작가 페이지" en="Artist Page" /> →
+              </Link>
             </div>
           ))}
         </div>
