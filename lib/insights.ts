@@ -3,6 +3,7 @@
  * 글 구조: 첫 문단에서 질문에 바로 답하기 → 정보 → 마지막에 "이렇게 작업하는 작가가 있습니다"로 연결.
  * - 네이버 블로그 글과 같은 문장을 쓰지 말 것 (중복 글로 처리될 수 있음)
  * - 가격은 적지 않는다. 사실은 근거가 있는 것만 적고 sources에 출처를 남긴다
+ * - AI 말투 금지: 긴 줄표(—), "A가 아니라 B" 같은 대구, 과장된 비유. 평범한 문장으로 쓴다
  * - 사진은 긴 변 1600px 이하 webp로 줄여 public/insights/{slug}/ 에 넣는다 (Vercel 이미지 변환을 거치지 않음)
  */
 type Text = { ko: string; en: string };
@@ -22,7 +23,7 @@ export type Insight = {
   seoTitle: string;
   description: string;
   title: Text;
-  /** 첫 문단 — 질문에 대한 답 */
+  /** 첫 문단: 질문에 대한 답 */
   lead: Text;
   /** 목록 사진 아래 작은 분류 글자 */
   category: Text;
@@ -37,14 +38,14 @@ export type Insight = {
   sources: { label: string; url: string }[];
 };
 
-/** 사진 폴더는 예전 주소 이름 그대로 둠 (블로잉 사진도 여기 있음 — 블로잉 글 쓸 때 사용) */
+/** 사진 폴더는 예전 주소 이름 그대로 둠 (블로잉 사진도 여기 있음, 블로잉 글 쓸 때 사용) */
 const GLASS = "/insights/glass-casting-blowing-fusing";
 const STEEL = "/insights/steel-sculpture-forging-welding";
 
 export const INSIGHTS: Insight[] = [
   {
     slug: "steel-sculpture-forging-welding",
-    seoTitle: "철 조각은 어떻게 만들까 — 단조와 용접, 관리법까지 | FOEM 포엠",
+    seoTitle: "철 조각은 어떻게 만들까: 단조와 용접, 관리법까지 | FOEM 포엠",
     description:
       "달궈서 두드리면 단조, 불꽃으로 녹여 이으면 용접입니다. 철 조각을 만드는 두 방법과 용접 조각의 시작, 집에서 녹을 막는 관리법을 실제 작품과 함께 알려드립니다.",
     title: {
@@ -207,7 +208,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "glass-casting",
-    seoTitle: "유리 캐스팅이란 — 틀을 만들고 가마에서 녹이는 과정 | FOEM 포엠",
+    seoTitle: "유리 캐스팅이란? 틀을 만들고 가마에서 녹이는 과정 | FOEM 포엠",
     description:
       "유리 캐스팅은 틀 안에 유리를 채워 가마에서 녹여 형태를 얻는 기법입니다. 블로잉·퓨징과의 차이, 원형부터 연마까지의 과정, 작품을 볼 때 살펴볼 곳과 관리법을 유리작가 이영재의 작업 과정과 함께 알려드립니다.",
     title: {
@@ -278,14 +279,14 @@ export const INSIGHTS: Insight[] = [
       {
         type: "p",
         text: {
-          ko: "1. 원형 만들기 — 완성될 작품과 똑같은 모양을 왁스로 깎아 만듭니다. 이 원형의 모서리와 면이 그대로 유리에 옮겨집니다.",
+          ko: "먼저 완성될 작품과 똑같은 모양을 왁스로 깎아 원형을 만듭니다. 이 원형의 모서리와 면이 그대로 유리에 옮겨집니다.",
           en: "1. The model. The artist carves the exact shape of the finished work in wax. Every edge and surface of this model will carry over into the glass.",
         },
       },
       {
         type: "p",
         text: {
-          ko: "2. 틀 뜨기 — 원형을 둘러싼 뒤 열에 견디는 석고를 부어 굳힙니다. 이 틀이 가마 안에서 녹은 유리를 받아 냅니다.",
+          ko: "다음으로 원형을 둘러싼 뒤 열에 견디는 석고를 부어 굳힙니다. 이 틀이 가마 안에서 녹은 유리를 받아 냅니다.",
           en: "2. The mold. The model is enclosed and covered with heat-resistant plaster. Once set, this mold will hold the molten glass in the kiln.",
         },
       },
@@ -311,14 +312,14 @@ export const INSIGHTS: Insight[] = [
       {
         type: "p",
         text: {
-          ko: "3. 원형 빼내기 — 틀이 굳으면 열을 가해 안의 왁스를 녹여 빼냅니다. 원형이 있던 자리가 비어 작품 모양의 빈 공간이 남습니다.",
+          ko: "틀이 굳으면 열을 가해 안의 왁스를 녹여 빼냅니다. 원형이 있던 자리가 비어 작품 모양의 빈 공간이 남습니다.",
           en: "3. Removing the model. When the mold has set, heat melts the wax out. What remains is an empty space in the shape of the work.",
         },
       },
       {
         type: "p",
         text: {
-          ko: "4. 유리 채우기 — 빈 틀 위에 유리 덩어리를 수북이 쌓습니다. 유리는 녹으면 부피가 줄어들기 때문에 틀보다 넉넉하게 올립니다. 어떤 색의 유리를 얼마나 넣느냐에 따라 작품의 색이 정해집니다.",
+          ko: "빈 틀 위에는 유리 덩어리를 수북이 쌓습니다. 유리는 녹으면 부피가 줄어들기 때문에 틀보다 넉넉하게 올립니다. 어떤 색의 유리를 얼마나 넣느냐에 따라 작품의 색이 정해집니다.",
           en: "4. Filling with glass. Chunks of glass are piled high on the empty mold. Glass settles as it melts, so the artist adds more than the mold seems to need. The color and amount of glass decide the color of the work.",
         },
       },
@@ -344,14 +345,14 @@ export const INSIGHTS: Insight[] = [
       {
         type: "p",
         text: {
-          ko: "5. 가마에서 녹이고 식히기 — 틀째 가마에 넣고 850~900도 정도까지 올리면 유리가 녹아 틀 안을 채웁니다. 그다음이 더 중요합니다. 갑자기 식으면 안쪽에 힘이 남아 금이 가기 때문에 온도를 아주 천천히 내립니다. 이 과정을 서냉이라고 하고, 작품이 두꺼울수록 며칠씩 걸립니다.",
+          ko: "이제 틀째 가마에 넣고 850~900도 정도까지 올리면 유리가 녹아 틀 안을 채웁니다. 그다음이 더 중요합니다. 갑자기 식으면 안쪽에 힘이 남아 금이 가기 때문에 온도를 아주 천천히 내립니다. 이 과정을 서냉이라고 하고, 작품이 두꺼울수록 며칠씩 걸립니다.",
           en: "5. Melting and cooling. The mold goes into the kiln, and at around 850 to 900°C the glass melts and fills it. What follows matters even more. Glass that cools too fast keeps stress inside and cracks, so the temperature is lowered very slowly. This step is called annealing, and for thick works it takes days.",
         },
       },
       {
         type: "p",
         text: {
-          ko: "6. 틀 깨기와 연마 — 다 식으면 석고 틀을 깨서 유리를 꺼냅니다. 갓 나온 유리는 표면이 뿌옇기 때문에 거친 것부터 고운 것까지 차례로 갈고 닦아 투명한 면과 반투명한 면을 만듭니다.",
+          ko: "다 식으면 석고 틀을 깨서 유리를 꺼냅니다. 갓 나온 유리는 표면이 뿌옇기 때문에 거친 것부터 고운 것까지 차례로 갈고 닦아 투명한 면과 반투명한 면을 만듭니다.",
           en: "6. Breaking the mold and polishing. Once cool, the plaster is broken away. Fresh from the mold the glass is cloudy, so it is ground and polished, from coarse to fine, until some faces turn clear and others stay softly frosted.",
         },
       },
@@ -386,9 +387,9 @@ export const INSIGHTS: Insight[] = [
       {
         type: "list",
         items: [
-          { ko: "두꺼운 곳과 얇은 곳의 색 차이 — 캐스팅 유리만의 깊이가 드러납니다.", en: "The difference in color between thick and thin parts, where the depth of cast glass shows." },
-          { ko: "투명하게 닦은 면과 뿌옇게 남긴 면 — 작가가 빛을 어디로 들이고 어디서 머물게 했는지 보입니다.", en: "Clear polished faces against frosted ones, which show where the artist lets light in and where it rests." },
-          { ko: "안쪽의 작은 기포 — 녹는 동안 생긴 자연스러운 흔적으로, 결함이 아니라 재료의 표정입니다.", en: "Small bubbles inside, natural traces of melting that are part of the material, not flaws." },
+          { ko: "두꺼운 곳과 얇은 곳의 색 차이를 보세요. 캐스팅 유리만의 깊이가 드러납니다.", en: "The difference in color between thick and thin parts, where the depth of cast glass shows." },
+          { ko: "투명하게 닦은 면과 뿌옇게 남긴 면을 비교해 보세요. 작가가 빛을 어디로 들이고 어디서 머물게 했는지 보입니다.", en: "Clear polished faces against frosted ones, which show where the artist lets light in and where it rests." },
+          { ko: "안쪽에 작은 기포가 보일 수 있습니다. 유리가 녹는 동안 자연스럽게 생긴 흔적입니다.", en: "Small bubbles inside, natural traces of melting that are part of the material, not flaws." },
         ],
       },
       { type: "h2", text: { ko: "집에서 두고 관리하는 법", en: "Caring for it at home" } },
