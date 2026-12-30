@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { usePathname } from "next/navigation";
 import { useCart } from "@/store/CartContext";
 import LangToggle from "@/components/LangToggle";
 
@@ -62,11 +61,9 @@ const navLinkClass =
 export default function Header() {
   const { totalItems } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
-  // Insights는 흰 바탕 (헤더도 같이)
-  const bg = usePathname().startsWith("/insights") ? "bg-white" : "bg-[#F6F4EB]";
 
   return (
-    <header className={`sticky top-0 z-50 ${bg}`}>
+    <header className="sticky top-0 z-50 bg-[#F6F4EB]">
       <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
         {/* Left nav */}
         <nav className="hidden xl:flex items-center gap-6">
@@ -135,7 +132,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className={`xl:hidden ${bg}`}>
+        <div className="xl:hidden bg-[#F6F4EB]">
           <nav className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-5">
             {NAV_LEFT.map(({ href, label }) => (
               <Link
