@@ -20,15 +20,15 @@ export default function InsightsPage() {
           <Bi as="p" className="mt-1 text-[15px] text-[#4A4A4A] leading-relaxed break-keep" ko={INSIGHTS_SEO.intro} en={INSIGHTS_SEO.introEn} />
         </header>
 
-        {/* 2열, 오른쪽 열은 조금 내려서 엇갈리게 */}
-        <ul className="mt-24 md:mt-36 grid md:grid-cols-2 gap-x-16 lg:gap-x-24 gap-y-24 md:gap-y-40">
-          {INSIGHTS.map((x, i) => (
-            <li key={x.slug} className={i % 2 === 1 ? "md:mt-32" : ""}>
+        {/* 2열 — 행마다 사진·제목 높이를 맞춤 */}
+        <ul className="mt-24 md:mt-36 grid md:grid-cols-2 gap-x-16 lg:gap-x-24 gap-y-20 md:gap-y-28">
+          {INSIGHTS.map((x) => (
+            <li key={x.slug}>
               <Link
                 href={insightPath(x)}
                 className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#268042] focus-visible:ring-offset-8"
               >
-                <div className="overflow-hidden bg-[#F2F2F2]">
+                <div className="aspect-[3/2] overflow-hidden bg-[#F2F2F2]">
                   <Image
                     src={x.cover.src}
                     alt={`${x.cover.alt.ko} — ${x.cover.alt.en}`}
@@ -36,7 +36,7 @@ export default function InsightsPage() {
                     height={x.cover.height}
                     unoptimized
                     sizes="(min-width: 768px) 50vw, 100vw"
-                    className="w-full h-auto group-hover:scale-[1.02] transition-transform duration-700 ease-out"
+                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700 ease-out"
                   />
                 </div>
                 <p className="mt-5 flex gap-3 text-[13px] text-[#9A9A9A]">
