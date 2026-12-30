@@ -19,10 +19,33 @@ const NAV_LEFT = [
   { href: "/join", label: "Join" },
 ];
 
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function YouTubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-[20px] h-[20px]" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+      <path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+// 글자 대신 아이콘 (aria-label로 이름은 그대로 읽힘)
 const NAV_RIGHT = [
-  { href: "https://www.instagram.com/foem_korea/", label: "Instagram", external: true },
-  { href: "https://www.youtube.com/@foemart", label: "YouTube", external: true },
+  { href: "https://www.instagram.com/foem_korea/", label: "Instagram", Icon: InstagramIcon },
+  { href: "https://www.youtube.com/@foemart", label: "YouTube", Icon: YouTubeIcon },
 ];
+
+const iconLinkClass =
+  "inline-flex items-center justify-center w-8 h-8 text-[#1a5c30] hover:text-[#268042] hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#268042] rounded-full transition-[transform,color] duration-200";
 
 const navLinkClass =
   "text-[12px] tracking-[0.18em] uppercase text-[#1a5c30] hover:opacity-60 transition-opacity duration-200";
@@ -47,16 +70,13 @@ export default function Header() {
 
         {/* Right nav */}
         <div className="hidden xl:flex items-center gap-6">
-          {NAV_RIGHT.map(({ href, label, external }) => (
-            <a
-              key={href}
-              href={href}
-              className={navLinkClass}
-              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            >
-              {label}
-            </a>
-          ))}
+          <div className="flex items-center gap-1 -mr-2">
+            {NAV_RIGHT.map(({ href, label, Icon }) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className={iconLinkClass}>
+                <Icon />
+              </a>
+            ))}
+          </div>
           <Link href="/cart" className={navLinkClass}>
             Cart{totalItems > 0 ? ` (${totalItems})` : " ↗"}
           </Link>
@@ -97,18 +117,21 @@ export default function Header() {
                 {label}
               </Link>
             ))}
-            {NAV_RIGHT.map(({ href, label }) => (
-              <a
-                key={href}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[11px] tracking-[0.22em] uppercase text-[#268042]"
-                onClick={() => setMenuOpen(false)}
-              >
-                {label}
-              </a>
-            ))}
+            <div className="flex items-center gap-2 -ml-1.5">
+              {NAV_RIGHT.map(({ href, label, Icon }) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className={iconLinkClass}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <Icon />
+                </a>
+              ))}
+            </div>
           </nav>
         </div>
       )}
