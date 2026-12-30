@@ -34,8 +34,167 @@ export type Insight = {
 };
 
 const GLASS = "/insights/glass-casting-blowing-fusing";
+const STEEL = "/insights/steel-sculpture-forging-welding";
 
 export const INSIGHTS: Insight[] = [
+  {
+    slug: "steel-sculpture-forging-welding",
+    seoTitle: "철 조각은 어떻게 만들까 — 단조와 용접, 관리법까지 | FOEM 포엠",
+    description:
+      "달궈서 두드리면 단조, 불꽃으로 녹여 이으면 용접입니다. 철 조각을 만드는 두 방법과 용접 조각의 시작, 집에서 녹을 막는 관리법을 실제 작품과 함께 알려드립니다.",
+    title: {
+      ko: "철 조각은 어떻게 만들고, 어떻게 관리할까",
+      en: "How Is Steel Sculpture Made, and How Do You Care for It?",
+    },
+    lead: {
+      ko: "철 조각은 주로 두 가지 방법으로 만듭니다. 달군 철을 두드려 모양을 잡는 단조, 그리고 불꽃으로 철을 녹여 잇는 용접입니다. 완성된 뒤에는 습기와 손자국을 피하는 것이 관리의 핵심입니다.",
+      en: "Steel sculpture is made mainly in two ways: forging, which shapes heated metal with a hammer, and welding, which melts metal with a flame to join it. Once the work is finished, the key to its care is keeping away moisture and fingerprints.",
+    },
+    date: "2026-12-30",
+    cover: {
+      src: `${STEEL}/byeong-gwan-seo-forbidden-fruit-welded-steel-lines.webp`,
+      width: 1264,
+      height: 843,
+      alt: { ko: "가는 철선을 용접해 사과 모양으로 이은 철 조각, 서병관 선악과", en: "The Forbidden Fruit by Byeong Gwan Seo, an apple form of thin welded steel lines" },
+      caption: { ko: "아세틸렌 용접. 서병관, 선악과, 40 × 14 × 37 cm, 2026", en: "Acetylene welding. Byeong Gwan Seo, The Forbidden Fruit, 40 × 14 × 37 cm, 2026" },
+      href: "/shop/w81",
+    },
+    shareImage: `${STEEL}/share.jpg`,
+    body: [
+      { type: "h2", text: { ko: "단조와 용접을 한눈에 비교하기", en: "Forging and welding side by side" } },
+      {
+        type: "table",
+        head: [
+          { ko: "", en: "" },
+          { ko: "단조", en: "Forging" },
+          { ko: "용접", en: "Welding" },
+        ],
+        rows: [
+          [
+            { ko: "만드는 법", en: "Method" },
+            { ko: "달궈서 두드리기", en: "Heated and hammered" },
+            { ko: "녹여서 잇기", en: "Melted and joined" },
+          ],
+          [
+            { ko: "철의 상태", en: "State of the metal" },
+            { ko: "녹지 않고 부드러워짐", en: "Softened, not melted" },
+            { ko: "닿은 부분이 녹음", en: "Melted at the joint" },
+          ],
+          [
+            { ko: "주로 쓰는 도구", en: "Main tools" },
+            { ko: "화로, 모루, 망치", en: "Forge, anvil, hammer" },
+            { ko: "불대와 가스, 또는 전기", en: "Torch and gas, or electricity" },
+          ],
+          [
+            { ko: "잘 나오는 형태", en: "Suited to" },
+            { ko: "휘어진 면과 덩어리", en: "Curved planes and mass" },
+            { ko: "선, 그물, 빈 공간", en: "Lines, lattices, open space" },
+          ],
+        ],
+      },
+      { type: "h2", text: { ko: "단조: 달군 철을 두드린다", en: "Forging: hammering heated metal" } },
+      {
+        type: "p",
+        text: {
+          ko: "철을 붉게 달구면 녹기 전에도 부드러워집니다. 강철은 대략 900도 안팎에서 어두운 붉은색을 띠는데, 이때 두드리면 차가울 때보다 훨씬 쉽게 휘고 늘어납니다. 식으면 다시 단단해지므로 달구고 두드리는 일을 여러 번 되풀이합니다.",
+          en: "Red-hot steel softens well before it melts. At around 900°C it glows a dull red, and under the hammer it bends and stretches far more easily than when cold. It hardens again as it cools, so the artist heats and strikes it many times over.",
+        },
+      },
+      { type: "h2", text: { ko: "용접: 불꽃으로 철을 녹여 잇는다", en: "Welding: joining metal with a flame" } },
+      {
+        type: "p",
+        text: {
+          ko: "조각가들이 오래 써 온 방법 가운데 하나가 산소와 아세틸렌 가스를 섞어 태우는 용접입니다. 불꽃의 온도는 약 3,200도로, 1,500도 안팎에서 녹는 강철을 녹이기에 충분합니다. 불대를 손에 들고 녹이는 자리를 직접 옮겨 가며 작업합니다.",
+          en: "One method sculptors have long used burns a mix of oxygen and acetylene gas. The flame reaches about 3,200°C, more than enough to melt steel, whose melting point is around 1,500°C. The artist holds the torch and moves the molten point by hand.",
+        },
+      },
+      {
+        type: "p",
+        text: {
+          ko: "용접을 쓰면 가는 철을 한 줄씩 이어 형태를 세울 수 있습니다. 그래서 속을 채우지 않고도 부피를 만들 수 있고, 빈 공간까지 작품의 일부가 됩니다.",
+          en: "Welding lets a form be built from thin steel, one line at a time. Volume can be made without filling it in, and the empty space becomes part of the work.",
+        },
+      },
+      {
+        type: "image",
+        image: {
+          src: `${STEEL}/byeong-gwan-seo-forbidden-fruit-welded-steel-apple.webp`,
+          width: 1100,
+          height: 1295,
+          alt: { ko: "속이 비치는 그물 모양의 철 사과 조각, 서병관 선악과", en: "The Forbidden Fruit by Byeong Gwan Seo, an open lattice apple in welded steel" },
+          caption: { ko: "선으로 부피를 만든 용접 조각. 서병관, 선악과, 25 × 25 × 34 cm, 2022", en: "Volume built from welded lines. Byeong Gwan Seo, The Forbidden Fruit, 25 × 25 × 34 cm, 2022" },
+          href: "/shop/w77",
+        },
+      },
+      { type: "h2", text: { ko: "용접은 언제부터 조각이 되었을까", en: "When did welding become sculpture?" } },
+      {
+        type: "p",
+        text: {
+          ko: "용접 조각은 20세기에 시작됐습니다. 스페인 조각가 훌리오 곤살레스는 1918년 파리 근교의 르노 공장에서 용접을 배웠습니다. 1928년부터 1931년까지는 피카소가 철 조각을 만드는 일을 도왔고, 그 경험은 자신의 철 조각으로 이어졌습니다. 그는 이런 작업을 ‘공간에 그리는 드로잉’이라고 불렀습니다.",
+          en: "Welded sculpture began in the 20th century. The Spanish sculptor Julio González learned welding in 1918 at the Renault factory near Paris. From 1928 to 1931 he helped Picasso make sculptures in iron, an experience that led on to his own. He called this way of working “drawing in space.”",
+        },
+      },
+      { type: "h2", text: { ko: "작품을 볼 때 살펴볼 곳", en: "What to look for" } },
+      {
+        type: "list",
+        items: [
+          { ko: "이음매: 녹았다 굳은 자국이 방울이나 물결처럼 남아 있으면 용접한 자리입니다.", en: "Joints: beads or ripples of metal that melted and set mark a weld." },
+          { ko: "표면: 망치 자국이나 완만하게 휜 면은 두드려 만든 흔적일 수 있습니다.", en: "Surface: hammer marks and gently curved planes can be signs of forging." },
+          { ko: "빈 곳: 철이 없는 자리로 벽과 그림자가 어떻게 보이는지도 함께 보세요.", en: "Openings: notice how the wall and shadows appear where there is no metal." },
+        ],
+      },
+      {
+        type: "image",
+        image: {
+          src: `${STEEL}/byeong-gwan-seo-forbidden-fruit-forged-welded-steel.webp`,
+          width: 1100,
+          height: 1295,
+          alt: { ko: "매끈한 겉면과 거친 속이 함께 드러난 철 사과 조각, 서병관 선악과", en: "The Forbidden Fruit by Byeong Gwan Seo, a steel apple with a smooth skin and rough core" },
+          caption: { ko: "단조와 아세틸렌 용접을 함께 쓴 작품. 서병관, 선악과, 20 × 25 × 34 cm, 2020", en: "Forging and acetylene welding in one work. Byeong Gwan Seo, The Forbidden Fruit, 20 × 25 × 34 cm, 2020" },
+          href: "/shop/w76",
+        },
+      },
+      { type: "h2", text: { ko: "집에서 철 조각을 관리하는 법", en: "Caring for steel sculpture at home" } },
+      {
+        type: "list",
+        items: [
+          { ko: "건조한 곳에 둡니다. 실내에서는 보통 상대습도가 65%를 넘을 때 철에 녹이 습니다. 욕실 근처나 지하실은 피하세요.", en: "Keep it dry. Indoors, iron usually begins to rust above about 65% relative humidity, so avoid bathrooms and basements." },
+          { ko: "맨손으로 자주 만지지 않습니다. 피부의 염분과 기름이 녹의 시작이 될 수 있습니다.", en: "Avoid frequent handling with bare hands. Salts and oils from the skin can start corrosion." },
+          { ko: "먼지는 마른 부드러운 천이나 붓으로 가볍게 털어 냅니다. 물걸레는 쓰지 않습니다.", en: "Remove dust lightly with a dry, soft cloth or brush. Do not use a wet cloth." },
+          { ko: "가루처럼 떨어지는 녹이 보이면 직접 닦아 내지 말고 갤러리나 보존 전문가에게 문의하세요.", en: "If you see loose, powdery rust, do not scrub it. Ask the gallery or a conservator." },
+        ],
+      },
+      {
+        type: "p",
+        text: {
+          ko: "왁스로 표면을 보호하는 방법도 있지만, 작가가 이미 마감 처리를 했거나 일부러 남긴 색일 수 있습니다. 무엇이든 바르기 전에 작품을 구입한 곳에 먼저 확인하는 것이 안전합니다.",
+          en: "Wax can protect bare metal, but the artist may already have finished the surface or left its color on purpose. Before applying anything, check with the place you bought the work.",
+        },
+      },
+    ],
+    artistsTitle: { ko: "이렇게 작업하는 작가가 있습니다", en: "An artist who works this way" },
+    artists: [
+      {
+        slug: "byeong-gwan-seo",
+        name: { ko: "조각가 서병관", en: "Byeong Gwan Seo" },
+        text: {
+          ko: "아세틸렌 용접을 중심으로 단조도 함께 씁니다. 욕망을 상징하는 사과를 철로 만들고 속을 비워, 욕망이 지나간 자리와 서로를 지탱하는 철의 모습을 「선악과」 연작에 담습니다.",
+          en: "Seo works mainly in acetylene welding, and also in forging. In The Forbidden Fruit, the apple, a symbol of desire, is built in steel and hollowed out, showing what desire leaves behind and how the pieces of metal hold one another up.",
+        },
+        works: [
+          { href: "/shop/w75", label: { ko: "용접 작품 선악과, 100 × 100 cm", en: "The Forbidden Fruit, welded steel, 100 × 100 cm" } },
+          { href: "/shop/w76", label: { ko: "단조와 용접 작품 선악과", en: "The Forbidden Fruit, forged and welded steel" } },
+        ],
+      },
+    ],
+    sources: [
+      { label: "TWI, Oxy-fuel Welding", url: "https://www.twi-global.com/technical-knowledge/job-knowledge/oxy-fuel-welding-003" },
+      { label: "Linde, Hot Forming", url: "https://www.linde-gas.com/processes/flame-treatment/hot-forming" },
+      { label: "Peggy Guggenheim Collection, Julio González", url: "https://www.guggenheim-venice.it/en/art/artists/julio-gonzalez/" },
+      { label: "Banco de España Collection, Julio González", url: "https://coleccion.bde.es/wca/en/secciones/coleccion/artistas/julio-gonzalez-770.html" },
+      { label: "Canadian Conservation Institute, Iron Objects", url: "https://www.canada.ca/en/conservation-institute/services/care-objects/metals/basic-care-iron.html" },
+    ],
+  },
   {
     slug: "glass-casting-blowing-fusing",
     seoTitle: "유리 캐스팅·블로잉·퓨징의 차이 — 유리 공예 기법 비교 | FOEM 포엠",
