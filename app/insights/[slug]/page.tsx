@@ -162,7 +162,8 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
                 href={`/artists/${a.slug}`}
                 className="mt-6 inline-flex items-center gap-2 border border-[#268042] px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-[#268042] hover:bg-[#268042] hover:text-[#F6F4EB] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#268042] transition-[background-color,color,transform] duration-200"
               >
-                <Bi ko="작가 페이지" en="Artist Page" /> →
+                {/* "유리작가 이영재" → "이영재 작가 페이지" (링크 글자에 이름이 들어가야 검색에 좋음) */}
+                <Bi ko={`${a.name.ko.split(" ").pop()} 작가 페이지`} en={a.name.en} /> →
               </Link>
             </div>
           ))}
