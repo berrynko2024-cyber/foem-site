@@ -168,17 +168,6 @@ export const INSIGHTS: Insight[] = [
           },
         ],
       },
-      {
-        type: "image",
-        image: {
-          src: `${STEEL}/byeong-gwan-seo-forbidden-fruit-forged-welded-bitten-apple.webp`,
-          width: 1500,
-          height: 1000,
-          alt: { ko: "한 입 베어 문 모양의 철 사과 조각이 나무 받침 위에 놓인 모습, 서병관 선악과", en: "The Forbidden Fruit by Byeong Gwan Seo, a bitten steel apple on a wooden base" },
-          caption: { ko: "단조와 아세틸렌 용접을 함께 쓴 작품. 서병관, 선악과, 19 × 18 × 22 cm, 2026", en: "Forging and acetylene welding in one work. Byeong Gwan Seo, The Forbidden Fruit, 19 × 18 × 22 cm, 2026" },
-          href: "/shop/w78",
-        },
-      },
       { type: "h2", text: { ko: "집에서 철 조각을 관리하는 법", en: "Caring for steel sculpture at home" } },
       {
         type: "list",
