@@ -10,18 +10,18 @@ export const metadata: Metadata = buildSeoMetadata({ ...INSIGHTS_SEO, path: "/in
 export default function InsightsPage() {
   return (
     <div className="bg-white -mb-24">{/* 푸터 위 mt-24 크림 띠를 흰색으로 덮음 */}
-      <div className="max-w-6xl mx-auto px-6 pt-20 pb-32 md:pt-32 md:pb-48">
-        {/* 소개 — 가운데, 작고 조용하게 */}
-        <header className="max-w-xl mx-auto text-center">
-          <Bi as="p" className="text-[13px] text-[#8A8A8A]" ko="재료와 기법, 그리고 작가" en="Materials, techniques and artists" />
-          <h1 className="mt-1 text-[15px] text-[#1A1A1A]" style={{ fontFamily: "var(--font-body)" }}>
+      <div className="max-w-7xl mx-auto px-6 pt-16 pb-32 md:pt-24 md:pb-48">
+        {/* 제목 — Shop과 같은 모양 */}
+        <header>
+          <p className="text-xs tracking-[0.2em] uppercase text-[#9A9A9A] mb-4">FOEM Insights</p>
+          <h1 className="text-6xl md:text-8xl font-bold uppercase text-black leading-[1.0]" style={{ fontFamily: "var(--font-oswald)" }}>
             Insights
           </h1>
-          <Bi as="p" className="mt-1 text-[15px] text-[#4A4A4A] leading-relaxed break-keep" ko={INSIGHTS_SEO.intro} en={INSIGHTS_SEO.introEn} />
+          <Bi as="p" className="text-sm text-[#4A4A4A] leading-relaxed max-w-2xl mt-6 break-keep" ko={INSIGHTS_SEO.intro} en={INSIGHTS_SEO.introEn} />
         </header>
 
         {/* 2열 — 행마다 사진·제목 높이를 맞춤 */}
-        <ul className="mt-24 md:mt-36 grid md:grid-cols-2 gap-x-16 lg:gap-x-24 gap-y-20 md:gap-y-28">
+        <ul className="mt-16 md:mt-20 grid md:grid-cols-2 gap-x-16 lg:gap-x-24 gap-y-20 md:gap-y-28">
           {INSIGHTS.map((x) => (
             <li key={x.slug}>
               <Link
