@@ -124,7 +124,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
           if (block.type === "image") return <div key={i} className="mt-8"><Figure image={block.image} /></div>;
           if (block.type === "images")
             return (
-              <div key={i} className="mt-8 grid sm:grid-cols-2 gap-6 [&_figure]:max-w-none!">
+              <div key={i} className={`mt-8 grid gap-6 [&_figure]:max-w-none! ${block.images.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
                 {block.images.map((image) => <Figure key={image.src} image={image} />)}
               </div>
             );

@@ -12,8 +12,8 @@ export type InsightBlock =
   | { type: "p"; text: Text }
   | { type: "h2"; text: Text }
   | { type: "image"; image: InsightImage }
-  /** 세로 사진 두 장 나란히 (휴대폰에서는 위아래) */
-  | { type: "images"; images: [InsightImage, InsightImage] }
+  /** 사진 두세 장 나란히 (휴대폰에서는 위아래) */
+  | { type: "images"; images: [InsightImage, InsightImage] | [InsightImage, InsightImage, InsightImage] }
   | { type: "table"; head: Text[]; rows: Text[][] }
   | { type: "list"; items: Text[] }
   /** 외부 사이트로 가는 작은 로고 버튼 (가운데, 새 창) */
@@ -209,6 +209,39 @@ export const INSIGHTS: Insight[] = [
             height: 1600,
             alt: { ko: "격납고 통로에서 본 포엠 A31 부스와 부스 표지판", en: "FOEM booth A31 and its sign seen from the hangar aisle" },
             caption: { ko: "통로에서 본 A31 부스", en: "Booth A31 from the aisle" },
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: {
+          ko: "나흘 동안 많은 관람객이 포엠 부스를 찾아 한국 작가들의 작품을 만났습니다.",
+          en: "Over the four days, many visitors came to the FOEM booth to see work by Korean artists.",
+        },
+      },
+      {
+        type: "images",
+        images: [
+          {
+            src: `${POSITIONS}/visitors-at-foem-booth-a31-paintings.webp`,
+            width: 1200,
+            height: 1600,
+            alt: { ko: "포지션스 베를린 2026 포엠 A31 부스에서 회화를 보는 관람객들", en: "Visitors looking at paintings at FOEM booth A31, POSITIONS Berlin 2026" },
+            caption: { ko: "회화 앞의 관람객들", en: "Visitors in front of the paintings" },
+          },
+          {
+            src: `${POSITIONS}/visitors-at-foem-booth-a31-photographs.webp`,
+            width: 1200,
+            height: 1600,
+            alt: { ko: "포엠 A31 부스에서 베티문의 사진 작품을 함께 보는 관람객들", en: "Visitors looking together at a photograph by Betty Moon at booth A31" },
+            caption: { ko: "사진 작품 앞에 모인 관람객들", en: "Visitors gathered around a photograph" },
+          },
+          {
+            src: `${POSITIONS}/visitors-in-conversation-at-foem-booth.webp`,
+            width: 1200,
+            height: 1600,
+            alt: { ko: "포엠 A31 부스에서 작품 이야기를 나누는 관람객과 포엠", en: "Visitors in conversation with FOEM at booth A31" },
+            caption: { ko: "작품 이야기를 나누는 관람객", en: "Talking about the work" },
           },
         ],
       },
