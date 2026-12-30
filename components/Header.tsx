@@ -79,26 +79,27 @@ export default function Header() {
 
         {/* Right nav */}
         <div className="hidden xl:flex items-center gap-6">
-          <div className="flex items-center gap-1">
+          {/* 아이콘 3개를 같은 간격으로 */}
+          <div className="flex items-center gap-3">
             {NAV_RIGHT.map(({ href, label, Icon }) => (
               <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className={iconLinkClass}>
                 <Icon />
               </a>
             ))}
+            <Link
+              href="/cart"
+              aria-label={`Cart (${totalItems})`}
+              title="Cart"
+              className={`relative ${iconLinkClass}`}
+            >
+              <CartIcon />
+              {totalItems > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#268042] text-white text-[10px] leading-4 text-center">
+                  {totalItems}
+                </span>
+              )}
+            </Link>
           </div>
-          <Link
-            href="/cart"
-            aria-label={`Cart (${totalItems})`}
-            title="Cart"
-            className={`relative ${iconLinkClass}`}
-          >
-            <CartIcon />
-            {totalItems > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#268042] text-white text-[10px] leading-4 text-center">
-                {totalItems}
-              </span>
-            )}
-          </Link>
           <LangToggle />
         </div>
 
@@ -109,7 +110,7 @@ export default function Header() {
         <Link
           href="/cart"
           aria-label={`Cart (${totalItems})`}
-          className={`xl:hidden relative mr-2 ${iconLinkClass}`}
+          className={`xl:hidden relative mr-3 ${iconLinkClass}`}
           onClick={() => setMenuOpen(false)}
         >
           <CartIcon />
