@@ -404,17 +404,6 @@ export const INSIGHTS: Insight[] = [
         ],
       },
       {
-        type: "image",
-        image: {
-          src: `${GLASS}/young-jae-lee-dream02-frosted-and-clear.webp`,
-          width: 1600,
-          height: 1067,
-          alt: { ko: "윗면은 뿌옇고 옆면은 투명한 초록 유리 배, 이영재 Dream 02", en: "Dream 02 by Young Jae Lee, a green glass boat with a frosted top and clear sides" },
-          caption: { ko: "윗면은 뿌옇게, 옆면은 투명하게 닦았습니다. 이영재, Dream 02(부분), 36.5 × 8.5 × 6 cm, 2026", en: "Frosted on top, polished clear on the sides. Young Jae Lee, Dream 02 (detail), 36.5 × 8.5 × 6 cm, 2026" },
-          href: "/shop/youngjaelee-dream02",
-        },
-      },
-      {
         type: "images",
         images: [
           {
