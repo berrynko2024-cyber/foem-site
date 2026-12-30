@@ -167,12 +167,14 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <p className="mt-16 text-[13px] text-[#9A9A9A] leading-relaxed">
-        <Bi ko="참고" en="Sources" />:{" "}
-        {post.sources.map((s, i) => (
-          <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{s.label}</a></span>
-        ))}
-      </p>
+      {post.sources.length > 0 && (
+        <p className="mt-16 text-[13px] text-[#9A9A9A] leading-relaxed">
+          <Bi ko="참고" en="Sources" />:{" "}
+          {post.sources.map((s, i) => (
+            <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{s.label}</a></span>
+          ))}
+        </p>
+      )}
     </article>
     </div>
   );

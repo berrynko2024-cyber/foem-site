@@ -201,13 +201,8 @@ export const INSIGHTS: Insight[] = [
         ],
       },
     ],
-    sources: [
-      { label: "TWI, Oxy-fuel Welding", url: "https://www.twi-global.com/technical-knowledge/job-knowledge/oxy-fuel-welding-003" },
-      { label: "Linde, Hot Forming", url: "https://www.linde-gas.com/processes/flame-treatment/hot-forming" },
-      { label: "Peggy Guggenheim Collection, Julio González", url: "https://www.guggenheim-venice.it/en/art/artists/julio-gonzalez/" },
-      { label: "Banco de España Collection, Julio González", url: "https://coleccion.bde.es/wca/en/secciones/coleccion/artistas/julio-gonzalez-770.html" },
-      { label: "Canadian Conservation Institute, Iron Objects", url: "https://www.canada.ca/en/conservation-institute/services/care-objects/metals/basic-care-iron.html" },
-    ],
+    // 참고 목록은 화면에서 빼기로 함 (사용자 2026-12-30). 출처: TWI, Linde, Peggy Guggenheim Collection, Banco de España, Canadian Conservation Institute — git 기록 c70d7c4
+    sources: [],
   },
   {
     slug: "glass-casting-blowing-fusing",
