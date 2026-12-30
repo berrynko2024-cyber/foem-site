@@ -92,6 +92,9 @@ export default function Footer() {
             </p>
             <p>
               © {new Date().getFullYear()} FOEM — Field of Emotion. All rights reserved.
+              <Link href="/privacy" className="ml-4 font-semibold hover:opacity-70 active:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F6F4EB] transition-opacity duration-200">
+                <Bi ko="개인정보처리방침" en="Privacy Policy" />
+              </Link>
               <Link href="/admin" className="ml-4 hover:opacity-70 active:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F6F4EB] transition-opacity duration-200">Admin</Link>
             </p>
           </div>
