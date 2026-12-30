@@ -55,14 +55,14 @@ export const INSIGHTS: Insight[] = [
     category: { ko: "조각", en: "Sculpture" },
     date: "2026-12-30",
     cover: {
-      src: `${STEEL}/byeong-gwan-seo-forbidden-fruit-welded-steel-lines-dark.webp`,
+      src: `${STEEL}/byeong-gwan-seo-forbidden-fruit-steel-apples-pair.webp`,
       width: 1500,
       height: 1000,
-      alt: { ko: "어두운 공간에서 조명을 받은 철선 용접 조각과 바닥의 그림자, 서병관 선악과", en: "The Forbidden Fruit by Byeong Gwan Seo, welded steel lines under a spotlight with their shadow on the floor" },
-      caption: { ko: "아세틸렌 용접. 서병관, 선악과, 40 × 14 × 37 cm, 2026", en: "Acetylene welding. Byeong Gwan Seo, The Forbidden Fruit, 40 × 14 × 37 cm, 2026" },
-      href: "/shop/w81",
+      alt: { ko: "나무 받침 위에 놓인 철 사과 심과 한 입 베어 문 철 사과, 서병관 선악과 연작", en: "Two works from Byeong Gwan Seo's The Forbidden Fruit series, a steel apple core and a bitten steel apple on wooden bases" },
+      caption: { ko: "단조와 용접으로 만든 철 사과. 서병관, 선악과 연작", en: "Steel apples, forged and welded. Byeong Gwan Seo, The Forbidden Fruit series" },
+      href: "/artists/byeong-gwan-seo",
     },
-    shareImage: `${STEEL}/share-v2.jpg`,
+    shareImage: `${STEEL}/share-v3.jpg`,
     body: [
       { type: "h2", text: { ko: "단조와 용접을 한눈에 비교하기", en: "Forging and welding side by side" } },
       {
