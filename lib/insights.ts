@@ -179,38 +179,6 @@ export const INSIGHTS: Insight[] = [
           },
         ],
       },
-      {
-        type: "images",
-        images: [
-          {
-            src: `${POSITIONS}/betty-moon-photographs-at-positions.webp`,
-            width: 1200,
-            height: 1600,
-            alt: { ko: "부스 벽에 걸린 베티문의 사진 작품 네 점", en: "Four photographs by Betty Moon on the booth wall" },
-            caption: { ko: "베티문의 사진 작품", en: "Photographs by Betty Moon" },
-            href: "/artists/betty-moon",
-          },
-          {
-            src: `${POSITIONS}/young-jae-lee-glass-at-positions.webp`,
-            width: 1200,
-            height: 1600,
-            alt: { ko: "받침대 위의 파란 유리 작품, 이영재", en: "Blue glass works by Young Jae Lee on a plinth" },
-            caption: { ko: "받침대 위 이영재의 유리 작품", en: "Glass by Young Jae Lee on a plinth" },
-            href: "/artists/young-jae-lee",
-          },
-        ],
-      },
-      {
-        type: "image",
-        image: {
-          src: `${POSITIONS}/byeong-gwan-seo-steel-apple-at-positions.webp`,
-          width: 1200,
-          height: 1600,
-          alt: { ko: "받침대 위에 놓인 서병관의 철 사과 조각", en: "Byeong Gwan Seo's steel apple sculpture on a plinth" },
-          caption: { ko: "서병관, 선악과 연작", en: "Byeong Gwan Seo, The Forbidden Fruit series" },
-          href: "/artists/byeong-gwan-seo",
-        },
-      },
       { type: "h2", text: { ko: "다음은 아트 카를스루에", en: "Next: art KARLSRUHE" } },
       {
         type: "p",
