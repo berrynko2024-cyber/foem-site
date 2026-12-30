@@ -15,7 +15,9 @@ export type InsightBlock =
   /** 세로 사진 두 장 나란히 (휴대폰에서는 위아래) */
   | { type: "images"; images: [InsightImage, InsightImage] }
   | { type: "table"; head: Text[]; rows: Text[][] }
-  | { type: "list"; items: Text[] };
+  | { type: "list"; items: Text[] }
+  /** 외부 사이트로 가는 작은 로고 버튼 (가운데, 새 창) */
+  | { type: "link"; href: string; label: Text; image: { src: string; width: number; height: number; alt: string } };
 
 export type Insight = {
   slug: string;
@@ -209,6 +211,17 @@ export const INSIGHTS: Insight[] = [
             caption: { ko: "통로에서 본 A31 부스", en: "Booth A31 from the aisle" },
           },
         ],
+      },
+      {
+        type: "link",
+        href: "https://positions.de",
+        label: { ko: "포지션스 베를린 공식 사이트", en: "POSITIONS Berlin official website" },
+        image: {
+          src: `${POSITIONS}/positions-berlin-2026-logo-button.webp`,
+          width: 560,
+          height: 350,
+          alt: "POSITIONS Berlin Art Fair 10-13 Sep 2026, Flughafen Tempelhof Hangar 5-6",
+        },
       },
       { type: "h2", text: { ko: "다음은 아트 카를스루에", en: "Next: art KARLSRUHE" } },
       {

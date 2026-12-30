@@ -128,6 +128,29 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
                 {block.images.map((image) => <Figure key={image.src} image={image} />)}
               </div>
             );
+          if (block.type === "link")
+            return (
+              <a
+                key={i}
+                href={block.href}
+                target="_blank"
+                rel="noopener"
+                className="group mt-14 mx-auto flex w-fit flex-col items-center gap-2 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#268042] focus-visible:ring-offset-4"
+              >
+                <Image
+                  src={block.image.src}
+                  alt={block.image.alt}
+                  width={block.image.width}
+                  height={block.image.height}
+                  unoptimized
+                  loading="lazy"
+                  className="w-[200px] h-auto transition-transform duration-200 group-hover:scale-105 group-active:scale-[0.98]"
+                />
+                <span className="text-[13px] text-[#9A9A9A] group-hover:text-[#268042] transition-colors">
+                  <Bi {...block.label} /> ↗
+                </span>
+              </a>
+            );
           if (block.type === "list")
             return (
               <ul key={i} className="mt-4 space-y-2 list-disc pl-5 marker:text-[#BDBDBD]">
