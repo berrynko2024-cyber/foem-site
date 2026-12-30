@@ -37,6 +37,7 @@ export type Insight = {
   sources: { label: string; url: string }[];
 };
 
+/** 사진 폴더는 예전 주소 이름 그대로 둠 (블로잉 사진도 여기 있음 — 블로잉 글 쓸 때 사용) */
 const GLASS = "/insights/glass-casting-blowing-fusing";
 const STEEL = "/insights/steel-sculpture-forging-welding";
 
@@ -205,20 +206,21 @@ export const INSIGHTS: Insight[] = [
     sources: [],
   },
   {
-    slug: "glass-casting-blowing-fusing",
-    seoTitle: "유리 캐스팅·블로잉·퓨징의 차이 — 유리 공예 기법 비교 | FOEM 포엠",
+    slug: "glass-casting",
+    seoTitle: "유리 캐스팅이란 — 틀을 만들고 가마에서 녹이는 과정 | FOEM 포엠",
     description:
-      "틀에 녹이면 캐스팅, 숨을 불어 넣으면 블로잉, 유리 조각을 겹쳐 붙이면 퓨징입니다. 유리 공예의 세 기법을 비교하고 작품을 보고 구별하는 법을 알려드립니다.",
+      "유리 캐스팅은 틀 안에 유리를 채워 가마에서 녹여 형태를 얻는 기법입니다. 블로잉·퓨징과의 차이, 원형부터 연마까지의 과정, 작품을 볼 때 살펴볼 곳과 관리법을 유리작가 이영재의 작업 과정과 함께 알려드립니다.",
     title: {
-      ko: "유리 캐스팅, 블로잉, 퓨징은 무엇이 다를까",
-      en: "Glass Casting, Blowing and Fusing: What Is the Difference?",
+      ko: "유리 캐스팅은 어떻게 만들까",
+      en: "How Is Cast Glass Made?",
     },
     lead: {
-      ko: "틀 안에서 유리를 녹여 형태를 얻으면 캐스팅, 녹은 유리에 숨을 불어 넣어 부풀리면 블로잉, 유리 조각을 겹쳐 가마의 열로 붙이면 퓨징입니다. 같은 유리지만 만드는 방법에 따라 빛이 지나가는 모습이 달라집니다.",
-      en: "Casting melts glass inside a mold. Blowing inflates molten glass with breath. Fusing layers pieces of glass and joins them with the heat of a kiln. The material is the same, but each method changes how light moves through it.",
+      ko: "유리 캐스팅은 만들고 싶은 모양의 틀에 유리를 채우고 가마에서 녹여 형태를 얻는 기법입니다. 틀을 만들고, 유리를 녹이고, 며칠에 걸쳐 천천히 식힌 뒤 갈아서 마무리합니다. 속이 꽉 찬 유리라서 두께에 따라 색이 짙어지고 옅어집니다.",
+      en: "Glass casting gives glass its form by filling a mold and melting it in a kiln. The artist makes the mold, melts the glass, lets it cool slowly over several days, then grinds and polishes it. Because the glass is solid, its color deepens and lightens with its thickness.",
     },
     category: { ko: "유리", en: "Glass" },
     date: "2026-12-28",
+    updated: "2026-12-30",
     cover: {
       src: `${GLASS}/young-jae-lee-dawn-glass-casting.webp`,
       width: 1600,
@@ -229,7 +231,14 @@ export const INSIGHTS: Insight[] = [
     },
     shareImage: `${GLASS}/share.jpg`,
     body: [
-      { type: "h2", text: { ko: "세 기법을 한눈에 비교하기", en: "The three methods side by side" } },
+      { type: "h2", text: { ko: "유리를 만드는 세 가지 방법", en: "Three ways to shape glass" } },
+      {
+        type: "p",
+        text: {
+          ko: "유리 작품은 주로 세 가지 방법으로 만듭니다. 틀 안에서 녹이는 캐스팅, 녹은 유리에 숨을 불어 넣는 블로잉, 유리 조각을 겹쳐 가마에서 붙이는 퓨징입니다. 이 글에서는 캐스팅을 자세히 다루고, 블로잉과 퓨징은 따로 소개합니다.",
+          en: "Glass works are made mainly in three ways: casting, which melts glass in a mold; blowing, which inflates molten glass with breath; and fusing, which layers pieces of glass and joins them in a kiln. This article looks closely at casting. Blowing and fusing will have their own articles.",
+        },
+      },
       {
         type: "table",
         head: [
@@ -265,129 +274,149 @@ export const INSIGHTS: Insight[] = [
           ],
         ],
       },
-      { type: "h2", text: { ko: "유리 캐스팅: 틀 안에서 녹여 굳힌다", en: "Glass casting: melted and set in a mold" } },
+      { type: "h2", text: { ko: "캐스팅 과정: 원형에서 완성까지", en: "The casting process, from model to finished work" } },
       {
         type: "p",
         text: {
-          ko: "먼저 만들고 싶은 모양의 틀을 준비합니다. 틀에 유리를 채워 가마에서 녹이면 유리가 틀의 모양을 따라 흘러 들어갑니다. 이렇게 가마에서 하는 방법을 킬른 캐스팅이라고 하고, 녹은 유리를 틀에 바로 붓는 방법도 있습니다.",
-          en: "The artist first prepares a mold in the shape of the work. Glass is placed in it and melted in a kiln until it flows into the form. This is called kiln casting. Molten glass can also be poured straight into a mold.",
-        },
-      },
-      {
-        type: "p",
-        text: {
-          ko: "캐스팅으로는 속이 꽉 찬 두꺼운 형태를 만들 수 있습니다. 그래서 같은 색이라도 두꺼운 곳은 짙고 얇은 곳은 밝습니다. 두꺼울수록 천천히 식혀야 하므로 가마에서 기다리는 시간도 길어집니다.",
-          en: "Casting allows thick, solid forms. The same color looks deep where the glass is thick and bright where it is thin. The thicker the piece, the more slowly it has to cool, so the wait in the kiln grows longer.",
-        },
-      },
-      { type: "h2", text: { ko: "유리 블로잉: 숨으로 부풀린다", en: "Glass blowing: shaped by breath" } },
-      {
-        type: "p",
-        text: {
-          ko: "긴 파이프 끝에 녹은 유리를 감아 올린 다음 숨을 불어 넣습니다. 유리가 처지지 않도록 파이프를 계속 돌리면서, 식기 전에 모양을 잡습니다. 입으로 부는 유리라고 하면 대부분 이 기법을 말합니다.",
-          en: "Molten glass is gathered on the end of a long pipe and inflated with breath. The pipe keeps turning so the glass does not sag, and the shape has to be found before it cools. This is the method most people picture when they think of glassmaking.",
+          ko: "1. 원형 만들기 — 완성될 작품과 똑같은 모양을 왁스로 깎아 만듭니다. 이 원형의 모서리와 면이 그대로 유리에 옮겨집니다.",
+          en: "1. The model. The artist carves the exact shape of the finished work in wax. Every edge and surface of this model will carry over into the glass.",
         },
       },
       {
         type: "p",
         text: {
-          ko: "병이나 화병처럼 속이 빈 둥근 형태가 잘 나옵니다. 고쳐 만들 시간이 짧아서 손의 숙련과 순간의 판단이 작품에 그대로 남습니다.",
-          en: "It suits hollow, rounded forms such as bottles and vases. There is little time to correct a move, so skill and quick decisions stay visible in the finished work.",
+          ko: "2. 틀 뜨기 — 원형을 둘러싼 뒤 열에 견디는 석고를 부어 굳힙니다. 이 틀이 가마 안에서 녹은 유리를 받아 냅니다.",
+          en: "2. The mold. The model is enclosed and covered with heat-resistant plaster. Once set, this mold will hold the molten glass in the kiln.",
         },
       },
       {
-        type: "image",
-        image: {
-          src: `${GLASS}/junghoon-jung-horaizon-blown-glass.webp`,
-          width: 1100,
-          height: 1473,
-          alt: { ko: "블로잉으로 만든 여러 색의 유리병, 정정훈 Horaizon", en: "Horaizon by Junghoon Jung, blown glass bottles in several colors" },
-          caption: { ko: "유리 블로잉. 정정훈, Horaizon, 2026", en: "Glass blowing. Junghoon Jung, Horaizon, 2026" },
-          href: "/shop/junghoonjung-horaizon",
-        },
-      },
-      { type: "h2", text: { ko: "유리 퓨징: 조각을 겹쳐 하나로 붙인다", en: "Glass fusing: pieces joined into one" } },
-      {
-        type: "p",
-        text: {
-          ko: "색유리를 잘라 원하는 대로 놓고 가마에 넣습니다. 보통 700~820도 정도에서 유리끼리 붙습니다. 온도가 낮으면 조각의 모양이 살아 있고, 높으면 경계가 부드럽게 녹아 하나가 됩니다.",
-          en: "Colored glass is cut, arranged and fired in a kiln, usually at roughly 700 to 820°C. At lower temperatures the pieces keep their shape. At higher ones their edges soften and merge.",
-        },
-      },
-      {
-        type: "p",
-        text: {
-          ko: "색을 나란히 놓고 겹치는 일이 중요해서 세 기법 가운데 그림을 그리는 일과 가장 가깝습니다.",
-          en: "Placing and layering color matters most here, which makes fusing the closest of the three to painting.",
-        },
-      },
-      {
-        type: "image",
-        image: {
-          src: "https://fmuhbydxjcledavkxtiq.supabase.co/storage/v1/object/public/artworks/positions-2026-w100.png",
-          width: 459,
-          height: 347,
-          alt: { ko: "색유리 조각을 붙인 유리 퓨징 작품, 이영재 도시풍경", en: "City Landscape by Young Jae Lee, fused pieces of colored glass" },
-          caption: { ko: "유리 퓨징. 이영재, 도시풍경, 30 × 40 × 3.5 cm, 2025", en: "Glass fusing. Young Jae Lee, City Landscape, 30 × 40 × 3.5 cm, 2025" },
-          href: "/shop/youngjaelee-citylandscape",
-        },
-      },
-      { type: "h2", text: { ko: "작품을 보고 구별하는 법", en: "How to tell them apart" } },
-      {
-        type: "list",
-        items: [
-          { ko: "속이 비어 있고 둥글면 블로잉일 가능성이 큽니다.", en: "Hollow and rounded: probably blown." },
-          { ko: "속이 꽉 차 있고 두께에 따라 색이 달라지면 캐스팅을 떠올려 보세요.", en: "Solid, with color that shifts by thickness: think of casting." },
-          { ko: "납작하고 색 조각의 경계가 보이면 퓨징일 가능성이 큽니다.", en: "Flat, with visible edges between colors: probably fused." },
+        type: "images",
+        images: [
+          {
+            src: `${GLASS}/young-jae-lee-glass-casting-01-wax-model.webp`,
+            width: 1280,
+            height: 720,
+            alt: { ko: "왁스 원형을 손으로 다듬는 모습", en: "Hands refining a wax model" },
+            caption: { ko: "1. 왁스 원형 다듬기. 이영재 작업 과정", en: "1. Refining the wax model. Young Jae Lee at work" },
+          },
+          {
+            src: `${GLASS}/young-jae-lee-glass-casting-02-plaster-mold.webp`,
+            width: 1280,
+            height: 720,
+            alt: { ko: "틀을 뜨기 위해 석고 가루를 물에 붓는 모습", en: "Plaster powder poured into water to make a mold" },
+            caption: { ko: "2. 틀을 뜰 석고 섞기. 이영재 작업 과정", en: "2. Mixing plaster for the mold. Young Jae Lee at work" },
+          },
         ],
       },
       {
         type: "p",
         text: {
-          ko: "한 작품에 두 가지 기법을 함께 쓰기도 하니, 정확한 기법은 작품 정보의 재료 항목에서 확인하는 것이 좋습니다.",
-          en: "Some works combine two methods, so check the medium listed with the work to be sure.",
+          ko: "3. 원형 빼내기 — 틀이 굳으면 열을 가해 안의 왁스를 녹여 빼냅니다. 원형이 있던 자리가 비어 작품 모양의 빈 공간이 남습니다.",
+          en: "3. Removing the model. When the mold has set, heat melts the wax out. What remains is an empty space in the shape of the work.",
         },
       },
-      { type: "h2", text: { ko: "세 기법 모두 천천히 식혀야 한다", en: "All three need to cool slowly" } },
       {
         type: "p",
         text: {
-          ko: "뜨거운 유리가 갑자기 식으면 안쪽에 힘이 남아 금이 가거나 깨질 수 있습니다. 그래서 만든 뒤에는 온도를 서서히 내리는 서냉(annealing)을 거칩니다. 완성된 작품도 급격한 온도 변화를 피하고, 빛이 드는 자리에 두면 하루 동안 달라지는 색을 볼 수 있습니다.",
-          en: "Glass that cools too fast keeps stress inside and can crack. After shaping, its temperature is lowered gradually, a step called annealing. Keep a finished work away from sudden changes in temperature, and place it where light can reach it to see its color change through the day.",
+          ko: "4. 유리 채우기 — 빈 틀 위에 유리 덩어리를 수북이 쌓습니다. 유리는 녹으면 부피가 줄어들기 때문에 틀보다 넉넉하게 올립니다. 어떤 색의 유리를 얼마나 넣느냐에 따라 작품의 색이 정해집니다.",
+          en: "4. Filling with glass. Chunks of glass are piled high on the empty mold. Glass settles as it melts, so the artist adds more than the mold seems to need. The color and amount of glass decide the color of the work.",
         },
       },
+      {
+        type: "images",
+        images: [
+          {
+            src: `${GLASS}/young-jae-lee-glass-casting-03-wax-removal.webp`,
+            width: 1280,
+            height: 720,
+            alt: { ko: "열풍기로 틀 안의 왁스를 녹여 빼낸 조각들", en: "Wax pieces melted out of the mold with a heat gun" },
+            caption: { ko: "3. 열로 왁스 원형 빼내기. 이영재 작업 과정", en: "3. Melting out the wax model. Young Jae Lee at work" },
+          },
+          {
+            src: `${GLASS}/young-jae-lee-glass-casting-04-filling-glass.webp`,
+            width: 1280,
+            height: 720,
+            alt: { ko: "석고 틀 위에 초록 유리 덩어리를 쌓는 손", en: "Gloved hands piling green glass chunks on a plaster mold" },
+            caption: { ko: "4. 틀에 유리 덩어리 채우기. 이영재 작업 과정", en: "4. Filling the mold with glass. Young Jae Lee at work" },
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: {
+          ko: "5. 가마에서 녹이고 식히기 — 틀째 가마에 넣고 850~900도 정도까지 올리면 유리가 녹아 틀 안을 채웁니다. 그다음이 더 중요합니다. 갑자기 식으면 안쪽에 힘이 남아 금이 가기 때문에 온도를 아주 천천히 내립니다. 이 과정을 서냉이라고 하고, 작품이 두꺼울수록 며칠씩 걸립니다.",
+          en: "5. Melting and cooling. The mold goes into the kiln, and at around 850 to 900°C the glass melts and fills it. What follows matters even more. Glass that cools too fast keeps stress inside and cracks, so the temperature is lowered very slowly. This step is called annealing, and for thick works it takes days.",
+        },
+      },
+      {
+        type: "p",
+        text: {
+          ko: "6. 틀 깨기와 연마 — 다 식으면 석고 틀을 깨서 유리를 꺼냅니다. 갓 나온 유리는 표면이 뿌옇기 때문에 거친 것부터 고운 것까지 차례로 갈고 닦아 투명한 면과 반투명한 면을 만듭니다.",
+          en: "6. Breaking the mold and polishing. Once cool, the plaster is broken away. Fresh from the mold the glass is cloudy, so it is ground and polished, from coarse to fine, until some faces turn clear and others stay softly frosted.",
+        },
+      },
+      {
+        type: "images",
+        images: [
+          {
+            src: `${GLASS}/young-jae-lee-glass-casting-05-kiln.webp`,
+            width: 1280,
+            height: 720,
+            alt: { ko: "유리를 채운 틀이 가마 안에 놓인 모습", en: "A glass-filled mold placed inside the kiln" },
+            caption: { ko: "5. 가마에 넣기. 이영재 작업 과정", en: "5. Into the kiln. Young Jae Lee at work" },
+          },
+          {
+            src: `${GLASS}/young-jae-lee-glass-casting-06-finishing.webp`,
+            width: 1280,
+            height: 720,
+            alt: { ko: "꺼낸 유리 작품을 연마하는 모습", en: "Polishing a cast glass piece" },
+            caption: { ko: "6. 꺼낸 유리 갈고 닦기. 이영재 작업 과정", en: "6. Grinding and polishing. Young Jae Lee at work" },
+          },
+        ],
+      },
+      { type: "h2", text: { ko: "두께에 따라 색이 달라지는 이유", en: "Why the color changes with thickness" } },
+      {
+        type: "p",
+        text: {
+          ko: "캐스팅 유리는 속이 꽉 차 있어서 빛이 유리 안을 오래 지나갑니다. 빛이 지나는 길이 길수록 색이 짙어지기 때문에, 같은 유리라도 두꺼운 곳은 깊은 색, 얇은 모서리는 밝은 색으로 보입니다. 보는 각도와 들어오는 빛이 바뀌면 색도 함께 바뀝니다.",
+          en: "Cast glass is solid, so light travels a long way through it. The longer the path, the deeper the color, so thick parts look deep while thin edges look light. When the viewing angle or the light changes, the color changes too.",
+        },
+      },
+      { type: "h2", text: { ko: "작품을 볼 때 살펴볼 곳", en: "What to look for" } },
+      {
+        type: "list",
+        items: [
+          { ko: "두꺼운 곳과 얇은 곳의 색 차이 — 캐스팅 유리만의 깊이가 드러납니다.", en: "The difference in color between thick and thin parts, where the depth of cast glass shows." },
+          { ko: "투명하게 닦은 면과 뿌옇게 남긴 면 — 작가가 빛을 어디로 들이고 어디서 머물게 했는지 보입니다.", en: "Clear polished faces against frosted ones, which show where the artist lets light in and where it rests." },
+          { ko: "안쪽의 작은 기포 — 녹는 동안 생긴 자연스러운 흔적으로, 결함이 아니라 재료의 표정입니다.", en: "Small bubbles inside, natural traces of melting that are part of the material, not flaws." },
+        ],
+      },
+      { type: "h2", text: { ko: "집에서 두고 관리하는 법", en: "Caring for it at home" } },
+      {
+        type: "list",
+        items: [
+          { ko: "창가나 조명 가까이 두면 하루 동안 달라지는 색을 볼 수 있습니다. 다만 난로나 에어컨 바람이 바로 닿는 곳처럼 온도가 갑자기 바뀌는 자리는 피하세요.", en: "Near a window or a lamp you can watch the color change through the day. Avoid spots with sudden temperature changes, such as right by a heater or air conditioner." },
+          { ko: "먼지는 부드러운 천으로 닦고, 손자국은 물에 적신 천으로 닦은 뒤 마른 천으로 마무리합니다.", en: "Wipe dust with a soft cloth. For fingerprints, use a damp cloth and dry with a clean one." },
+          { ko: "옮길 때는 두 손으로 바닥을 받쳐 듭니다. 단단해 보여도 모서리는 부딪히면 깨질 수 있습니다.", en: "Lift it with both hands under the base. It looks solid, but its edges can chip if knocked." },
+        ],
+      },
     ],
-    artistsTitle: { ko: "이렇게 작업하는 작가가 있습니다", en: "Artists who work this way" },
+    artistsTitle: { ko: "이렇게 작업하는 작가가 있습니다", en: "An artist who works this way" },
     artists: [
       {
         slug: "young-jae-lee",
         name: { ko: "유리작가 이영재", en: "Young Jae Lee" },
         text: {
-          ko: "유리 캐스팅을 중심으로 퓨징도 함께 씁니다. 집과 배의 형태를 유리로 만들어 지나가는 빛과 시간이 잠시 머물 자리를 만듭니다.",
-          en: "Lee works mainly in casting, and also in fusing. Houses and boats made of glass become places where passing light and time can rest for a moment.",
+          ko: "유리 캐스팅을 중심으로 작업합니다. 집과 배의 형태를 유리로 만들어 지나가는 빛과 시간이 잠시 머물 자리를 만듭니다. 이 글의 과정 사진은 이영재 작가의 작업 영상에서 가져왔습니다.",
+          en: "Lee works mainly in cast glass. Houses and boats made of glass become places where passing light and time can rest for a moment. The process photos in this article come from a film of Lee at work.",
         },
         works: [
           { href: "/shop/youngjaelee-dawn", label: { ko: "캐스팅 작품 dawn", en: "dawn, cast glass" } },
-          { href: "/shop/youngjaelee-citylandscape2", label: { ko: "퓨징 작품 도시풍경", en: "City Landscape, fused glass" } },
-        ],
-      },
-      {
-        slug: "junghoon-jung",
-        name: { ko: "유리작가 정정훈", en: "Junghoon Jung" },
-        text: {
-          ko: "블로잉을 중심으로 작업합니다. 중력과 원심력, 손의 움직임이 맞물려 생기는 ‘계획된 우연’으로 긴장과 조화의 형태를 만듭니다.",
-          en: "Jung works mainly in blown glass. Gravity, centrifugal force and the movement of the hand meet in what the artist calls planned chance, giving form to tension and harmony.",
-        },
-        works: [
-          { href: "/shop/junghoonjung-horaizon", label: { ko: "블로잉 작품 Horaizon", en: "Horaizon, blown glass" } },
-          { href: "/shop/junghoonjung-poison", label: { ko: "블로잉 작품 Poison", en: "Poison, blown glass" } },
+          { href: "/shop/youngjaelee-hope", label: { ko: "캐스팅 작품 hope", en: "hope, cast glass" } },
         ],
       },
     ],
-    sources: [
-      { label: "UrbanGlass, Glass Glossary", url: "https://urbanglass.org/classes/glossary-of-terms" },
-      { label: "Wikipedia, Glass fusing", url: "https://en.wikipedia.org/wiki/Glass_fusing" },
-    ],
+    sources: [{ label: "UrbanGlass, Glass Glossary", url: "https://urbanglass.org/classes/glossary-of-terms" }],
   },
 ];
 
