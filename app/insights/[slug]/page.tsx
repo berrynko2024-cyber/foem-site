@@ -69,6 +69,23 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
         author: ORG_REF,
         publisher: ORG_REF,
         mentions: post.artists.map((a) => ({ "@type": "Person", "@id": artistId(a.slug), name: a.name.en, url: `${SITE}/artists/${a.slug}` })),
+        ...(post.event && {
+          about: {
+            "@type": "ExhibitionEvent",
+            name: post.event.name,
+            alternateName: post.event.alternateName,
+            startDate: post.event.startDate,
+            endDate: post.event.endDate,
+            eventStatus: "https://schema.org/EventScheduled",
+            eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+            location: {
+              "@type": "Place",
+              name: post.event.place,
+              address: { "@type": "PostalAddress", addressLocality: post.event.city, addressCountry: post.event.country },
+            },
+            url: post.event.url,
+          },
+        }),
       },
       breadcrumb([
         { name: "Insights", path: "/insights" },
