@@ -471,7 +471,8 @@ export const INSIGHTS: Insight[] = [
         ],
       },
     ],
-    sources: [{ label: "UrbanGlass, Glass Glossary", url: "https://urbanglass.org/classes/glossary-of-terms" }],
+    // 참고 목록은 화면에서 빼기로 함 (사용자 2026-12-30). 출처: UrbanGlass, Glass Glossary (urbanglass.org/classes/glossary-of-terms)
+    sources: [],
   },
 ];
 
