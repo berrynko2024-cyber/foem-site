@@ -54,6 +54,12 @@
   - 남은 것: 작품 상세 페이지 가격·장바구니 노출 여부 결정, 블로그 시험 메일 발송 여부(사용자 답 대기)
   - 로컬 브랜치: 배포 기준은 `origin/main`. 옛 `seo-geo`(984d8b2)·`renewal-2027`·`seo-2027`은 이미 main에 들어감 → 새 작업은 origin/main에서 시작
 
+- **2026-12-30 디자인 통일 (배포 1bee5e2)**: Insights·전시·아트페어 = 흰 바탕(상단 메뉴줄은 크림 유지) + Shop과 같은 제목(작은 회색 "FOEM ○○" + 큰 Oswald 제목). 전시·아트페어는 **가장 최신 1개만 크게 + 나머지 한 줄 목록**(사진|제목|장소|기간). 상단 Instagram·YouTube·카트는 아이콘. 메인의 Insights 영역은 삭제(사용자: "담백하게")
+  - 흰 페이지는 `bg-white -mb-24`로 푸터 위 크림 띠를 덮음. 사진 없으면 `components/FallbackImage.tsx`가 회색 빈 칸 표시
+  - 전시 사진 파일이 원래 없는 전시 3개: Field of Emotions(e1)·Layered Light(e5)·Golden Ground(e6) → 사진 받으면 넣기
+  - 이미지 변환 한도 때문에 전시·아트페어 이미지 `sizes`는 예전 값 유지 (바꾸면 새 변환 → 402)
+  - 회원 로그인은 브랜치 `member-login`에 따로 있음 (배포 보류)
+
 ## 네비게이션 구조 (2026.05 기준)
 좌측: Home / Video / Artists / Art Fair / Exhibitions / Consulting / Shop / Insights / About / Join (항목을 더 늘리면 1280px에서 넘칠 수 있음)
 우측: Email / Instagram / Cart
