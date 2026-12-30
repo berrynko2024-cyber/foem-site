@@ -105,8 +105,8 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
           <Bi {...post.category} />
           <time dateTime={post.date}>{post.date.replaceAll("-", ".")}</time>
         </p>
-        <h1 className="mt-4 text-3xl md:text-[42px] font-normal leading-tight tracking-[-0.01em] text-[#1A1A1A] break-keep" style={bodyFont}>
-          <Bi {...post.title} />
+        <h1 className="mt-4 text-3xl md:text-[42px] font-normal leading-tight tracking-[-0.01em] text-[#1A1A1A] break-keep whitespace-pre-line" style={bodyFont}>
+          <Bi {...(post.heading ?? post.title)} />
         </h1>
         <Bi as="p" className="mt-8 text-lg text-[#4A4A4A] leading-relaxed break-keep text-left md:text-center" {...post.lead} />
       </header>

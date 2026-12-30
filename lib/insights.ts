@@ -23,6 +23,8 @@ export type Insight = {
   seoTitle: string;
   description: string;
   title: Text;
+  /** 상세 페이지 큰 제목만 따로 쓸 때 (\n = 줄바꿈). 없으면 title */
+  heading?: Text;
   /** 첫 문단: 질문에 대한 답 */
   lead: Text;
   /** 목록 사진 아래 작은 분류 글자 */
@@ -48,16 +50,20 @@ const POSITIONS = "/insights/positions-berlin-art-fair-2026";
 export const INSIGHTS: Insight[] = [
   {
     slug: "positions-berlin-art-fair-2026",
-    seoTitle: "베를린 포지션스 아트페어 2026 (POSITIONS Berlin) 관람 정보와 포엠 부스 | FOEM 포엠",
+    seoTitle: "베를린 포지션스 아트페어 2026 | 포지션스 베를린 관람 정보와 포엠 부스 | FOEM 포엠",
     description:
-      "베를린 포지션스 아트페어 2026(POSITIONS Berlin Art Fair)은 9월 10~13일 베를린 아트 위크 기간에 템펠호프 공항 격납고에서 열렸습니다. 20개국 96개 갤러리가 참가한 아트페어의 성격과 관람 정보, 서울 갤러리 포엠(FOEM)의 A31 부스와 한국 작가 베티문·이영재·서병관을 사진과 함께 소개합니다.",
+      "베를린 포지션스 아트페어 2026(포지션스 베를린, POSITIONS Berlin Art Fair)은 9월 10~13일 베를린 아트 위크 기간에 템펠호프 공항 격납고에서 열렸습니다. 20개국 96개 갤러리, 2만 8천 명 이상이 찾은 아트페어의 성격과 관람 정보, 서울 갤러리 포엠(FOEM)의 A31 부스와 한국 작가 베티문·이영재·서병관을 사진과 함께 소개합니다.",
     title: {
       ko: "베를린 포지션스 아트페어 2026, 어떤 아트페어일까",
       en: "POSITIONS Berlin Art Fair 2026: What Kind of Fair Is It?",
     },
+    heading: {
+      ko: "베를린 포지션스 아트페어 2026\n어떤 아트페어일까?",
+      en: "POSITIONS Berlin Art Fair 2026\nWhat Kind of Fair Is It?",
+    },
     lead: {
-      ko: "베를린 포지션스 아트페어(POSITIONS Berlin Art Fair)는 매년 9월 베를린 아트 위크 기간에 옛 템펠호프 공항 격납고에서 열리는 아트페어입니다. 베를린 포지션스 아트페어 2026은 9월 10일부터 13일까지 열렸고 20개국 96개 갤러리가 참가했습니다. 서울의 갤러리 포엠(FOEM)은 A31 부스에서 한국 작가들의 사진, 회화, 유리, 조각을 선보였습니다.",
-      en: "POSITIONS Berlin Art Fair takes place every September during Berlin Art Week, in the hangars of the former Tempelhof Airport. In 2026 it ran from September 10 to 13 with 96 galleries from 20 countries. FOEM, a gallery from Seoul, showed photography, painting, glass and sculpture by Korean artists at booth A31.",
+      ko: "포지션스 베를린 아트페어(POSITIONS Berlin Art Fair)는 매년 9월 베를린 아트 위크 기간에 옛 템펠호프 공항 격납고에서 열리는 국제 아트페어입니다. 2026년에는 9월 10일부터 13일까지 20개국 96개 갤러리가 참가했고 2만 8천 명이 넘는 관람객이 찾았습니다. 서울의 갤러리 포엠(FOEM)은 A31 부스에서 한국 작가들의 사진, 회화, 유리, 조각을 선보였습니다.",
+      en: "POSITIONS Berlin Art Fair takes place every September during Berlin Art Week, in the hangars of the former Tempelhof Airport. In 2026 it ran from September 10 to 13 with 96 galleries from 20 countries and more than 28,000 visitors. FOEM, a gallery from Seoul, showed photography, painting, glass and sculpture by Korean artists at booth A31.",
     },
     category: { ko: "아트페어", en: "Art Fair" },
     event: {
@@ -75,25 +81,50 @@ export const INSIGHTS: Insight[] = [
       src: `${POSITIONS}/foem-booth-a31-positions-berlin-2026.webp`,
       width: 1600,
       height: 1200,
-      alt: { ko: "베를린 포지션스 아트페어 2026 포엠(FOEM) A31 부스 전경", en: "FOEM booth A31 at POSITIONS Berlin 2026" },
-      caption: { ko: "베를린 포지션스 아트페어 2026, 포엠(FOEM) A31 부스", en: "FOEM booth A31, POSITIONS Berlin 2026" },
+      alt: { ko: "포지션스 베를린 아트페어 2026 포엠(FOEM) A31 부스 전경", en: "FOEM booth A31 at POSITIONS Berlin 2026" },
+      caption: { ko: "포지션스 베를린 아트페어 2026, 포엠(FOEM) A31 부스", en: "FOEM booth A31, POSITIONS Berlin 2026" },
       href: "/art-fair/positions-berlin-2026",
     },
     shareImage: `${POSITIONS}/share.jpg`,
     body: [
-      { type: "h2", text: { ko: "포지션스는 베를린 아트 위크의 아트페어", en: "The art fair of Berlin Art Week" } },
+      { type: "h2", text: { ko: "포지션스 베를린 아트페어는 어떤 페어인가", en: "What kind of fair is POSITIONS Berlin?" } },
       {
         type: "p",
         text: {
-          ko: "베를린 아트 위크는 매년 9월 베를린의 미술관, 갤러리, 전시 공간이 함께 여는 미술 주간입니다. 베를린 포지션스는 2014년부터 베를린 아트 위크의 공식 파트너이고, 지금은 아트 위크 기간에 열리는 유일한 아트페어입니다.",
-          en: "Berlin Art Week is held every September, when the city's museums, galleries and project spaces open their programs together. POSITIONS Berlin has been its official partner since 2014 and is now the only art fair of Berlin Art Week.",
+          ko: "포지션스 베를린 아트페어는 갤러리를 운영하던 크리스티안 야르무셰크(Kristian Jarmuschek)와 하인리히 카르스텐스(Heinrich Carstens)가 이끄는 국제 아트페어입니다. 2014년부터 베를린 아트 위크의 공식 파트너이고, 지금은 베를린 아트 위크 기간에 열리는 유일한 아트페어입니다.",
+          en: "POSITIONS Berlin Art Fair is an international fair led by two former gallerists, Kristian Jarmuschek and Heinrich Carstens. It has been the official partner of Berlin Art Week since 2014 and is now the only art fair held during Berlin Art Week.",
         },
       },
       {
         type: "p",
         text: {
-          ko: "베를린 포지션스 아트페어 2026은 열세 번째 행사였습니다. 20개국에서 96개 갤러리가 참가했고 2만 8천 명이 넘는 관람객이 찾았습니다. 해마다 한 나라를 정해 소개하는데, 2026년에는 튀르키예 갤러리들을 따로 조명했습니다.",
-          en: "2026 was the thirteenth edition. 96 galleries from 20 countries took part, and more than 28,000 visitors came. Each year the fair gives one country special attention. In 2026 it was galleries from Türkiye.",
+          ko: "페어는 정해진 분류에 얽매이지 않고 새로운 작가와 작업을 발견하는 자리를 내세웁니다. 세계 여러 나라에서 동시대 미술과 근대 미술을 다루는 갤러리가 참가하고, 미술대학을 갓 졸업한 작가들을 소개하는 아카데미 포지션스(Academy POSITIONS)도 함께 열립니다. 2026년 아카데미 포지션스에는 14개 미술대학 졸업생 29명이 참가했습니다.",
+          en: "The fair presents itself as a place to discover new artists and work, free of fixed categories. Galleries of contemporary and modern art come from many countries, and Academy POSITIONS introduces recent art school graduates. In 2026 it showed 29 graduates from 14 art academies.",
+        },
+      },
+      { type: "h2", text: { ko: "숫자로 보는 포지션스 베를린 2026", en: "POSITIONS Berlin 2026 in numbers" } },
+      {
+        type: "table",
+        head: [
+          { ko: "항목", en: "Item" },
+          { ko: "내용", en: "Details" },
+        ],
+        rows: [
+          [{ ko: "기간", en: "Dates" }, { ko: "2026년 9월 10일~13일", en: "September 10–13, 2026" }],
+          [{ ko: "장소", en: "Venue" }, { ko: "베를린 템펠호프 공항 5·6번 격납고", en: "Tempelhof Airport, Hangars 5–6, Berlin" }],
+          [{ ko: "회차", en: "Edition" }, { ko: "13회", en: "13th" }],
+          [{ ko: "참가 갤러리", en: "Galleries" }, { ko: "20개국 96개", en: "96 from 20 countries" }],
+          [{ ko: "참가 작가", en: "Artists" }, { ko: "약 50개국 300명 이상", en: "300+ from about 50 countries" }],
+          [{ ko: "관람객", en: "Visitors" }, { ko: "2만 8천 명 이상", en: "More than 28,000" }],
+          [{ ko: "특별 조명", en: "Special focus" }, { ko: "튀르키예 미술", en: "Art from Türkiye" }],
+          [{ ko: "다음 행사", en: "Next edition" }, { ko: "2027년 9월 9일~12일, 템펠호프 공항", en: "September 9–12, 2027, Tempelhof Airport" }],
+        ],
+      },
+      {
+        type: "p",
+        text: {
+          ko: "주최 측은 2026년을 관람객이 가장 많았던 해 가운데 하나로 꼽았습니다. 여러 갤러리가 작품 판매 소식을 전했고, 공공 미술관과 기관도 작품을 사들였습니다. 베를린 아트 위크 전체에는 20만 명이 넘는 관람객이 찾는데, 이 기간에 작품을 직접 보고 살 수 있는 아트페어는 포지션스 베를린 하나뿐입니다.",
+          en: "The organizers called 2026 one of the fair's best-attended editions. Several galleries reported sales, and public collections and institutions bought work. Berlin Art Week as a whole draws more than 200,000 visitors, and POSITIONS Berlin is the only fair during the week where work can be seen and bought.",
         },
       },
       { type: "h2", text: { ko: "템펠호프 공항 격납고에서 열린다", en: "Held in the hangars of a former airport" } },
@@ -119,25 +150,25 @@ export const INSIGHTS: Insight[] = [
             width: 1200,
             height: 1600,
             alt: { ko: "POSITIONS Berlin Art Fair 10-13 Sep 2026 Flughafen Tempelhof Hangar 5-6 안내 벽", en: "The POSITIONS Berlin Art Fair 2026 wall: 10-13 Sep 2026, Flughafen Tempelhof Hangar 5-6" },
-            caption: { ko: "격납고 안 베를린 포지션스 아트페어 2026 안내 벽", en: "The POSITIONS Berlin 2026 wall inside the hangar" },
+            caption: { ko: "격납고 안 포지션스 베를린 아트페어 2026 안내 벽", en: "The POSITIONS Berlin 2026 wall inside the hangar" },
           },
         ],
       },
-      { type: "h2", text: { ko: "베를린 포지션스 관람 전에 알아두면 좋은 것", en: "Before you go" } },
+      { type: "h2", text: { ko: "포지션스 베를린 관람 전에 알아두면 좋은 것", en: "Before you go" } },
       {
         type: "list",
         items: [
           { ko: "베를린 아트 위크와 같은 주에 열립니다. 아트페어와 함께 시내 미술관과 갤러리 전시를 묶어 일정을 짜기 좋습니다.", en: "It runs in the same week as Berlin Art Week, so you can plan the fair together with museum and gallery shows across the city." },
           { ko: "부스마다 번호가 있습니다. 보고 싶은 갤러리가 있다면 공식 사이트의 참가 갤러리 목록에서 부스 번호를 먼저 찾아 두세요.", en: "Every booth has a number. If there is a gallery you want to see, look up its booth number in the exhibitor list on the official site first." },
           { ko: "작품 옆 벽의 작은 라벨에 작가, 제목, 재료, 크기, 제작 연도가 적혀 있습니다. 궁금한 작품은 부스에 있는 갤러리 사람에게 물어보면 됩니다.", en: "The small label beside each work gives the artist, title, medium, size and year. For anything more, ask the gallery staff in the booth." },
-          { ko: "다음 베를린 포지션스 아트페어는 2027년 9월 9일부터 12일까지 같은 템펠호프 공항에서 열립니다.", en: "The next POSITIONS Berlin runs from September 9 to 12, 2027, again at Tempelhof Airport." },
+          { ko: "다음 포지션스 베를린 아트페어는 2027년 9월 9일부터 12일까지 같은 템펠호프 공항에서 열립니다.", en: "The next POSITIONS Berlin runs from September 9 to 12, 2027, again at Tempelhof Airport." },
         ],
       },
-      { type: "h2", text: { ko: "베를린 포지션스 2026, 포엠(FOEM)의 A31 부스", en: "FOEM at booth A31" } },
+      { type: "h2", text: { ko: "포지션스 베를린 2026, 포엠(FOEM)의 A31 부스", en: "FOEM at booth A31" } },
       {
         type: "p",
         text: {
-          ko: "포엠은 베를린 포지션스 아트페어 2026의 A31 부스에서 한국 작가 7명의 작품을 선보였습니다. 빈 벽만 서 있던 부스에 설치를 마치자, 가운데에는 서병관의 철 조각이 놓이고 벽에는 베티문의 사진과 여러 작가의 회화가 걸리고, 받침대 위에는 이영재의 유리 작품이 자리를 잡았습니다.",
+          ko: "포엠은 포지션스 베를린 아트페어 2026의 A31 부스에서 한국 작가 7명의 작품을 선보였습니다. 빈 벽만 서 있던 부스에 설치를 마치자, 가운데에는 서병관의 철 조각이 놓이고 벽에는 베티문의 사진과 여러 작가의 회화가 걸리고, 받침대 위에는 이영재의 유리 작품이 자리를 잡았습니다.",
           en: "At booth A31, FOEM showed works by seven Korean artists. The booth began as bare walls. Once installed, Byeong Gwan Seo's steel sculpture stood at the center, photographs by Betty Moon and paintings hung on the walls, and Young Jae Lee's glass sat on plinths.",
         },
       },
@@ -167,7 +198,7 @@ export const INSIGHTS: Insight[] = [
             src: `${POSITIONS}/foem-booth-a31-wall-photographs-paintings.webp`,
             width: 1200,
             height: 1600,
-            alt: { ko: "베를린 포지션스 아트페어 2026 포엠 A31 부스, 사진과 회화가 걸린 벽", en: "FOEM booth A31 at POSITIONS Berlin 2026, a wall of photographs and paintings" },
+            alt: { ko: "포지션스 베를린 아트페어 2026 포엠 A31 부스, 사진과 회화가 걸린 벽", en: "FOEM booth A31 at POSITIONS Berlin 2026, a wall of photographs and paintings" },
             caption: { ko: "A31 부스, 사진과 회화가 걸린 벽", en: "Booth A31, a wall of photographs and paintings" },
           },
           {
@@ -188,13 +219,13 @@ export const INSIGHTS: Insight[] = [
         },
       },
     ],
-    artistsTitle: { ko: "베를린 포지션스 2026에서 만난 작가", en: "Artists shown at POSITIONS Berlin" },
+    artistsTitle: { ko: "포지션스 베를린 2026에서 만난 작가", en: "Artists shown at POSITIONS Berlin" },
     artists: [
       {
         slug: "betty-moon",
         name: { ko: "사진작가 베티문", en: "Betty Moon" },
         text: {
-          ko: "한지에 사진을 인화하는 작업으로 빛과 시간이 머문 장면을 담습니다. 베를린 포지션스에서는 한지 인화 작품과 새 연작을 함께 걸었습니다.",
+          ko: "한지에 사진을 인화하는 작업으로 빛과 시간이 머문 장면을 담습니다. 포지션스 베를린에서는 한지 인화 작품과 새 연작을 함께 걸었습니다.",
           en: "Betty Moon prints photographs on hanji, Korean paper, to hold scenes where light and time have settled. At POSITIONS Berlin, hanji prints hung beside a new series.",
         },
         works: [
@@ -218,7 +249,7 @@ export const INSIGHTS: Insight[] = [
         slug: "byeong-gwan-seo",
         name: { ko: "조각가 서병관", en: "Byeong Gwan Seo" },
         text: {
-          ko: "철을 두드리고 용접해 사과를 만드는 선악과 연작을 이어 가고 있습니다. 베를린 포지션스에서는 철 조각과 평면 작업을 함께 선보였습니다.",
+          ko: "철을 두드리고 용접해 사과를 만드는 선악과 연작을 이어 가고 있습니다. 포지션스 베를린에서는 철 조각과 평면 작업을 함께 선보였습니다.",
           en: "Seo continues The Forbidden Fruit, a series of apples forged and welded from steel. At POSITIONS Berlin, steel sculptures were shown together with works on canvas.",
         },
         works: [
