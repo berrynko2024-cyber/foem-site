@@ -78,7 +78,7 @@ export const INSIGHTS: Insight[] = [
       country: "DE",
       url: "https://positions.de",
     },
-    date: "2027-01-01",
+    date: "2026-12-31",
     cover: {
       src: `${POSITIONS}/foem-booth-a31-positions-berlin-2026.webp`,
       width: 1600,
