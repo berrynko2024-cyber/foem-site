@@ -15,9 +15,21 @@
 /*
  * 글씨체: 본문·버튼·메뉴 = Pretendard / 큰 제목 = Oswald / 작가·작품명 = Playfair Display
  * 제목용 두 글씨체에는 한글이 없으므로 한글은 Pretendard로 나온다.
+ * 작가 페이지 이름("사진작가 베티문", "Betty Moon") = G마켓 산스 Bold (2027-01-02, SIL OFL).
+ *   public/fonts/gmarket-sans-bold-v1.woff2 = 공식 TTF에서 KS X 1001 한글 2,350자 + 영문만 남긴 파일.
+ *   2,350자에 없는 드문 글자는 자동으로 Pretendard. 파일을 바꿀 땐 v2처럼 새 이름으로.
  */
+@font-face {
+  font-family: "GmarketSans";
+  src: url("/fonts/gmarket-sans-bold-v1.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 html {
   --font-body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-name: "GmarketSans", var(--font-body);
   --font-oswald: var(--font-oswald-src), var(--font-body);
   --font-playfair: var(--font-playfair-src), var(--font-body);
   scroll-behavior: smooth;

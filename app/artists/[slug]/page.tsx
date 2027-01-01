@@ -271,32 +271,48 @@ export default async function ArtistPage({
           </div>
 
           <div className="lg:sticky lg:top-24 flex flex-col justify-center">
-            <p className="text-[11px] tracking-[0.2em] uppercase text-[#5a9e72] mb-4">
-              {artistSeo?.roleEn ?? "Artist"}
-            </p>
-            <h1
-              className="text-4xl md:text-5xl font-normal text-[#268042] mb-2"
-              style={{ fontFamily: "var(--font-playfair)" }}
-            >
-              {artistSeo && (
-                <span lang="ko" className="block mb-1" style={{ fontFamily: "var(--font-body)" }}>
-                  {mainRoleKo && <span className="mr-2 text-xl md:text-2xl">{mainRoleKo}{" "}</span>}
-                  {artistSeo.nameKo}{" "}
+            {/* 이름 영역 (2027-01-02 정리): 직함 한 줄 → 한글 이름(크게) → 영문 이름 → 나머지 정보 한 줄.
+                이름 두 줄은 G마켓 산스 Bold(--font-name), 나머지는 Pretendard. 직함·이름은 검색용으로 h1 안에 둔다 */}
+            <h1 className="mb-6 text-[#268042]" style={{ fontFamily: "var(--font-body)" }}>
+              <span className="block mb-4 text-[14px] font-bold tracking-[0.2em] uppercase text-[#5a9e72]">
+                {artistSeo?.roleEn ?? "Artist"}
+              </span>
+              {/* "사진작가 베티문 | BETTY MOON" 한 줄. 폭이 모자라 영문이 다음 줄로 내려가면
+                  세로선이 줄 맨 앞의 잘리는 영역에 들어가 자동으로 숨겨진다 (overflow-hidden + 음수 margin) */}
+              {artistSeo ? (
+                <span className="block overflow-hidden py-1" style={{ fontFamily: "var(--font-name)" }}>
+                  <span className="flex flex-wrap items-baseline gap-y-1 -ml-10">
+                    <span lang="ko" className="flex items-baseline gap-x-3 pl-10">
+                      {mainRoleKo && (
+                        <span className="text-2xl md:text-[28px] font-bold tracking-[-0.04em]">{mainRoleKo}</span>
+                      )}
+                      <span className="text-[34px] md:text-[40px] font-bold tracking-[-0.05em] leading-[1.1]">
+                        {artistSeo.nameKo}
+                      </span>{" "}
+                    </span>
+                    <span className="relative pl-10 text-[34px] md:text-[40px] font-bold uppercase tracking-[-0.03em] leading-[1.1]">
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-[18px] top-1/2 -translate-y-1/2 h-[0.7em] w-[3px] bg-[#5a9e72]"
+                      />
+                      {artist.name}
+                    </span>
+                  </span>
+                </span>
+              ) : (
+                <span
+                  style={{ fontFamily: "var(--font-name)" }}
+                  className="block text-5xl md:text-[58px] font-bold tracking-[-0.02em] leading-[1.1]"
+                >
+                  {artist.name}
                 </span>
               )}
-              {artist.name}
             </h1>
-            {otherNames && (
-              <p
-                className={`text-base text-[#5a9e72] ${artistSeo?.roleKo ? "mb-1" : "mb-8"}`}
-                style={{ fontFamily: "var(--font-body)" }}
-              >
-                {otherNames}
+            {/* 별칭·다른 직함은 작은 회색 한 줄로 */}
+            {(otherNames || otherRolesKo.length > 0) && (
+              <p className="mb-8 text-sm text-[#9A9A9A]">
+                {[otherNames, ...otherRolesKo].filter(Boolean).join(" · ")}
               </p>
-            )}
-            {/* 대표 직함은 큰 제목에 들어가므로 나머지 직함만 */}
-            {artistSeo?.roleKo && (
-              <p className="text-xs tracking-wide text-[#9A9A9A] mt-3 mb-8">{otherRolesKo.join(" · ")}</p>
             )}
 
             {profile && (
