@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!fair) return {};
   const profile = fair.slug ? ART_FAIR_PROFILE[fair.slug] : undefined;
   return buildSeoMetadata({
-    title: profile?.title ?? `${fair.name} — 아트페어 참가 | FOEM 포엠`,
+    title: profile?.title ?? `${fair.name} | 아트페어 참가 | FOEM 포엠`,
     description: profile?.description ?? [artFairSummaryKo(fair), fair.description].filter(Boolean).join(" ").slice(0, 300),
     path: artFairPath(fair),
     images: fair.coverImage ? [{ url: fair.coverImage, alt: fair.name }] : undefined,

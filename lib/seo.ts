@@ -17,7 +17,7 @@ export const HOME_SEO = {
 };
 
 export const ARTISTS_SEO = {
-  title: "작가 소개 — 회화·사진·유리·조각 | FOEM 포엠",
+  title: "작가 소개 | 회화·사진·유리·조각 | FOEM 포엠",
   description:
     "베티문, 이영재, 서병관, 정재은, 정정훈, 정회윤, 임영수, 임세현. 포엠과 함께하는 작가 8인의 작품 세계와 원화를 만나보세요.",
   introEn:
@@ -26,7 +26,7 @@ export const ARTISTS_SEO = {
 
 /** 목록 페이지는 제목·설명에 더해 페이지 상단에 보이는 한글 소개(intro)도 함께 둔다 — 화면 글이 거의 영어뿐이라 한국어 검색에 걸릴 본문이 부족했음. */
 export const SHOP_SEO = {
-  title: "작품 구매 — 회화·사진·유리·조각 원화 | FOEM 포엠",
+  title: "작품 구매 | 회화·사진·유리·조각 원화 | FOEM 포엠",
   description:
     "베티문, 이영재, 서병관, 정재은, 정정훈, 임영수, 임세현 등 포엠 작가들의 회화·사진·유리·조각 원화를 온라인으로 소장하세요. 정품 인증서 포함, 해외 배송.",
   intro:
@@ -36,7 +36,7 @@ export const SHOP_SEO = {
 };
 
 export const ART_FAIR_SEO = {
-  title: "아트페어 — 카를스루에·베를린·홍콩·앙카라 | FOEM 포엠",
+  title: "아트페어 | 카를스루에·베를린·홍콩·앙카라 | FOEM 포엠",
   description:
     "포엠은 2027년 2월 독일 art KARLSRUHE(아트 카를스루에)에 참가합니다. Positions Berlin, Affordable Art Fair Hong Kong, ARTANKARA, AQUA Art Miami 등 해외 아트페어에서 한국 컨템포러리 작가들을 소개합니다.",
   intro:
@@ -46,7 +46,7 @@ export const ART_FAIR_SEO = {
 };
 
 export const EXHIBITIONS_SEO = {
-  title: "전시 — 포엠 작가 개인전·단체전 | FOEM 포엠",
+  title: "전시 | 포엠 작가 개인전·단체전 | FOEM 포엠",
   description:
     "베티문 사진전 「beyond the frame」, 수원시립만석미술관 「빛, 그림을 그리다」, 포엠 단체전 「Field of Emotions」 등 포엠 작가들의 전시 소식.",
   intro:
@@ -56,25 +56,25 @@ export const EXHIBITIONS_SEO = {
 };
 
 export const ABOUT_SEO = {
-  title: "포엠 소개 — 서울 강남 컨템포러리 아트 갤러리 | FOEM 포엠",
+  title: "포엠 소개 | 서울 강남 컨템포러리 아트 갤러리 | FOEM 포엠",
   description:
     "포엠(FOEM, Field of Emotions)은 한국 동시대 작가를 세계에 소개하는 서울 강남의 컨템포러리 아트 갤러리입니다. 해외 아트페어, 온라인 플랫폼, 4K 아티스트 필름으로 작가를 알립니다.",
 };
 
 export const VIDEO_SEO = {
-  title: "작가 영상 — 작업실·전시 인터뷰 | FOEM 포엠",
+  title: "작가 영상 | 작업실·전시 인터뷰 | FOEM 포엠",
   description:
     "베티문, 이영재, 서병관 작가의 작업 과정과 전시를 담은 포엠(FOEM)의 아티스트 필름을 만나보세요.",
 };
 
 export const CONSULTING_SEO = {
-  title: "아트 컨설팅 — 공간에 맞는 원화 추천 | FOEM 포엠",
+  title: "아트 컨설팅 | 공간에 맞는 원화 추천 | FOEM 포엠",
   description:
     "집·사무실·상업 공간에 어울리는 그림을 찾고 계신가요? 공간과 취향, 예산에 맞춰 포엠(FOEM)이 원화를 제안해 드립니다.",
 };
 
 export const INSIGHTS_SEO = {
-  title: "인사이트 — 재료와 기법으로 읽는 미술 | FOEM 포엠",
+  title: "인사이트 | 재료와 기법으로 읽는 미술 | FOEM 포엠",
   description:
     "유리 캐스팅과 블로잉은 무엇이 다를까요? 재료와 기법, 작품 보는 법을 갤러리 포엠(FOEM)이 작가들의 실제 작품으로 쉽게 설명합니다.",
   intro: "작품을 만드는 재료와 기법, 작품을 보는 법을 포엠 작가들의 작업과 함께 이야기합니다.",
@@ -82,7 +82,7 @@ export const INSIGHTS_SEO = {
 };
 
 export const JOIN_SEO = {
-  title: "작가 모집 — 해외 아트페어·전시 | FOEM 포엠",
+  title: "작가 모집 | 해외 아트페어·전시 | FOEM 포엠",
   description:
     "포엠(FOEM)과 함께 세계 무대로 나갈 작가를 모집합니다. 2027년 작가 모집을 준비 중입니다.",
 };
@@ -108,7 +108,7 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "betty-moon": {
     nameKo: "베티문",
     nameEn: "Betty Moon",
-    title: "베티문 Betty Moon 사진작가 — 파인아트 사진 작품 | FOEM 포엠",
+    title: "베티문 Betty Moon 사진작가 | 파인아트 사진 작품 | FOEM 포엠",
     description:
       "모든 사물에 흐르는 고유한 에너지를 믿고, 공기의 결이 바뀌는 순간을 기다립니다. 뉴욕에서 15년 이상 활동한 사진작가 베티문(문유경)의 감성 사진.",
     roleEn: "Fine Art Photographer",
@@ -118,7 +118,7 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "young-jae-lee": {
     nameKo: "이영재",
     nameEn: "Young Jae Lee",
-    title: "이영재 작가 Young Jae Lee 유리작가 — 유리 캐스팅 작품 | FOEM 포엠",
+    title: "이영재 작가 Young Jae Lee 유리작가 | 유리 캐스팅 작품 | FOEM 포엠",
     description:
       "유리작가·유리 공예가 이영재(Young Jae Lee). 우리는 시간을 가두어 둘 수 있을까요? 유리 캐스팅과 퓨징으로 지나가는 빛과 시간이 잠시 머물 자리를 만듭니다. 「새벽」, 「Dream」, 「도시풍경」 연작.",
     roleEn: "Glass Artist",
@@ -128,7 +128,7 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "byeong-gwan-seo": {
     nameKo: "서병관",
     nameEn: "Byeong Gwan Seo",
-    title: "서병관 작가 Byeong Gwan Seo 조각가 — 선악과 철 조각 | FOEM 포엠",
+    title: "서병관 작가 Byeong Gwan Seo 조각가 | 선악과 철 조각 | FOEM 포엠",
     description:
       "붓 대신 불대를 듭니다. 3,000도의 불꽃으로 사과의 속을 비우고, 상처 입은 철을 이어 회복을 그리는 조각가 서병관 작가의 「선악과(The Forbidden Fruit)」 연작.",
     roleEn: "Sculptor",
@@ -148,7 +148,7 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "young-soo-lim": {
     nameKo: "임영수",
     nameEn: "Young Soo Lim",
-    title: "임영수 화가 Young Soo Lim — 지리산 연작 회화 | FOEM 포엠",
+    title: "임영수 화가 Young Soo Lim | 지리산 연작 회화 | FOEM 포엠",
     description:
       "색과 선, 겹겹이 쌓은 마티에르로 기억과 소멸의 흔적을 그리는 화가 임영수. 「지리산」 연작과 「존재의 흔적」 등 혼합 재료 회화를 소개합니다.",
     roleEn: "Painter",
@@ -158,7 +158,7 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "se-hyun-yim": {
     nameKo: "임세현",
     nameEn: "Se Hyun Yim",
-    title: "임세현 작가 Se Hyun Yim — 도자 회화 작품 | FOEM 포엠",
+    title: "임세현 작가 Se Hyun Yim | 도자 회화 작품 | FOEM 포엠",
     description:
       "도자기 조각과 여러 재료로 평범한 일상의 사물과 풍경을 그리는 도자 회화 작가 임세현. 「장식장」「시각놀이」「하나의 끝, 하나의 시작」 등을 소개합니다.",
     roleEn: "Ceramic Painter",
@@ -168,7 +168,7 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "junghoon-jung": {
     nameKo: "정정훈",
     nameEn: "Junghoon Jung",
-    title: "유리작가 정정훈 Junghoon Jung — 블로잉 유리 작품 | FOEM 포엠",
+    title: "유리작가 정정훈 Junghoon Jung | 블로잉 유리 작품 | FOEM 포엠",
     description:
       "뜨거운 유리를 불어 긴장과 조화의 형태를 만드는 유리작가 정정훈. 유리와 돌, 금속이 만나는 「Kairos」 연작 등 블로잉 유리 작품을 소개합니다.",
     roleEn: "Glass Artist",
@@ -178,7 +178,7 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "jae-eun-jeong": {
     nameKo: "정재은",
     nameEn: "Jae Eun Jeong",
-    title: "정재은 작가 Jae Eun Jeong — Interval 연작 회화 | FOEM 포엠",
+    title: "정재은 작가 Jae Eun Jeong | Interval 연작 회화 | FOEM 포엠",
     description:
       "사라진 장소는 어디에 남을까요? 보이지 않는 기억과 보이는 형태 사이의 간격을 선과 색면으로 그리는 회화 작가 정재은의 「Interval」 연작.",
     roleEn: "Painter",
@@ -226,7 +226,7 @@ export function artworkSeo(work: Artwork, artistSlug?: string) {
   const name = same && same.mark !== "spec" ? `${fullTitle} ${same.mark}` : fullTitle;
 
   return {
-    title: same ? `${fullTitle} ${mark} — ${same.label} | FOEM` : `${fullTitle} — ${byline} | FOEM 포엠`,
+    title: same ? `${fullTitle} ${mark} | ${same.label} | FOEM` : `${fullTitle} | ${byline} | FOEM 포엠`,
     description: `${snippet}${artist?.roleKo ? `${artist.roleKo.split(" · ")[0]} ${nameKo ?? nameEn}의` : `${nameKo ?? nameEn} 작가의`} 「${name}」${year}.${specs ? ` ${specs}.` : ""} ${work.notForSale ? "FOEM 포엠 소개 작품." : "정품 인증서 포함 원화 구매·문의는 FOEM."}`,
   };
 }

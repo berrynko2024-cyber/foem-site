@@ -25,7 +25,7 @@ export type ArtFairProfile = {
 
 export const ART_FAIR_PROFILE: Record<string, ArtFairProfile> = {
   "positions-berlin-2026": {
-    title: "POSITIONS Berlin Art Fair 2026 포지션스 베를린 — FOEM Gallery Seoul",
+    title: "POSITIONS Berlin Art Fair 2026 포지션스 베를린 | FOEM Gallery Seoul",
     description:
       "서울의 갤러리 포엠(FOEM)이 2026년 9월 10~13일 독일 포지션스 베를린 아트페어에 참가했습니다. FOEM, a contemporary art gallery from Seoul, at POSITIONS Berlin Art Fair 2026, booth A31.",
     about: [
@@ -97,7 +97,7 @@ export const ART_FAIR_PROFILE: Record<string, ArtFairProfile> = {
     ],
   },
   "art-karlsruhe-2027": {
-    title: "art KARLSRUHE 2027 아트 카를스루에 — FOEM Gallery Seoul 포엠",
+    title: "art KARLSRUHE 2027 아트 카를스루에 | FOEM Gallery Seoul 포엠",
     description:
       "서울의 갤러리 포엠(FOEM)이 2027년 2월 18~21일 독일 아트 카를스루에에 참가합니다. FOEM, a contemporary art gallery from Seoul, at art karlsruhe 2027, Hall 1, A05a.",
     about: [

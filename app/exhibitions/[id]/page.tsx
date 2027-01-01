@@ -48,12 +48,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const body = (ex.description || ex.descriptionKo || "").replace(/^# /gm, "").replace(/\s+/g, " ").trim();
   const full = body ? `${summary}. ${body}` : summary;
   const description = full.length > 300 ? `${full.slice(0, 299)}…` : full;
-  const pageTitle = ex.subtitleKo ? `${ex.title} — ${ex.subtitleKo}` : ex.title;
+  const pageTitle = ex.subtitleKo ? `${ex.title} | ${ex.subtitleKo}` : ex.title;
   return {
     title: pageTitle,
     description,
     openGraph: {
-      title: `${pageTitle} — FOEM`,
+      title: `${pageTitle} | FOEM`,
       description,
       images: [{ url: ex.coverImage }],
     },

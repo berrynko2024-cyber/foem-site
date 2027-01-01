@@ -25,13 +25,13 @@ type Slot = { topic: keyof typeof TOPIC_NAMES; title?: string; artist?: string; 
  * 여기 없는 주는 원래대로 4주 순환. 네이버 발행 계획 문서와 짝이 맞으므로 순서를 바꾸면 함께 고칠 것.
  */
 const FOCUS_PLAN: Record<number, Slot> = {
-  54: { topic: "foem", title: "FOEM 2027 작가 8인 — 사진·조각·회화·유리·옻칠·도자" }, // 1/4
+  54: { topic: "foem", title: "FOEM 2027 작가 8인: 사진·조각·회화·유리·옻칠·도자" }, // 1/4
   55: { topic: "artwork", work: "w47" }, // 1/11 이영재
-  56: { topic: "fair", title: "FOEM, 2027 아트 카를스루에 참가 준비 — 서울에서 독일로", note: "2026년 9월 포지션스 베를린 참가 경험에서 카를스루에로 이어지는 흐름으로 쓴다." }, // 1/18
+  56: { topic: "fair", title: "FOEM, 2027 아트 카를스루에 참가 준비: 서울에서 독일로", note: "2026년 9월 포지션스 베를린 참가 경험에서 카를스루에로 이어지는 흐름으로 쓴다." }, // 1/18
   57: { topic: "artwork", work: "w75" }, // 1/25 서병관
   58: { topic: "artwork", work: "w83" }, // 2/1 베티문
   59: { topic: "artwork", work: "w53" }, // 2/8 정재은
-  60: { topic: "fair", title: "FOEM, 이번 주 아트 카를스루에 2027 개막 — 1홀 A05a", note: "이번 주 목요일 개막을 알리는 안내 글. 아직 열리지 않았으므로 현장 반응이나 성과는 쓰지 않는다." }, // 2/15
+  60: { topic: "fair", title: "FOEM, 이번 주 아트 카를스루에 2027 개막: 1홀 A05a", note: "이번 주 목요일 개막을 알리는 안내 글. 아직 열리지 않았으므로 현장 반응이나 성과는 쓰지 않는다." }, // 2/15
   61: { topic: "artwork", work: "w231" }, // 2/22 임영수
   62: { topic: "artist", artist: "junghoon-jung" }, // 3/1
   63: { topic: "artist", artist: "hoe-yoon-choung" }, // 3/8
