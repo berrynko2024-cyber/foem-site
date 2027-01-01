@@ -368,13 +368,13 @@ export default async function ArtistPage({
         </div>
 
         {/* 이력 — 내용은 lib/artistProfile.ts */}
-        {profile && (
+        {profile && (profile.exhibitions.length > 0 || profile.awards.length > 0) && (
           <section className="border-t border-[#d4e8da] pt-12 mb-20 grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12">
             <div>
               <h2 className="text-2xl font-normal text-[#268042] mb-2" style={{ fontFamily: "var(--font-playfair)" }}>
                 <Bi ko="주요 전시" en="Selected Exhibitions" />
               </h2>
-              <p className="text-sm text-[#5a9e72] mb-6"><Bi {...profile.counts} /></p>
+              {profile.counts && <p className="text-sm text-[#5a9e72] mb-6"><Bi {...profile.counts} /></p>}
               <ul className="space-y-3">
                 {profile.exhibitions.map((e) => (
                   <li key={e.en} className="flex gap-5 text-sm text-[#4A4A4A] leading-relaxed">

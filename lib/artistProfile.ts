@@ -8,8 +8,8 @@ type Line = { ko?: string; en: string };
 export type ArtistProfile = {
   introKo: string;
   introEn: string;
-  /** 개인전·단체전 횟수 */
-  counts: Line;
+  /** 개인전·단체전 횟수 (모르면 생략) */
+  counts?: Line;
   exhibitions: (Line & { year: number; href?: string; fair?: FairEvent })[];
   awards: Line[];
   /** 작업 방식 설명 (선택) */
@@ -151,6 +151,15 @@ export const ARTIST_PROFILE: Record<string, ArtistProfile> = {
       },
       { en: "Selected (team), Seongnam Projection Mapping Project" },
     ],
+  },
+  "hoe-yoon-choung": {
+    // 2027-01-02 사용자 제공 소개를 AI 말투 없이 다시 씀. 전시·수상은 CV 받으면 추가
+    introKo:
+      "정회윤은 옻칠과 자개로 그림을 그리는 작가입니다. '버드나무 화가'로 불립니다. 나무와 삼베 위에 옻칠을 겹쳐 올리는 전통 공예 기법 목태칠기를 회화로 가져와, 한강과 사막, 소금호수 같은 풍경을 그립니다. 불교적 사유를 바탕에 두고, 풍경 안에 기억과 삶의 여정을 담습니다.",
+    introEn:
+      "Hoe Yoon Choung is a Korean artist who paints with lacquer and mother of pearl, and is known as the willow painter. Choung brings mogtae chilgi, a traditional craft of layering lacquer over wood and hemp cloth, into painting, depicting landscapes such as the Han River, deserts and salt lakes. Rooted in Buddhist thought, these landscapes carry memory and the journey of a life.",
+    exhibitions: [],
+    awards: [],
   },
 };
 

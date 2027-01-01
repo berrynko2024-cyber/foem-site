@@ -138,12 +138,12 @@ export const ARTIST_SEO: Record<string, ArtistSeo> = {
   "hoe-yoon-choung": {
     nameKo: "정회윤",
     nameEn: "Hoe Yoon Choung",
-    title: "정회윤 작가 Hoe Yoon Choung — 옻칠·자개 회화 | FOEM 포엠",
+    title: "정회윤 작가 Hoe Yoon Choung | 옻칠·자개 회화 작가, 버드나무 화가 | FOEM 포엠",
     description:
-      "옻칠과 자개로 바람과 버드나무를 그리는 화가 정회윤. 전통 목태칠기 기법을 회화로 확장한 「버드나무」「한강」 연작을 소개합니다.",
-    roleEn: "Lacquer Painter",
-    roleKo: "옻칠 회화 작가",
-    keywords: ["옻칠 작가", "옻칠 회화", "자개 작가", "버드나무 화가", "목태칠기"],
+      "옻칠과 자개를 매개로 회화를 탐구하는 현대 미술가 정회윤. '버드나무 화가'로 불리며, 전통 목태칠기 기법을 회화로 확장해 한강·사막·소금호수의 풍경을 기억과 삶의 여정으로 그립니다.",
+    roleEn: "Lacquer & Mother of Pearl Painter",
+    roleKo: "옻칠·자개 회화 작가 · 현대 미술가 · 버드나무 화가",
+    keywords: ["정회윤 작가", "옻칠 자개", "옻칠 작가", "옻칠 회화", "자개 작가", "자개 회화", "나전", "버드나무 화가", "목태칠기"],
   },
   "young-soo-lim": {
     nameKo: "임영수",

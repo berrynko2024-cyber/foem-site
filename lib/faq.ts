@@ -10,7 +10,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "어떤 작가의 작품을 볼 수 있나요?",
-    a: "사진작가 베티문(Betty Moon), 철 조각가 서병관(Byeong Gwan Seo), 회화 작가 정재은(Jae Eun Jeong), 유리작가 이영재(Young Jae Lee), 유리작가 정정훈(Junghoon Jung), 옻칠 회화 작가 정회윤(Hoe Yoon Choung), 회화 작가 임영수(Young Soo Lim), 도자 회화 작가 임세현(Se Hyun Yim)의 작품을 소개합니다.",
+    a: "사진작가 베티문(Betty Moon), 철 조각가 서병관(Byeong Gwan Seo), 회화 작가 정재은(Jae Eun Jeong), 유리작가 이영재(Young Jae Lee), 유리작가 정정훈(Junghoon Jung), 옻칠·자개 회화 작가 정회윤(Hoe Yoon Choung), 회화 작가 임영수(Young Soo Lim), 도자 회화 작가 임세현(Se Hyun Yim)의 작품을 소개합니다.",
   },
   {
     q: "작품은 어떻게 구매하나요?",
