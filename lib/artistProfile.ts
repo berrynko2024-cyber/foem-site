@@ -10,13 +10,36 @@ export type ArtistProfile = {
   introEn: string;
   /** 개인전·단체전 횟수 */
   counts: Line;
-  exhibitions: (Line & { year: number })[];
+  exhibitions: (Line & { year: number; href?: string; fair?: FairEvent })[];
   awards: Line[];
   /** 작업 방식 설명 (선택) */
   method?: { titleKo: string; titleEn: string; ko: string; en: string };
 };
 
-const BERLIN = { year: 2026, ko: "POSITIONS Berlin Art Fair, 베를린", en: "POSITIONS Berlin Art Fair, Berlin" };
+/** 작가가 참여한 아트페어 (JSON-LD performerIn용, 작가 ↔ 페어 연결) */
+export type FairEvent = {
+  name: string;
+  startDate: string;
+  endDate: string;
+  place: string;
+  city: string;
+  country: string;
+};
+
+const BERLIN = {
+  year: 2026,
+  ko: "포지션스 베를린 아트페어 2026 (POSITIONS Berlin), 포엠 부스 A31, 베를린",
+  en: "POSITIONS Berlin Art Fair 2026, FOEM booth A31, Berlin",
+  href: "/art-fair/positions-berlin-2026",
+  fair: {
+    name: "POSITIONS Berlin Art Fair 2026",
+    startDate: "2026-09-10",
+    endDate: "2026-09-13",
+    place: "Flughafen Tempelhof",
+    city: "Berlin",
+    country: "DE",
+  },
+};
 const TIDE = {
   year: 2026,
   ko: "「A Constant T.I.D.E of Beauty」, Eun Gallery, 서울",

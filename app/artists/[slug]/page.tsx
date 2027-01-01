@@ -200,6 +200,20 @@ export default async function ArtistPage({
           ...(ARTIST_EXTRA_PROFILES[artist.slug] ?? []),
         ],
         affiliation: ORG_REF,
+        performerIn: profile?.exhibitions.some((e) => e.fair) ? profile.exhibitions
+          .filter((e) => e.fair)
+          .map((e) => ({
+            "@type": "ExhibitionEvent",
+            name: e.fair!.name,
+            startDate: e.fair!.startDate,
+            endDate: e.fair!.endDate,
+            url: e.href ? `${SITE}${e.href}` : undefined,
+            location: {
+              "@type": "Place",
+              name: e.fair!.place,
+              address: { "@type": "PostalAddress", addressLocality: e.fair!.city, addressCountry: e.fair!.country },
+            },
+          })) : undefined,
       },
       breadcrumb([
         { name: "Artists", path: "/artists" },
@@ -349,7 +363,16 @@ export default async function ArtistPage({
                 {profile.exhibitions.map((e) => (
                   <li key={e.en} className="flex gap-5 text-sm text-[#4A4A4A] leading-relaxed">
                     <span className="shrink-0 tabular-nums text-[#268042]">{e.year}</span>
-                    <Bi className="break-keep" ko={e.ko} en={e.en} />
+                    {e.href ? (
+                      <Link
+                        href={e.href}
+                        className="break-keep text-[#268042] underline decoration-[#d4e8da] underline-offset-4 hover:decoration-[#268042] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#268042]"
+                      >
+                        <Bi ko={e.ko} en={e.en} /> →
+                      </Link>
+                    ) : (
+                      <Bi className="break-keep" ko={e.ko} en={e.en} />
+                    )}
                   </li>
                 ))}
               </ul>
