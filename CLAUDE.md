@@ -28,6 +28,8 @@
 - 배경 `#F6F4EB`(크림), 글씨 `#268042`(그린), 보조 `#5a9e72`, 구분선 `#d4e8da`
 - Insights·전시·아트페어·Shop은 흰 바탕(`bg-white -mb-24`) + 작은 회색 "FOEM ○○" + 큰 Oswald 제목
 - 글씨체: 큰 제목 Oswald, 작가·작품명 Playfair, 본문 Pretendard. Tailwind 4에서 전역 h1~h4 Playfair가 유틸리티보다 강함 → `!` 붙여야 바뀜
+- 작가 페이지 이름(2027-01-02): "사진작가 베티문 │ BETTY MOON" = G마켓 산스 Bold(`--font-name`, `public/fonts/gmarket-sans-bold-v1.woff2` 한글 2,350자 부분 파일), 직함 28px·이름 40px, 영문 직함 14px 굵게. 칸 폭 584px라 베티문만 한 줄, 나머지 7명은 영문이 다음 줄(사용자 결정: 그대로 둠)
+- 작가 이력의 아트페어 줄은 `lib/artistProfile.ts`에 `href`·`fair`를 넣으면 링크 + JSON-LD `performerIn`이 생김 (현재 포지션스 베를린: 베티문·서병관·이영재)
 - 글은 KR/EN 전환: 공개 페이지 글은 `<Bi ko="" en="" />`, 가격은 `<Price work />`
 - 헤더: 1280px 미만은 ☰ 메뉴, Instagram·YouTube·카트는 아이콘
 
