@@ -93,6 +93,8 @@ export default function RootLayout({
         />
         {/* AI 검색용 사이트 요약 위치 안내 */}
         <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+        {/* 새 글·전시·아트페어 소식 (네이버 서치어드바이저 RSS 제출용) */}
+        <link rel="alternate" type="application/rss+xml" title="FOEM 포엠" href="https://www.foem.co.kr/rss.xml" />
         <meta name="naver-site-verification" content="cbcba41d399c86f33645e8cab8c3c33014d71d54" />
         <script
           type="application/ld+json"
